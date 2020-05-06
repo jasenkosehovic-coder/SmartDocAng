@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+
 @Component({
   selector: 'app-signin',
   templateUrl: './signin.component.html',
@@ -18,8 +19,8 @@ export class SigninComponent implements OnInit {
   ) {}
   ngOnInit() {
     this.loginForm = this.formBuilder.group({
-      username: [''],
-      password: ['']
+      username: ['',[Validators.required, Validators.minLength(4)]],
+      password: ['',[Validators.required, Validators.minLength(4)]]
     });
     // get return url from route parameters or default to '/'
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
@@ -30,10 +31,24 @@ export class SigninComponent implements OnInit {
   onSubmit() {
     this.submitted = true;
     // stop here if form is invalid
-    if (this.loginForm.invalid) {
+    if (this.loginForm.invalid)
       return;
-    } else {
+    
+      const { username, password } = this.loginForm.value;
+
+      // this.authService.login(username, password).subscribe(
+      //   token => {
+      //     if (!token) {
+      //       return;
+      //     }
+      //     localStorage.setItem('currentUser', JSON.stringify({ username, token }));
+      //     this.router.navigate(['']);
+      //   },
+      //   err => {
+      //     this.alert.error('Invalid username or password');
+      //   }
+      // )
+      localStorage.setItem('currentUser', username);
       this.router.navigate(['/dashboard/main']);
-    }
   }
 }
