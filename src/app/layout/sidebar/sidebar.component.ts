@@ -23,6 +23,9 @@ export class SidebarComponent implements OnInit {
   listMaxHeight: string;
   listMaxWidth: string;
   headerHeight = 60;
+  korisnik: string;
+  tipKorisnika: string;
+
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private renderer: Renderer2,
@@ -60,6 +63,8 @@ export class SidebarComponent implements OnInit {
     }
   }
   ngOnInit() {
+    this.korisnik = localStorage.getItem('currentUser');
+    this.tipKorisnika = localStorage.getItem('tipKorisnika');
     this.sidebarItems = ROUTES.filter(sidebarItem => sidebarItem);
     this.initLeftSidebar();
     this.bodyTag = this.document.body;

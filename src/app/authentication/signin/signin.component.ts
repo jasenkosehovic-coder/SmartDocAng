@@ -49,6 +49,7 @@ export class SigninComponent implements OnInit {
       //   }
       // )
       localStorage.setItem('currentUser', username);
+      localStorage.setItem('tipKorisnika', 'Administrator');
       this.router.navigate(['/dashboard/main']);
   }
 }
