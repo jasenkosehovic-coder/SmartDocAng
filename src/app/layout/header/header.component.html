@@ -38,9 +38,6 @@
                                 [perfectScrollbar]>
                                 <li>
                                     <a href="#" *ngFor="let notification of notifications" onClick="return false;">
-                                        <span class="table-img msg-user">
-                                            <img src="{{notification.userImg}}" alt="">
-                                        </span>
                                         <span class="menu-info">
                                             <span class="menu-title">{{notification.userName}}</span>
                                             <span class="menu-desc">
@@ -51,9 +48,6 @@
                                     </a>
                                 </li>
                             </ul>
-                        </li>
-                        <li class="footer">
-                            <a href="#" onClick="return false;">View All Notifications</a>
                         </li>
                     </ul>
                 </li>
@@ -72,7 +66,7 @@
                                 </li>
                                 <li>
                                     <a href="#" onClick="return false;">
-                                        <mat-icon aria-hidden="false" class="mr-2">feedback</mat-icon>Feedback
+                                        <mat-icon aria-hidden="false" class="mr-2">perm_contact_calendar</mat-icon>Calendar
                                     </a>
                                 </li>
                                 <li>
@@ -81,7 +75,7 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a routerLink="/authentication/signin" onClick="return false;">
+                                    <a routerLink="/authentication/signin" (click)="logOut()">
                                         <mat-icon aria-hidden="false" class="mr-2">power_settings_new</mat-icon>Logout
                                     </a>
                                 </li>

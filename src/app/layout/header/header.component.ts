@@ -27,42 +27,6 @@ export class HeaderComponent implements OnInit {
       userName: 'Sarah Smith',
       time: '14 mins ago',
       message: 'Please check your mail'
-    },
-    {
-      userImg: 'assets/images/user/user2.jpg',
-      userName: 'Airi Satou',
-      time: '22 mins ago',
-      message: 'Work Completed !!!'
-    },
-    {
-      userImg: 'assets/images/user/user3.jpg',
-      userName: 'John Doe',
-      time: '3 hours ago',
-      message: 'kindly help me for code.'
-    },
-    {
-      userImg: 'assets/images/user/user4.jpg',
-      userName: 'Ashton Cox',
-      time: '5 hours ago',
-      message: 'Lets break for lunch...'
-    },
-    {
-      userImg: 'assets/images/user/user5.jpg',
-      userName: 'Sarah Smith',
-      time: '14 mins ago',
-      message: 'Please check your mail'
-    },
-    {
-      userImg: 'assets/images/user/user6.jpg',
-      userName: 'Airi Satou',
-      time: '22 mins ago',
-      message: 'Work Completed !!!'
-    },
-    {
-      userImg: 'assets/images/user/user7.jpg',
-      userName: 'John Doe',
-      time: '3 hours ago',
-      message: 'kindly help me for code.'
     }
   ];
   ngOnInit() {
@@ -147,5 +111,10 @@ export class HeaderComponent implements OnInit {
       (this.dataService.currentStatus._isScalar = !this.dataService
         .currentStatus._isScalar)
     );
+  }
+  public logOut(){
+    console.log("logout: " + localStorage.getItem('currentUser'));
+    localStorage.removeItem('currentUser');
+    localStorage.removeItem('tipKorisnika');
   }
 }
