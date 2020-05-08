@@ -875,55 +875,5 @@ export const ROUTES: RouteInfo[] = [
         submenu: []
       }
     ]
-  },
-  {
-    path: '',
-    title: 'Multi level Menu',
-    icon: 'fas fa-angle-double-down',
-    class: 'menu-toggle',
-    groupTitle: false,
-    submenu: [
-      {
-        path: '#',
-        title: 'First',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      },
-      {
-        path: '/',
-        title: 'Second',
-        icon: '',
-        class: 'ml-sub-menu',
-        groupTitle: false,
-        submenu: [
-          {
-            path: '/',
-            title: 'Second 1',
-            icon: '',
-            class: '',
-            groupTitle: false,
-            submenu: []
-          },
-          {
-            path: '/',
-            title: 'Second 2',
-            icon: '',
-            class: '',
-            groupTitle: false,
-            submenu: []
-          }
-        ]
-      },
-      {
-        path: '#',
-        title: 'Third',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      }
-    ]
   }
 ];

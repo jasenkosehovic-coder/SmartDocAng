@@ -1,10 +1,14 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { Page404Component } from './authentication/page404/page404.component';
+import { Page500Component } from './authentication/page500/page500.component';
+import { AuthGuard } from './core/auth.guard';
 const routes: Routes = [
   {
     path: 'dashboard',
     loadChildren: () =>
       import('./dashboard/dashboard.module').then(m => m.DashboardModule)
+      //canActivate: [ AuthGuard ]
   },
   {
     path: 'email',
@@ -98,7 +102,15 @@ const routes: Routes = [
     path: '',
     redirectTo: 'authentication',
     pathMatch: 'full'
-  }
+  },
+  {
+    path: '**',
+    component: Page404Component
+  },
+  {
+    path: '',
+    component: Page500Component
+  },
 ];
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

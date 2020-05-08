@@ -44,10 +44,13 @@ import { MatInputModule } from '@angular/material/input';
 import { AgmCoreModule } from '@agm/core';
 import { HttpClientModule } from '@angular/common/http';
 import { ClickOutsideModule } from 'ng-click-outside';
+import { CoreModule } from './core/core.module';
+
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
   wheelPropagation: false,
 };
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -86,6 +89,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     AgmCoreModule.forRoot({
       apiKey: 'YOUR API KEY',
     }),
+    CoreModule
   ],
   providers: [
     { provide: LocationStrategy, useClass: HashLocationStrategy },

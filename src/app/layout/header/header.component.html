@@ -37,7 +37,7 @@
                             <ul class="menu" style="position: relative; max-width: 600px; max-height: 200px;"
                                 [perfectScrollbar]>
                                 <li>
-                                    <a href="#" *ngFor="let notification of notifications" onClick="return false;">
+                                    <a routerLink="/authentication/page500" *ngFor="let notification of notifications" onClick="return false;">
                                         <span class="menu-info">
                                             <span class="menu-title">{{notification.userName}}</span>
                                             <span class="menu-desc">
@@ -60,17 +60,17 @@
                         <li class="body">
                             <ul class="user_dw_menu">
                                 <li>
-                                    <a href="#" onClick="return false;">
+                                    <a routerLink="/extra-pages/profile" onClick="return false;">
                                         <mat-icon aria-hidden="false" class="mr-2">person</mat-icon>Profile
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="#" onClick="return false;">
+                                    <a routerLink="/apps/calendar" onClick="return false;">
                                         <mat-icon aria-hidden="false" class="mr-2">perm_contact_calendar</mat-icon>Calendar
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="#" onClick="return false;">
+                                    <a routerLink="/extra-pages/faqs" onClick="return false;">
                                         <mat-icon aria-hidden="false" class="mr-2">help</mat-icon>Help
                                     </a>
                                 </li>
