@@ -1,29 +1,12 @@
 import { RouteInfo } from './sidebar.metadata';
 export const ROUTES: RouteInfo[] = [
   {
-    path: '',
+    path: '/dashboard/main',
     title: 'Home',
     icon: 'fas fa-home',
-    class: 'menu-toggle',
+    class: '',
     groupTitle: false,
-    submenu: [
-      {
-        path: '/dashboard/main',
-        title: 'Dashboard 1',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      },
-      {
-        path: '/dashboard/dashboard2',
-        title: 'Dashboard 2',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      }
-    ]
+    submenu: []
   },
   {
     path: '',

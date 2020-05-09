@@ -75,18 +75,24 @@
             <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
                 <div class="card infobox-5">
                     <div class="card-body">
-                        <div class="clearfix">
-                            <div class="float-left card-icon">
-                                <i class="material-icons col-red">local_activity</i>
+
+
+                        <h6 class="tx-primary m-b-10">Patient Report</h6>
+                        <div class="row">
+                            <div class="col col-block">
+                                <label class="font-14">Today</label>
+                                <p>105</p>
                             </div>
-                            <div class="float-right">
-                                <p class="text-right font-18">Hospital Earning</p>
-                                <div class="col-red">
-                                    <h3 class="text-right mb-0">$20,125</h3>
-                                </div>
+                            <div class="col col-block">
+                                <label class="font-14">This Week</label>
+                                <p>825</p>
+                            </div>
+                            <div class="col col-block">
+                                <label class="font-14">This Month</label>
+                                <p>22,067</p>
                             </div>
                         </div>
-                        <p class="text-muted mt-3 mb-0">15% higher growth</p>
+
                     </div>
                 </div>
             </div>
@@ -340,10 +346,11 @@
                 </div>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
-                <div class="card">
+
+                <div class="card" style="height:465px">
                     <div class="header">
                         <h2>
-                            Doctors List</h2>
+                            <strong>Recent</strong> Activity</h2>
                         <ul class="header-dropdown m-r--5">
                             <li class="dropdown">
                                 <a href="#" onClick="return false;" data-toggle="dropdown" role="button"
@@ -364,97 +371,34 @@
                             </li>
                         </ul>
                     </div>
-                    <div class="tableBody">
-                        <div class="table-responsive">
-                            <table class="table table-hover ">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Doctor Name</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="table-img">
-                                            <img src="assets/images/user/user5.jpg" alt="">
-                                        </td>
-                                        <td>
-                                            <div class="media-title"><a href="mailto:test@gmail.com"> Dr.Jay Soni
-                                                </a></div>
-                                            <div class="text-job font-11">(MBBS,MD)</div>
-                                        </td>
-                                        <td>
-                                            <div class="badge col-green">Available</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="table-img">
-                                            <img src="assets/images/user/user6.jpg" alt="">
-                                        </td>
-                                        <td>
-                                            <div class="media-title"><a href="mailto:test@gmail.com"> Dr.Sarah Smith
-                                                </a></div>
-                                            <div class="text-job font-11">(BDS,MDS)</div>
-                                        </td>
-                                        <td>
-                                            <div class="badge col-red">Absend</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="table-img">
-                                            <img src="assets/images/user/user3.jpg" alt="">
-                                        </td>
-                                        <td>
-                                            <div class="media-title"><a href="mailto:test@gmail.com">Dr.Megha Trivedi
-                                                </a></div>
-                                            <div class="text-job font-11">(BHMS)</div>
-                                        </td>
-                                        <td>
-                                            <div class="badge col-green">Available</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="table-img">
-                                            <img src="assets/images/user/user2.jpg" alt="">
-                                        </td>
-                                        <td>
-                                            <div class="media-title"><a href="mailto:test@gmail.com"> Dr.John Deo
-                                                </a></div>
-                                            <div class="text-job font-11">(MBBS,MS)</div>
-                                        </td>
-                                        <td>
-                                            <div class="badge col-green">Available</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="table-img">
-                                            <img src="assets/images/user/user1.jpg" alt="">
-                                        </td>
-                                        <td>
-                                            <div class="media-title"><a href="mailto:test@gmail.com"> Dr.Jacob Ryan
-                                                </a></div>
-                                            <div class="text-job font-11">(MBBS,MD)</div>
-                                        </td>
-                                        <td>
-                                            <div class="badge col-red">Absend</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="table-img">
-                                            <img src="assets/images/user/user8.jpg" alt="">
-                                        </td>
-                                        <td>
-                                            <div class="media-title"><a href="mailto:test@gmail.com"> Dr.Jay Soni
-                                                </a></div>
-                                            <div class="text-job font-11">(MBBS)</div>
-                                        </td>
-                                        <td>
-                                            <div class="badge col-green">Available</div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                    <div class="body">
+                        <div class="sl-item sl-primary">
+                            <div class="sl-content">
+                                <small class="text-muted">
+                                    <i class="fa fa-user position-left"></i> 5 mins ago</small>
+                                <p>Lorem ipsum dolor sit amet conse ctetur which ascing elit users.</p>
+                            </div>
+                        </div>
+                        <div class="sl-item sl-danger">
+                            <div class="sl-content">
+                                <small class="text-muted">
+                                    <i class="fa fa-user position-left"></i> 8 mins ago</small>
+                                <p>Lorem ipsum dolor sit ametcon the sectetur that ascing elit users.</p>
+                            </div>
+                        </div>
+                        <div class="sl-item sl-success">
+                            <div class="sl-content">
+                                <small class="text-muted">
+                                    <i class="fa fa-user position-left"></i> 10 mins ago</small>
+                                <p>Lorem ipsum dolor sit amet cons the ecte tur and adip ascing elit users.</p>
+                            </div>
+                        </div>
+                        <div class="sl-item sl-primary">
+                            <div class="sl-content">
+                                <small class="text-muted">
+                                    <i class="fa fa-user position-left"></i> 5 mins ago</small>
+                                <p>Lorem ipsum dolor sit amet conse ctetur which ascing elit users.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -721,6 +665,325 @@
                                 </tbody>
                             </table>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row clearfix">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>
+                            <strong>Operations</strong></h2>
+                        <ul class="header-dropdown m-r--5">
+                            <li class="dropdown">
+                                <a href="#" onClick="return false;" data-toggle="dropdown" role="button"
+                                    aria-haspopup="true" aria-expanded="false">
+                                    <i class="material-icons">more_vert</i>
+                                </a>
+                                <ul class="dropdown-menu pull-right">
+                                    <li>
+                                        <a href="#" onClick="return false;">Action</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" onClick="return false;">Another action</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" onClick="return false;">Something else here</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="tableBody">
+                        <div class="table-responsive">
+                            <table class="table display product-overview mb-30" id="support_table">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Name</th>
+                                        <th>Assigned Doctor</th>
+                                        <th>Date Of Admit</th>
+                                        <th>Diseases</th>
+                                        <th>Room No</th>
+                                        <th>Edit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Jens Brincker</td>
+                                        <td>Dr.Kenny Josh</td>
+                                        <td>27/05/2016</td>
+                                        <td>
+                                            <div class="badge col-green">Influenza</div>
+                                        </td>
+                                        <td>101</td>
+                                        <td>
+                                            <button mat-icon-button>
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button mat-icon-button>
+                                                <mat-icon class="col-red">delete</mat-icon>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Mark Hay</td>
+                                        <td>Dr. Mark</td>
+                                        <td>26/05/2017</td>
+                                        <td>
+                                            <div class="badge col-red">Cholera</div>
+                                        </td>
+                                        <td>105</td>
+                                        <td>
+                                            <button mat-icon-button>
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button mat-icon-button>
+                                                <mat-icon class="col-red">delete</mat-icon>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Anthony Davie</td>
+                                        <td>Dr.Cinnabar</td>
+                                        <td>21/05/2016</td>
+                                        <td>
+                                            <div class="badge col-cyan">Amoebiasis</div>
+                                        </td>
+                                        <td>106</td>
+                                        <td>
+                                            <button mat-icon-button>
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button mat-icon-button>
+                                                <mat-icon class="col-red">delete</mat-icon>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>David Perry</td>
+                                        <td>Dr.Felix </td>
+                                        <td>20/04/2016</td>
+                                        <td>
+                                            <div class="badge col-purple">Jaundice</div>
+                                        </td>
+                                        <td>105</td>
+                                        <td>
+                                            <button mat-icon-button>
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button mat-icon-button>
+                                                <mat-icon class="col-red">delete</mat-icon>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Anthony Davie</td>
+                                        <td>Dr.Beryl</td>
+                                        <td>24/05/2016</td>
+                                        <td>
+                                            <div class="badge col-brown">Leptospirosis</div>
+                                        </td>
+                                        <td>102</td>
+                                        <td>
+                                            <button mat-icon-button>
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button mat-icon-button>
+                                                <mat-icon class="col-red">delete</mat-icon>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>Alan Gilchrist</td>
+                                        <td>Dr.Joshep</td>
+                                        <td>22/05/2016</td>
+                                        <td>
+                                            <div class="badge col-red">Hepatitis</div>
+                                        </td>
+                                        <td>103</td>
+                                        <td>
+                                            <button mat-icon-button>
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button mat-icon-button>
+                                                <mat-icon class="col-red">delete</mat-icon>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>Mark Hay</td>
+                                        <td>Dr.Jayesh</td>
+                                        <td>18/06/2016</td>
+                                        <td>
+                                            <div class="badge col-green">Typhoid</div>
+                                        </td>
+                                        <td>107</td>
+                                        <td>
+                                            <button mat-icon-button>
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button mat-icon-button>
+                                                <mat-icon class="col-red">delete</mat-icon>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>Sue Woodger</td>
+                                        <td>Dr.Sharma</td>
+                                        <td>17/05/2016</td>
+                                        <td>
+                                            <div class="badge col-blue">Malaria</div>
+                                        </td>
+                                        <td>108</td>
+                                        <td>
+                                            <button mat-icon-button>
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button mat-icon-button>
+                                                <mat-icon class="col-red">delete</mat-icon>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row clearfix">
+            <!-- Bar chart with line -->
+            <div class="col-xl-8 col-lg-8 col-md-12 col-sm-12">
+                <div class="card">
+                    <div class="header">
+                        <h2><strong>Doctor</strong> Performance</h2>
+                        <ul class="header-dropdown m-r--5">
+                            <li class="dropdown">
+                                <a href="#" onClick="return false;" data-toggle="dropdown" role="button"
+                                    aria-haspopup="true" aria-expanded="false">
+                                    <i class="material-icons">more_vert</i>
+                                </a>
+                                <ul class="dropdown-menu pull-right">
+                                    <li>
+                                        <a href="#" onClick="return false;">Action</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" onClick="return false;">Another action</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" onClick="return false;">Something else here</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="body">
+                        <div mk-morris-js [options]="chartLineOptions" [data]="chartLineData" type="Line"
+                            class="deshboard-echart-height">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
+                <div class="card" style="height:333px">
+                    <div class="header">
+                        <h2>
+                            <strong>Todo</strong> List</h2>
+                        <ul class="header-dropdown m-r--5">
+                            <li class="dropdown">
+                                <a href="#" onClick="return false;" data-toggle="dropdown" role="button"
+                                    aria-haspopup="true" aria-expanded="false">
+                                    <i class="material-icons">more_vert</i>
+                                </a>
+                                <ul class="dropdown-menu pull-right">
+                                    <li>
+                                        <a href="#" onClick="return false;">Action</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" onClick="return false;">Another action</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" onClick="return false;">Something else here</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="body">
+                        <ul class="to-do-list ui-sortable" id="sortable-todo">
+                            <li class="clearfix">
+                                <div class="form-check m-l-10">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input" type="checkbox" value=""> Add salary
+                                        details in system
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="todo-actionlist pull-right clearfix">
+                                    <a href="#" class="todo-remove">
+                                        <i class="material-icons">clear</i>
+                                    </a>
+                                </div>
+                            </li>
+                            <li class="clearfix">
+                                <div class="form-check m-l-10">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input" type="checkbox" value=""> Announcement for
+                                        holiday
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="todo-actionlist pull-right clearfix">
+                                    <a href="#" class="todo-remove">
+                                        <i class="material-icons">clear</i>
+                                    </a>
+                                </div>
+                            </li>
+                            <li class="clearfix">
+                                <div class="form-check m-l-10">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input" type="checkbox" value=""> call bus driver
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="todo-actionlist pull-right clearfix">
+                                    <a href="#" class="todo-remove">
+                                        <i class="material-icons">clear</i>
+                                    </a>
+                                </div>
+                            </li>
+                            <li class="clearfix">
+                                <div class="form-check m-l-10">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input" type="checkbox" value=""> Office picnic
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="todo-actionlist pull-right clearfix">
+                                    <a href="#" class="todo-remove">
+                                        <i class="material-icons">clear</i>
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>

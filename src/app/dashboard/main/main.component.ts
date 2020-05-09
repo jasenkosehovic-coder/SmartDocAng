@@ -6,7 +6,69 @@ declare const $: any;
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+  
   constructor() {}
+
+  // Line chart start
+  public chartLineOptions = {
+    xkey: 'period',
+    ykeys: ['doc1', 'doc2', 'doc3'],
+    labels: ['Doctor 1', 'Doctor 2', 'Doctor 3'],
+    pointSize: 3,
+    fillOpacity: 0,
+    pointStrokeColors: ['#222222', '#cccccc', '#f96332'],
+    behaveLikeLine: true,
+    gridLineColor: '#e0e0e0',
+    lineWidth: 2,
+    hideHover: 'auto',
+    lineColors: ['#222222', '#20B2AA', '#f96332'],
+    resize: true
+  };
+  public chartLineData = [
+    {
+      period: '2011',
+      doc1: 70,
+      doc2: 80,
+      doc3: 85
+    },
+    {
+      period: '2012',
+      doc1: 200,
+      doc2: 250,
+      doc3: 130
+    },
+    {
+      period: '2013',
+      doc1: 80,
+      doc2: 30,
+      doc3: 85
+    },
+    {
+      period: '2014',
+      doc1: 180,
+      doc2: 120,
+      doc3: 225
+    },
+    {
+      period: '2015',
+      doc1: 180,
+      doc2: 260,
+      doc3: 80
+    },
+    {
+      period: '2016',
+      doc1: 105,
+      doc2: 100,
+      doc3: 190
+    },
+    {
+      period: '2017',
+      doc1: 210,
+      doc2: 180,
+      doc3: 120
+    }
+  ];
+  // line chart end
   // area chart start
   public areaChartOptions = {
     responsive: true,
