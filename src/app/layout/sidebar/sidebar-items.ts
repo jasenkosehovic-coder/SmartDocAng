@@ -231,6 +231,22 @@ export const ROUTES: RouteInfo[] = [
     ]
   },
   {
+    path: '/extra-pages/blank',
+    title: 'test1',
+    icon: 'fas fa-home',
+    class: '',
+    groupTitle: false,
+    submenu: []
+  },
+  {
+    path: '/extra-pages/blank',
+    title: 'test2',
+    icon: 'fas fa-home',
+    class: '',
+    groupTitle: false,
+    submenu: []
+  },
+  {
     path: '',
     title: 'Email',
     icon: 'fas fa-mail-bulk',
