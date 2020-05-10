@@ -232,7 +232,7 @@ export const ROUTES: RouteInfo[] = [
   },
   {
     path: '/extra-pages/blank',
-    title: 'test1',
+    title: 'Deprtments',
     icon: 'fas fa-home',
     class: '',
     groupTitle: false,
@@ -240,7 +240,15 @@ export const ROUTES: RouteInfo[] = [
   },
   {
     path: '/extra-pages/blank',
-    title: 'test2',
+    title: 'Documents',
+    icon: 'fas fa-home',
+    class: '',
+    groupTitle: false,
+    submenu: []
+  },
+  {
+    path: '/extra-pages/blank',
+    title: 'List of appointmenta',
     icon: 'fas fa-home',
     class: '',
     groupTitle: false,

@@ -4,10 +4,7 @@
     <div class="rightSidebarClose" (click)="toggleRightSidebar()"><i class="far fa-times-circle"></i></div>
     <ul class="nav nav-tabs tab-nav-right" role="tablist">
         <li role="presentation">
-            <a href="#skins" data-toggle="tab" class="active">SKINS</a>
-        </li>
-        <li role="presentation">
-            <a href="#settings" data-toggle="tab">SETTINGS</a>
+            <a href="#skins" data-toggle="tab" class="active">SETTINGS</a>
         </li>
     </ul>
     <div class="tab-content">
@@ -93,21 +90,22 @@
                         </li>
                     </ul>
                 </div>
-            </div>
-        </div>
-        <div role="tabpanel" class="tab-pane stretchRight" id="settings">
-            <div class="demo-settings"
-                [ngStyle]="{'position' : 'relative', 'max-height' : maxHeight+'px', 'max-width' : maxWidth+'px'}"
-                [perfectScrollbar]>
-                <p>GENERAL SETTINGS</p>
-                <ul class="setting-list">
-                    <li>
-                        <mat-slide-toggle checked>Auto logout</mat-slide-toggle>
-                    </li>
-                    <li>
-                        <mat-slide-toggle>Show notifications</mat-slide-toggle>
-                    </li>
-                </ul>
+                <div class="rightSetting">
+                    <p>ACCOUNT SETTINGS</p>
+                    <ul class="setting-list">
+                        <li>
+                            <mat-slide-toggle checked>Auto logout</mat-slide-toggle>
+                        </li>
+                        <li>
+                            <mat-slide-toggle>Show notifications</mat-slide-toggle>
+                        </li>
+                    </ul>
+                </div>
+                <div class="rightSetting">
+                    <p>LANGUAGE</p>
+
+                </div>
+
             </div>
         </div>
     </div>
