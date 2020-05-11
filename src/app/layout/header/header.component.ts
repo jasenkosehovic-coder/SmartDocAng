@@ -115,6 +115,7 @@ export class HeaderComponent implements OnInit {
   public logOut(){
     console.log("logout: " + localStorage.getItem('currentUser'));
     localStorage.removeItem('currentUser');
-    localStorage.removeItem('tipKorisnika');
+    localStorage.removeItem('typeOfUser');
+    localStorage.removeItem('language');
   }
 }

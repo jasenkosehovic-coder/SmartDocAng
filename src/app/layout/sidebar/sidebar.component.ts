@@ -64,7 +64,7 @@ export class SidebarComponent implements OnInit {
   }
   ngOnInit() {
     this.korisnik = localStorage.getItem('currentUser');
-    this.tipKorisnika = localStorage.getItem('tipKorisnika');
+    this.tipKorisnika = localStorage.getItem('typeOfUser');
     this.sidebarItems = ROUTES.filter(sidebarItem => sidebarItem);
     this.initLeftSidebar();
     this.bodyTag = this.document.body;

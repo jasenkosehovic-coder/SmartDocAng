@@ -20,7 +20,8 @@ export class SigninComponent implements OnInit {
   ngOnInit() {
     this.loginForm = this.formBuilder.group({
       username: ['',[Validators.required, Validators.minLength(4)]],
-      password: ['',[Validators.required, Validators.minLength(4)]]
+      password: ['',[Validators.required, Validators.minLength(4)]],
+      language: ['BOS',[Validators.required]]
     });
     // get return url from route parameters or default to '/'
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
@@ -34,7 +35,7 @@ export class SigninComponent implements OnInit {
     if (this.loginForm.invalid)
       return;
     
-      const { username, password } = this.loginForm.value;
+      const { username, language } = this.loginForm.value;
 
       // this.authService.login(username, password).subscribe(
       //   token => {
@@ -49,7 +50,8 @@ export class SigninComponent implements OnInit {
       //   }
       // )
       localStorage.setItem('currentUser', username);
-      localStorage.setItem('tipKorisnika', 'Administrator');
+      localStorage.setItem('typeOfUser', 'Administrator');
+      localStorage.setItem('language', language);
       this.router.navigate(['/dashboard/main']);
   }
 }
