@@ -233,7 +233,7 @@ export const ROUTES: RouteInfo[] = [
   {
     path: '/extra-pages/blank',
     title: 'Deprtments',
-    icon: 'fas fa-home',
+    icon: 'fas fa-users',
     class: '',
     groupTitle: false,
     submenu: []
@@ -241,7 +241,7 @@ export const ROUTES: RouteInfo[] = [
   {
     path: '/extra-pages/blank',
     title: 'Documents',
-    icon: 'fas fa-home',
+    icon: 'far fa-list-alt',
     class: '',
     groupTitle: false,
     submenu: []
@@ -249,7 +249,7 @@ export const ROUTES: RouteInfo[] = [
   {
     path: '/extra-pages/blank',
     title: 'List of appointmenta',
-    icon: 'fas fa-home',
+    icon: 'fas fa-tv',
     class: '',
     groupTitle: false,
     submenu: []
