@@ -48,13 +48,18 @@ const routes: Routes = [
           import('./patient/patient.module').then(m => m.PatientModule)
       },
       {
+        path: 'room',
+        loadChildren: () => import('./room/room.module').then(m => m.RoomModule)
+      },
+      {
         path: 'payment',
         loadChildren: () =>
           import('./payment/payment.module').then(m => m.PaymentModule)
       },
       {
-        path: 'room',
-        loadChildren: () => import('./room/room.module').then(m => m.RoomModule)
+        path: 'departments',
+        loadChildren: () =>
+          import('./departments/departments.module').then(m => m.DepartmentsModule)
       },
       {
         path: 'apps',

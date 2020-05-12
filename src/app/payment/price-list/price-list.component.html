@@ -12,7 +12,7 @@
                                 <i class="fas fa-home"></i> Home</a>
                         </li>
                         <li class="breadcrumb-item bcrumb-2">
-                            <a href="#" onClick="return false;">Payments</a>
+                            <a routerLink="/payment/all-payment" onClick="return false;">Payments</a>
                         </li>
                         <li class="breadcrumb-item active">Price List</li>
                     </ul>
@@ -104,11 +104,11 @@
                                 <!-- <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row> -->
                                 <mat-row *matRowDef="let row; columns: displayedColumns;" matRipple>
                                 </mat-row>
-                            </mat-table>
-                            <div class="no-results" [style.display]="dataSource.renderedData.length == 0 ? '' : 'none'">
+                            </mat-table>                            <!--izmjenjeno radi greške učitavanju-->
+                            <div class="no-results" [style.display]="dataSource == null ? '' : 'none'">
                                 No results
-                            </div>
-                            <mat-paginator #paginator [length]="dataSource.filteredData.length" [pageIndex]="0"
+                            </div>                              <!--izmjenjeno radi greške učitavanju-->
+                            <mat-paginator #paginator [length]="0" [pageIndex]="0"
                                 [pageSize]="10" [pageSizeOptions]="[5, 10, 25, 100]">
                             </mat-paginator>
                         </div>

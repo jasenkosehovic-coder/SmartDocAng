@@ -167,15 +167,15 @@ export const ROUTES: RouteInfo[] = [
     ]
   },
   {
-    path: '/extra-pages/blank',
-    title: 'Deprtments',
+    path: '/departments/allDepartments',
+    title: 'Departments',
     icon: 'fas fa-users',
     class: '',
     groupTitle: false,
     submenu: []
-  },
+  }, 
   {
-    path: '/extra-pages/blank',
+    path: '/departments/viewDepartments',
     title: 'Documents',
     icon: 'far fa-list-alt',
     class: '',
@@ -184,7 +184,7 @@ export const ROUTES: RouteInfo[] = [
   },
   {
     path: '/extra-pages/blank',
-    title: 'List of appointmenta',
+    title: 'List of appointment',
     icon: 'fas fa-tv',
     class: '',
     groupTitle: false,
