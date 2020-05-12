@@ -155,6 +155,14 @@ export const ROUTES: RouteInfo[] = [
         class: 'ml-menu',
         groupTitle: false,
         submenu: []
+      },
+      {
+        path: '/payment/price-list',
+        title: 'Price List',
+        icon: '',
+        class: 'ml-menu',
+        groupTitle: false,
+        submenu: []
       }
     ]
   },

@@ -20,13 +20,15 @@ import { InvoiceComponent } from './invoice/invoice.component';
 import { AllpaymentComponent } from './allpayment/allpayment.component';
 import { FormDialogComponent } from './allpayment/dialog/form-dialog/form-dialog.component';
 import { DeleteDialogComponent } from './allpayment/dialog/delete/delete.component';
+import { PriceListComponent } from './price-list/price-list.component';
 @NgModule({
   declarations: [
     AddPaymentComponent,
     InvoiceComponent,
     AllpaymentComponent,
     FormDialogComponent,
-    DeleteDialogComponent
+    DeleteDialogComponent,
+    PriceListComponent
   ],
   imports: [
     CommonModule,

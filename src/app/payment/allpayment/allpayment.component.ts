@@ -18,6 +18,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./allpayment.component.sass']
 })
 export class AllpaymentComponent implements OnInit {
+  
   displayedColumns = [
     'pName',
     'dName',

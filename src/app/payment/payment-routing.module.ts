@@ -3,6 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { AddPaymentComponent } from './add-payment/add-payment.component';
 import { InvoiceComponent } from './invoice/invoice.component';
 import { AllpaymentComponent } from './allpayment/allpayment.component';
+import { PriceListComponent } from './price-list/price-list.component';
 const routes: Routes = [
   {
     path: 'add-payment',
@@ -15,6 +16,10 @@ const routes: Routes = [
   {
     path: 'invoice',
     component: InvoiceComponent
+  },
+  {
+    path: 'price-list',
+    component: PriceListComponent
   }
 ];
 @NgModule({
