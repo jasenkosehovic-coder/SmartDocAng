@@ -11,6 +11,7 @@ import { FormDialogComponent } from './dialog/form-dialog/form-dialog.component'
 import { DeleteDialogComponent } from './dialog/delete/delete.component';
 import { BehaviorSubject, fromEvent, merge, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-allpatient',
   templateUrl: './allpatient.component.html',
@@ -37,11 +38,18 @@ export class AllpatientComponent implements OnInit {
     public httpClient: HttpClient,
     public dialog: MatDialog,
     public patientService: PatientService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private router: Router
   ) {}
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
+  fullEdit(row){
+    this.router.navigate(['/patient/edit-patient']);
+  }
+  viewProfile(row){
+    this.router.navigate(['/patient/patient-profile']);
+  }
   ngOnInit() {
     this.loadData();
   }

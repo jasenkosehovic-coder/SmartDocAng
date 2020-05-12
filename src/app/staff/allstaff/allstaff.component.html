@@ -107,11 +107,15 @@
                                             (click)="$event.stopPropagation()" (click)="deleteItem(i, row)">
                                             <mat-icon aria-label="Delete" class="col-white">delete</mat-icon>
                                         </button>
+                                        <button mat-icon-button color="accent" class="btn-tbl-view"
+                                            (click)="$event.stopPropagation()" (click)="fullEdit(row)">
+                                            <mat-icon aria-label="Edit" class="col-white">pageview</mat-icon>
+                                        </button>
                                     </mat-cell>
                                 </ng-container>
                                 <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
                                 <!-- <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row> -->
-                                <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="editCall(row)"
+                                <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="viewProfile(row)"
                                     [style.cursor]="'pointer'" matRipple>
                                 </mat-row>
                             </mat-table>

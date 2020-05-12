@@ -11,6 +11,7 @@ import { DeleteDialogComponent } from './dialog/delete/delete.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { BehaviorSubject, fromEvent, merge, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-allstaff',
   templateUrl: './allstaff.component.html',
@@ -36,11 +37,18 @@ export class AllstaffComponent implements OnInit {
     public httpClient: HttpClient,
     public dialog: MatDialog,
     public staffService: StaffService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private router: Router
   ) {}
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
+  fullEdit(row){
+    this.router.navigate(['/staff/edit-staff']);
+  }
+  viewProfile(row){
+    this.router.navigate(['/staff/staff-profile']);
+  }
   ngOnInit() {
     this.loadData();
   }

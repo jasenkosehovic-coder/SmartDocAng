@@ -12,6 +12,8 @@ import { map } from 'rxjs/operators';
 import { FormDialogComponent } from './dialogs/form-dialog/form-dialog.component';
 import { DeleteDialogComponent } from './dialogs/delete/delete.component';
 import { DateAdapter, MAT_DATE_LOCALE } from '@angular/material/core';
+import { Router } from '@angular/router';
+
 @Component({
   selector: 'app-viewappointment',
   templateUrl: './viewappointment.component.html',
@@ -40,11 +42,15 @@ export class ViewappointmentComponent implements OnInit {
     public httpClient: HttpClient,
     public dialog: MatDialog,
     public appointmentService: AppointmentService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private router: Router
   ) {}
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
+  fullEdit(row){
+    this.router.navigate(['/appointment/edit-ppointment']);
+  }
   ngOnInit() {
     this.loadData();
   }

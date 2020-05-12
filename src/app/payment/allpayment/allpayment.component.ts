@@ -11,6 +11,7 @@ import { FormDialogComponent } from './dialog/form-dialog/form-dialog.component'
 import { DeleteDialogComponent } from './dialog/delete/delete.component';
 import { BehaviorSubject, fromEvent, merge, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-allpayment',
   templateUrl: './allpayment.component.html',
@@ -36,11 +37,15 @@ export class AllpaymentComponent implements OnInit {
     public httpClient: HttpClient,
     public dialog: MatDialog,
     public paymentService: PaymentService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private router: Router
   ) {}
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
+  viewProfile(row){
+    this.router.navigate(['/payment/invoice']);
+  }
   ngOnInit() {
     this.loadData();
   }
