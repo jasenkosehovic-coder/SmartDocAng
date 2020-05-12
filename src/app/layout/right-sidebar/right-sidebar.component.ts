@@ -18,13 +18,18 @@ export class RightSidebarComponent implements OnInit {
   maxWidth: string;
   showpanel = false;
   isOpenSidebar: boolean;
+  language: string;
+
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private renderer: Renderer2,
     public elementRef: ElementRef,
     private dataService: RightSidebarService
   ) {}
+
   ngOnInit() {
+    this.language = localStorage.getItem('language');
+    
     this.dataService.currentStatus.subscribe((data: boolean) => {
       this.isOpenSidebar = data;
     });
@@ -121,5 +126,8 @@ export class RightSidebarComponent implements OnInit {
       (this.dataService.currentStatus._isScalar = !this.dataService
         .currentStatus._isScalar)
     );
+  }
+  changeLanguage(event: any) {
+    console.log(this.language);
   }
 }

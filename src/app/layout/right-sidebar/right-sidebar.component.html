@@ -103,9 +103,24 @@
                 </div>
                 <div class="rightSetting">
                     <p>LANGUAGE</p>
-
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-3">
+                            <mat-form-field class="example-full-width mb-3">
+                                <mat-select name="language" (selectionChange)="changeLanguage($event)">
+                                    <mat-option [value]="'BOS'">
+                                        Bosanski
+                                    </mat-option>
+                                    <mat-option [value]="'ENG'">
+                                        English
+                                    </mat-option>
+                                    <mat-option [value]="'TUR'">
+                                        Turkish
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </div>
                 </div>
-
             </div>
         </div>
     </div>
