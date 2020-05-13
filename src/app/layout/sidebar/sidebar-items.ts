@@ -183,7 +183,7 @@ export const ROUTES: RouteInfo[] = [
     submenu: []
   },
   {
-    path: '/extra-pages/blank',
+    path: '/appointments/allAppointments',
     title: 'List of appointment',
     icon: 'fas fa-tv',
     class: '',
