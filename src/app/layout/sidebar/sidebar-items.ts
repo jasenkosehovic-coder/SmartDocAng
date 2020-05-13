@@ -191,37 +191,12 @@ export const ROUTES: RouteInfo[] = [
     submenu: []
   },
   {
-    path: '',
+    path: '/email/inbox',
     title: 'Email',
     icon: 'fas fa-mail-bulk',
-    class: 'menu-toggle',
+    class: '',
     groupTitle: false,
-    submenu: [
-      {
-        path: '/email/inbox',
-        title: 'Inbox',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      },
-      {
-        path: '/email/compose',
-        title: 'Compose',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      },
-      {
-        path: '/email/read-mail',
-        title: 'Read Email',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      }
-    ]
+    submenu: []
   },
   {
     path: '',

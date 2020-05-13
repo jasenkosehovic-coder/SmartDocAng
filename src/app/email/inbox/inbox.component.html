@@ -12,7 +12,7 @@
                                 <i class="fas fa-home"></i> Home</a>
                         </li>
                         <li class="breadcrumb-item bcrumb-2">
-                            <a href="#" onClick="return false;">Email</a>
+                            <a routerLink="/email/inbox" onClick="return false;">Email</a>
                         </li>
                         <li class="breadcrumb-item active">Inbox</li>
                     </ul>
@@ -24,7 +24,7 @@
                 <div class="card">
                     <div class="body">
                         <div id="mail-nav">
-                            <button type="button" class="btn btn-success waves-effect m-b-15">COMPOSE</button>
+                            <button type="button" class="btn btn-success waves-effect m-b-15" (click)="composeMail()">COMPOSE</button>
                             <ul class="" id="mail-folders">
                                 <li class="active">
                                     <a title="Inbox">Inbox
@@ -167,7 +167,7 @@
                                         </td>
                                         <td class="hidden-xs">Nelson Lane</td>
                                         <td class="max-texts">
-                                            <a href="#">
+                                            <a routerLink="/email/read-mail">
                                                 <span class="label l-bg-purple shadow-style m-r-10">Work</span>
                                                 Lorem ipsum perspiciatis unde omnis iste natus</a>
                                         </td>
@@ -185,7 +185,7 @@
                                         </td>
                                         <td class="hidden-xs">Kerry Mann</td>
                                         <td class="max-texts">
-                                            <a href="#">Lorem ipsum perspiciatis unde omnis iste natus</a>
+                                            <a routerLink="/email/read-mail">Lorem ipsum perspiciatis unde omnis iste natus</a>
                                         </td>
                                         <td class="hidden-xs">
                                             <i class="material-icons">attach_file</i>
@@ -201,7 +201,7 @@
                                         </td>
                                         <td class="hidden-xs">Adam Peters</td>
                                         <td class="max-texts">
-                                            <a href="#">
+                                            <a routerLink="/email/read-mail">
                                                 <span class="label l-bg-cyan shadow-style m-r-10">Shopping</span>
                                                 Lorem ipsum perspiciatis unde omnis</a>
                                         </td>
@@ -219,7 +219,7 @@
                                         </td>
                                         <td class="hidden-xs">Lula Reese</td>
                                         <td class="max-texts">
-                                            <a href="#">
+                                            <a routerLink="/email/read-mail">
                                                 <span class="label l-bg-orange shadow-style m-r-10">Family</span>
                                                 Lorem ipsum perspiciatis unde omnis</a>
                                         </td>
@@ -237,7 +237,7 @@
                                         </td>
                                         <td class="hidden-xs">Nelson Lane</td>
                                         <td class="max-texts">
-                                            <a href="#">
+                                            <a routerLink="/email/read-mail">
                                                 <span class="label label-info m-r-10">Work</span>
                                                 Lorem ipsum perspiciatis unde omnis iste natus</a>
                                         </td>
@@ -255,7 +255,7 @@
                                         </td>
                                         <td class="hidden-xs">Kerry Mann</td>
                                         <td class="max-texts">
-                                            <a href="#">Lorem ipsum perspiciatis unde omnis iste natus</a>
+                                            <a routerLink="/email/read-mail">Lorem ipsum perspiciatis unde omnis iste natus</a>
                                         </td>
                                         <td class="hidden-xs">
                                             <i class="material-icons">attach_file</i>
@@ -271,7 +271,7 @@
                                         </td>
                                         <td class="hidden-xs">Adam Peters</td>
                                         <td class="max-texts">
-                                            <a href="#">
+                                            <a routerLink="/email/read-mail">
                                                 <span class="label l-bg-cyan shadow-style m-r-10">Office</span>
                                                 Lorem ipsum perspiciatis unde omnis iste natus</a>
                                         </td>
@@ -289,7 +289,7 @@
                                         </td>
                                         <td class="hidden-xs">Lula Reese</td>
                                         <td class="max-texts">
-                                            <a href="#">
+                                            <a routerLink="/email/read-mail">
                                                 <span class="label label-warning m-r-10">Work</span>
                                                 Lorem ipsum perspiciatis unde omnis iste natus</a>
                                         </td>
@@ -307,7 +307,7 @@
                                         </td>
                                         <td class="hidden-xs">Nelson Lane</td>
                                         <td class="max-texts">
-                                            <a href="#">
+                                            <a routerLink="/email/read-mail">
                                                 <span class="label label-info m-r-10">Work</span>
                                                 Lorem ipsum perspiciatis unde omnis iste natus</a>
                                         </td>
@@ -325,7 +325,7 @@
                                         </td>
                                         <td class="hidden-xs">Kerry Mann</td>
                                         <td class="max-texts">
-                                            <a href="#">Lorem ipsum perspiciatis unde omnis iste natus</a>
+                                            <a routerLink="/email/read-mail">Lorem ipsum perspiciatis unde omnis iste natus</a>
                                         </td>
                                         <td class="hidden-xs">
                                             <i class="material-icons">attach_file</i>
@@ -341,7 +341,7 @@
                                         </td>
                                         <td class="hidden-xs">Adam Peters</td>
                                         <td class="max-texts">
-                                            <a href="#">
+                                            <a routerLink="/email/read-mail">
                                                 <span class="label l-bg-purple shadow-style m-r-10">Shopping</span>
                                                 Lorem ipsum perspiciatis unde omnis</a>
                                         </td>
@@ -359,7 +359,7 @@
                                         </td>
                                         <td class="hidden-xs">Lula Reese</td>
                                         <td class="max-texts">
-                                            <a href="#">
+                                            <a routerLink="/email/read-mail">
                                                 <span class="label label-warning m-r-10">Work</span>
                                                 Lorem ipsum perspiciatis unde omnis iste natus</a>
                                         </td>
@@ -377,7 +377,7 @@
                                         </td>
                                         <td class="hidden-xs">Nelson Lane</td>
                                         <td class="max-texts">
-                                            <a href="#">
+                                            <a routerLink="/email/read-mail">
                                                 <span class="label label-info m-r-10">Work</span>
                                                 Lorem ipsum perspiciatis unde omnis iste natus</a>
                                         </td>
@@ -395,7 +395,7 @@
                                         </td>
                                         <td class="hidden-xs">Kerry Mann</td>
                                         <td class="max-texts">
-                                            <a href="#">Lorem ipsum perspiciatis unde omnis iste natus</a>
+                                            <a routerLink="/email/read-mail">Lorem ipsum perspiciatis unde omnis iste natus</a>
                                         </td>
                                         <td class="hidden-xs">
                                             <i class="material-icons">attach_file</i>
@@ -411,7 +411,7 @@
                                         </td>
                                         <td class="hidden-xs">Adam Peters</td>
                                         <td class="max-texts">
-                                            <a href="#">
+                                            <a routerLink="/email/read-mail">
                                                 <span class="label label-success m-r-10">Shopping</span>
                                                 Lorem ipsum perspiciatis unde omnis</a>
                                         </td>
