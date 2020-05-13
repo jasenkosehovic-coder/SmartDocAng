@@ -199,6 +199,22 @@ export const ROUTES: RouteInfo[] = [
     submenu: []
   },
   {
+    path: '/apps/chat',
+    title: 'Chat',
+    icon: 'fab fa-rocketchat',
+    class: '',
+    groupTitle: false,
+    submenu: []
+  },
+  {
+    path: '/maps/google',
+    title: 'Maps',
+    icon: 'fas fa-globe-americas',
+    class: '',
+    groupTitle: false,
+    submenu: []
+  },
+  {
     path: '',
     title: 'Apps',
     icon: 'fab fa-google-play',
@@ -770,23 +786,6 @@ export const ROUTES: RouteInfo[] = [
       {
         path: '/extra-pages/blank',
         title: 'Blank Page',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      }
-    ]
-  },
-  {
-    path: '',
-    title: 'Maps',
-    icon: 'fas fa-globe-americas',
-    class: 'menu-toggle',
-    groupTitle: false,
-    submenu: [
-      {
-        path: '/maps/google',
-        title: 'Google Map',
         icon: '',
         class: 'ml-menu',
         groupTitle: false,
