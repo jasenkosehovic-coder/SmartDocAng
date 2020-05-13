@@ -215,6 +215,14 @@ export const ROUTES: RouteInfo[] = [
     submenu: []
   },
   {
+    path: '/workingTime/allWorkingTime',
+    title: 'Working Time',
+    icon: 'fas fa-user-clock',
+    class: '',
+    groupTitle: false,
+    submenu: []
+  },
+  {
     path: '/email/inbox',
     title: 'Email',
     icon: 'fas fa-mail-bulk',
