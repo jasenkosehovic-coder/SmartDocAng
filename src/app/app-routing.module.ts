@@ -72,6 +72,11 @@ const routes: Routes = [
           import('./list-of-appointments/list-of-appointments.module').then(m => m.ListOfAppointmentsModule)
       },
       {
+        path: 'reports',
+        loadChildren: () =>
+          import('./reports/reports.module').then(m => m.ReportsModule)
+      },
+      {
         path: 'apps',
         loadChildren: () => import('./apps/apps.module').then(m => m.AppsModule)
       },
