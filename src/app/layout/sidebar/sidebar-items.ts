@@ -207,6 +207,14 @@ export const ROUTES: RouteInfo[] = [
     submenu: []
   },
   {
+    path: '/orders/allOrders',
+    title: 'Orders',
+    icon: 'fas fa-cart-arrow-down',
+    class: '',
+    groupTitle: false,
+    submenu: []
+  },
+  {
     path: '/email/inbox',
     title: 'Email',
     icon: 'fas fa-mail-bulk',
