@@ -175,7 +175,7 @@ export const ROUTES: RouteInfo[] = [
     submenu: []
   }, 
   {
-    path: '/departments/viewDepartments',
+    path: '/documents/allDocuments',
     title: 'Documents',
     icon: 'far fa-list-alt',
     class: '',
