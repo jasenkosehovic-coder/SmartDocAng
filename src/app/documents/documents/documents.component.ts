@@ -7,9 +7,28 @@ import { Component, OnInit } from '@angular/core';
 })
 export class DocumentsComponent implements OnInit {
 
+  displayedColumns = [
+    'name',
+    'created',
+    'createdBy',
+    'modified',
+    'modifiedBy',
+    'actions'
+  ];
+  dataSource: any | null;
+
   constructor() { }
 
   ngOnInit(): void {
+    this.dataSource = null;
+  }
+
+  refresh() {
+    console.log("refresh");
+  }
+
+  addNew(){
+    console.log("add");
   }
 
 }
