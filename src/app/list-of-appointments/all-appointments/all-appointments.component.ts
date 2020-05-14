@@ -7,9 +7,19 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AllAppointmentsComponent implements OnInit {
 
+  //tabs = ['All', 'Cardiology', 'Dentistry', 'Laboratory', 'Pulmonology', 'Gynecology', 'Gastrology', 'Neurology', 
+  //'Physical rehabilitation', 'Pediatrician'];
+  department: string;
+
   constructor() { }
 
   ngOnInit(): void {
+    this.department = "All";
+  }
+
+  changeTab(dep: string){
+    console.log("changed");
+    this.department = dep;
   }
 
 }
