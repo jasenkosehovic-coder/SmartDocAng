@@ -30,8 +30,8 @@
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8</sql_create_table>
 </table>
 <table name="Konfiguracija" view="colnames">
-<left>482</left>
-<top>13</top>
+<left>539</left>
+<top>24</top>
 <width>122</width>
 <height>125</height>
 <sql_create_table>CREATE TABLE `Konfiguracija` (
@@ -75,8 +75,8 @@
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1 CHECKSUM=1 DELAY_KEY_WRITE=1 ROW_FORMAT=DYNAMIC</sql_create_table>
 </table>
 <table name="NacinPlacanja" view="colnames">
-<left>254</left>
-<top>343</top>
+<left>382</left>
+<top>226</top>
 <width>157</width>
 <height>134</height>
 <sql_create_table>CREATE TABLE `NacinPlacanja` (
@@ -129,7 +129,7 @@
   CONSTRAINT `FK_Pacijenti` FOREIGN KEY (`KreatorID`) REFERENCES `Korisnici` (`ID`),
   CONSTRAINT `FK_Pacijenti2` FOREIGN KEY (`ModifikatorID`) REFERENCES `Korisnici` (`ID`),
   CONSTRAINT `FK_Pacijenti3` FOREIGN KEY (`Drzava`) REFERENCES `Drzave` (`Sifra`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=latin1</sql_create_table>
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1</sql_create_table>
 </table>
 <table name="PDVStope" view="colnames">
 <left>1407</left>
@@ -180,8 +180,9 @@
 <left>1053</left>
 <top>466</top>
 <width>178</width>
-<height>363</height>
+<height>400</height>
 <sql_create_table>CREATE TABLE `RacuniStavke` (
+  `ID` int(11) NOT NULL,
   `RacunID` int(11) NOT NULL,
   `RobaID` int(11) NOT NULL,
   `Kolicina` decimal(14,2) NOT NULL,
@@ -197,6 +198,7 @@
   `ModifikatorID` int(11) DEFAULT NULL,
   `VrijemeModifikacije` datetime DEFAULT CURRENT_TIMESTAMP,
   `VrijemeKreiranja` datetime DEFAULT NULL,
+  PRIMARY KEY (`ID`),
   KEY `FK_StavkeRacuna_RobaID` (`RobaID`) USING BTREE,
   KEY `FK_StavkeRacuna_RacunID` (`RacunID`) USING BTREE,
   KEY `FK_StavkeRacuna_KreatorID` (`KreatorID`) USING BTREE,
@@ -245,7 +247,7 @@
   CONSTRAINT `FK_Roba2` FOREIGN KEY (`TipRobe`) REFERENCES `TipoviRobe` (`Sifra`),
   CONSTRAINT `FK_Roba3` FOREIGN KEY (`KreatorID`) REFERENCES `Korisnici` (`ID`),
   CONSTRAINT `FK_Roba4` FOREIGN KEY (`ModifikatorID`) REFERENCES `Korisnici` (`ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8</sql_create_table>
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8</sql_create_table>
 </table>
 <table name="TipoviRobe" view="colnames">
 <left>1284</left>
@@ -260,18 +262,20 @@
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8</sql_create_table>
 </table>
 <table name="RacuniPlacanja" view="colnames">
-<left>517</left>
-<top>242</top>
+<left>638</left>
+<top>205</top>
 <width>145</width>
-<height>142</height>
+<height>162</height>
 <sql_create_table>CREATE TABLE `RacuniPlacanja` (
-  `NacinPlacanje` varchar(3) NOT NULL,
+  `ID` int(11) NOT NULL,
+  `NacinPlacanja` varchar(3) NOT NULL,
   `Racun` int(11) NOT NULL,
   `Iznos` decimal(12,2) NOT NULL,
+  PRIMARY KEY (`ID`),
   KEY `FK_RacuniPlacanja` (`Racun`),
-  KEY `FK_RacuniPlacanja2` (`NacinPlacanje`),
+  KEY `FK_RacuniPlacanja2` (`NacinPlacanja`),
   CONSTRAINT `FK_RacuniPlacanja` FOREIGN KEY (`Racun`) REFERENCES `Racuni` (`ID`),
-  CONSTRAINT `FK_RacuniPlacanja2` FOREIGN KEY (`NacinPlacanje`) REFERENCES `NacinPlacanja` (`Sifra`)
+  CONSTRAINT `FK_RacuniPlacanja2` FOREIGN KEY (`NacinPlacanja`) REFERENCES `NacinPlacanja` (`Sifra`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8</sql_create_table>
 </table>
 </tables>

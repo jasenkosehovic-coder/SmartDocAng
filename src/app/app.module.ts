@@ -1,3 +1,6 @@
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { ToastrModule } from 'ngx-toastr';
+import { SharedService } from './shared/services/shared.service';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -46,6 +49,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { ClickOutsideModule } from 'ng-click-outside';
 import { CoreModule } from './core/core.module';
 import { MatSelectModule } from '@angular/material/select';
+import { JwtHelperService, JwtModule } from '@auth0/angular-jwt';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
@@ -87,6 +91,9 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     MatMenuModule,
     ClickOutsideModule,
     NgxMaskModule.forRoot(),
+    ToastrModule.forRoot(),
+    MatSnackBarModule,
+    JwtModule,
     AgmCoreModule.forRoot({
       apiKey: 'YOUR API KEY',
     }),
@@ -107,6 +114,8 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     PatientService,
     RoomService,
     PaymentService,
+    SharedService,
+    JwtHelperService
   ],
   entryComponents: [
     SimpleDialogComponent,

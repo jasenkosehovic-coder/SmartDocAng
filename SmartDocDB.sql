@@ -218,24 +218,25 @@ insert  into `Racuni`(ID,Datum,Vrijednost,Iznos,Isprintan,Storniran,Pacijent,Pop
 DROP TABLE IF EXISTS `RacuniPlacanja`;
 
 CREATE TABLE `RacuniPlacanja` (
-  `NacinPlacanje` varchar(3) NOT NULL,
+  `ID` int(11) NOT NULL,
+  `NacinPlacanja` varchar(3) NOT NULL,
   `Racun` int(11) NOT NULL,
   `Iznos` decimal(12,2) NOT NULL,
+  PRIMARY KEY (`ID`),
   KEY `FK_RacuniPlacanja` (`Racun`),
-  KEY `FK_RacuniPlacanja2` (`NacinPlacanje`),
+  KEY `FK_RacuniPlacanja2` (`NacinPlacanja`),
   CONSTRAINT `FK_RacuniPlacanja` FOREIGN KEY (`Racun`) REFERENCES `Racuni` (`ID`),
-  CONSTRAINT `FK_RacuniPlacanja2` FOREIGN KEY (`NacinPlacanje`) REFERENCES `NacinPlacanja` (`Sifra`)
+  CONSTRAINT `FK_RacuniPlacanja2` FOREIGN KEY (`NacinPlacanja`) REFERENCES `NacinPlacanja` (`Sifra`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 /*Data for the table `RacuniPlacanja` */
-
-insert  into `RacuniPlacanja`(NacinPlacanje,Racun,Iznos) values ('G',1,'50.00'),('K',1,'50.00'),('V',1,'17.00');
 
 /*Table structure for table `RacuniStavke` */
 
 DROP TABLE IF EXISTS `RacuniStavke`;
 
 CREATE TABLE `RacuniStavke` (
+  `ID` int(11) NOT NULL,
   `RacunID` int(11) NOT NULL,
   `RobaID` int(11) NOT NULL,
   `Kolicina` decimal(14,2) NOT NULL,
@@ -251,6 +252,7 @@ CREATE TABLE `RacuniStavke` (
   `ModifikatorID` int(11) DEFAULT NULL,
   `VrijemeModifikacije` datetime DEFAULT CURRENT_TIMESTAMP,
   `VrijemeKreiranja` datetime DEFAULT NULL,
+  PRIMARY KEY (`ID`),
   KEY `FK_StavkeRacuna_RobaID` (`RobaID`) USING BTREE,
   KEY `FK_StavkeRacuna_RacunID` (`RacunID`) USING BTREE,
   KEY `FK_StavkeRacuna_KreatorID` (`KreatorID`) USING BTREE,
@@ -267,7 +269,7 @@ CREATE TABLE `RacuniStavke` (
 
 /*Data for the table `RacuniStavke` */
 
-insert  into `RacuniStavke`(RacunID,RobaID,Kolicina,PDVStopa,Cijena,Vrijednost,Iznos,DoktorID,Stornirano,Popust,IznosPopusta,KreatorID,ModifikatorID,VrijemeModifikacije,VrijemeKreiranja) values (1,1,'2.00',17,'50.00','100.00','117.00',1,NULL,'0.00','0.00',1,NULL,'2020-05-26 00:30:07',NULL);
+insert  into `RacuniStavke`(ID,RacunID,RobaID,Kolicina,PDVStopa,Cijena,Vrijednost,Iznos,DoktorID,Stornirano,Popust,IznosPopusta,KreatorID,ModifikatorID,VrijemeModifikacije,VrijemeKreiranja) values (0,1,1,'2.00',17,'50.00','100.00','117.00',1,NULL,'0.00','0.00',1,NULL,'2020-05-26 00:30:07',NULL);
 
 /*Table structure for table `Roba` */
 

@@ -1,4 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { AlertService } from './../../shared/services/alert.service';
+import { SharedService } from './../../shared/services/shared.service';
+import { AuthService } from './../../core/auth.service';
+import { Component, OnInit, Input } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
@@ -12,11 +15,16 @@ export class SigninComponent implements OnInit {
   submitted = false;
   returnUrl: string;
   hide = true;
+
   constructor(
     private formBuilder: FormBuilder,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private authService: AuthService,
+    private sharedService: SharedService,
+    private alert: AlertService
   ) {}
+
   ngOnInit() {
     this.loginForm = this.formBuilder.group({
       username: ['',[Validators.required, Validators.minLength(4)]],
@@ -35,20 +43,26 @@ export class SigninComponent implements OnInit {
     if (this.loginForm.invalid)
       return;
     
-      const { username, language } = this.loginForm.value;
+      const { username, language, password } = this.loginForm.value;
 
-      // this.authService.login(username, password).subscribe(
-      //   token => {
-      //     if (!token) {
-      //       return;
-      //     }
-      //     localStorage.setItem('currentUser', JSON.stringify({ username, token }));
-      //     this.router.navigate(['']);
-      //   },
-      //   err => {
-      //     this.alert.error('Invalid username or password');
-      //   }
-      // )
+      this.authService.login(username, password).subscribe(
+        res => {
+          if (!res) {
+            return;
+          }
+          const token = res;//.jwtToken;
+          this.authService.setToken(token);
+          this.sharedService.promijeniJezik(language);
+          //localStorage.setItem('currentUser', JSON.stringify({ username, token }));
+          localStorage.setItem('currentUser', username);
+          localStorage.setItem('typeOfUser', 'Administrator');
+          localStorage.setItem('language', language);
+          this.router.navigate(['/dashboard/main']);
+        },
+        err => {
+          this.alert.showNotification('snackbar-danger','Invalid username or password!!!','top','center');
+        }
+      )
       localStorage.setItem('currentUser', username);
       localStorage.setItem('typeOfUser', 'Administrator');
       localStorage.setItem('language', language);

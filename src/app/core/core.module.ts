@@ -1,3 +1,4 @@
+import { ApiService } from './api.service';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -9,7 +10,8 @@ import { AuthGuard } from './auth.guard';
     CommonModule
   ],
   providers: [
-    AuthGuard
+    AuthGuard,
+    ApiService
   ]
 })
 export class CoreModule { }

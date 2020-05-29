@@ -1,0 +1,22 @@
+export interface PublicPrevod {
+    publicEmail;
+    publicKorisnickoIme;
+    publicListaPredmeta;
+    publicNovaSifraPoslanaNaEmail;
+    publicOdaberiteJezik;
+    publicPogresnoKorisnickoImeIliEmail;
+    publicPogresnoKorisnickoImeIliSifra;
+    publicPretraga;
+    publicPrijavi;
+    publicResetovanjeSifre;
+    publicResetuj;
+    publicResetujSifru;
+    publicSifra;
+    publicSokopMal;
+    publicUnesiKorisnickoIme;
+    publicUnesiSifru;
+    publicUputstvo;
+    publicSokopMalPublicPrijava;
+    publicKorisnickoImeValidacija;
+    publicSifraValidacija;
+}
