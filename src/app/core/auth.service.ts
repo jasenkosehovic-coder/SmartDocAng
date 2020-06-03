@@ -3,7 +3,9 @@ import { Injectable } from '@angular/core';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { Router } from '@angular/router';
 import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { Token } from '@angular/compiler/src/ml_parser/lexer';
+import { mapTo, catchError } from 'rxjs/operators';
 
 @Injectable({
     providedIn: 'root'
@@ -35,6 +37,15 @@ export class AuthService {
 
     logout() {
         localStorage.clear();
+        return this.http.post<any>(this.url + '/logout', {
+          'refreshToken': this.getRefreshToken()
+        }).pipe(top(()=> {
+          localStorage.removeItem('jwt_token');
+        }),mapTo(true),
+        catchError(error => {
+          alert(error.error);
+          return of(false);          
+        }));
     }
 
     get isLoggedIn(): boolean {
@@ -71,6 +82,14 @@ export class AuthService {
 
     decodeToken(token?: string): any {
         return this.jwtHelper.decodeToken(token);
+    }
+
+    getRefreshToken(){
+      // return this.http.post<any>(this.url + '/refresh', {
+      //   'refreshToken':this.refreshToken()
+      // }).pipe(top((tokens: Token)=>{
+      //   this.storeJwtToken(tokens.jwt);
+      // }));
     }
 }
 
