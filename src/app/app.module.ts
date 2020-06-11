@@ -1,3 +1,6 @@
+import { AuthInterceptor, AuthService } from './core/auth.service';
+import { ApiService } from './core/api.service';
+import { AuthGuard } from './core/auth.guard';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { ToastrModule } from 'ngx-toastr';
 import { SharedService } from './shared/services/shared.service';
@@ -12,7 +15,7 @@ import { HeaderComponent } from './layout/header/header.component';
 import { PageLoaderComponent } from './layout/page-loader/page-loader.component';
 import { SidebarComponent } from './layout/sidebar/sidebar.component';
 import { RightSidebarComponent } from './layout/right-sidebar/right-sidebar.component';
-import { LocationStrategy, HashLocationStrategy } from '@angular/common';
+import { LocationStrategy, HashLocationStrategy, CommonModule } from '@angular/common';
 import { DynamicScriptLoaderService } from './shared/services/dynamic-script-loader.service';
 import { AppointmentService } from '../app/appointment/viewappointment/appointment.service';
 import { DoctorsService } from '../app/doctors/alldoctors/doctors.service';
@@ -45,9 +48,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { AgmCoreModule } from '@agm/core';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { ClickOutsideModule } from 'ng-click-outside';
-import { CoreModule } from './core/core.module';
 import { MatSelectModule } from '@angular/material/select';
 import { JwtHelperService, JwtModule } from '@auth0/angular-jwt';
 
@@ -97,11 +99,16 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     AgmCoreModule.forRoot({
       apiKey: 'YOUR API KEY',
     }),
-    CoreModule,
-    MatSelectModule
+    MatSelectModule,
+    CommonModule
   ],
   providers: [
     { provide: LocationStrategy, useClass: HashLocationStrategy },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+  },
     {
       provide: PERFECT_SCROLLBAR_CONFIG,
       useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG,
@@ -115,7 +122,10 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     RoomService,
     PaymentService,
     SharedService,
-    JwtHelperService
+    JwtHelperService,
+    AuthGuard,
+    ApiService,
+    AuthService
   ],
   entryComponents: [
     SimpleDialogComponent,

@@ -19,6 +19,5 @@ export class AuthGuard implements CanActivate {
     console.log("niste logovani");
     this.router.navigate(['/authentication/signin']);
     return false;
-    ;
   }
 }

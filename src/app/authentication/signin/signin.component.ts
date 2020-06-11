@@ -1,3 +1,5 @@
+import { environment } from './../../../environments/environment.prod';
+import { ApiService } from './../../core/api.service';
 import { AlertService } from './../../shared/services/alert.service';
 import { SharedService } from './../../shared/services/shared.service';
 import { AuthService } from './../../core/auth.service';
@@ -22,7 +24,8 @@ export class SigninComponent implements OnInit {
     private router: Router,
     private authService: AuthService,
     private sharedService: SharedService,
-    private alert: AlertService
+    private alert: AlertService,
+    private apiService: ApiService,
   ) {}
 
   ngOnInit() {
@@ -45,12 +48,12 @@ export class SigninComponent implements OnInit {
     
       const { username, language, password } = this.loginForm.value;
 
-      this.authService.login(username, password).subscribe(
+      this.apiService.post(`${environment.API_URL}login`, this.loginForm.valid).subscribe(
         res => {
           if (!res) {
             return;
           }
-          const token = res;//.jwtToken;
+          const token = res.jwtToken;
           this.authService.setToken(token);
           this.sharedService.promijeniJezik(language);
           //localStorage.setItem('currentUser', JSON.stringify({ username, token }));
