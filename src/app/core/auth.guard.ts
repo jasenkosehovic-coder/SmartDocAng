@@ -11,11 +11,9 @@ export class AuthGuard implements CanActivate {
   ) {}
 
   canActivate(): boolean {
-    if(this.authService.isAuthenticated())
+    if(this.authService.isAuthenticated() && this.authService.isLoggedIn)
       return true;
-    if ( this.authService.isLoggedIn) {
-      return true;
-    }
+
     console.log("niste logovani");
     this.router.navigate(['/authentication/signin']);
     return false;

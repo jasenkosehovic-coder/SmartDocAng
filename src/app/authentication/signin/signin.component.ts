@@ -1,5 +1,4 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { environment } from './../../../environments/environment.prod';
 import { ApiService } from './../../core/api.service';
 import { AlertService } from './../../shared/services/alert.service';
 import { SharedService } from './../../shared/services/shared.service';
@@ -55,22 +54,15 @@ export class SigninComponent implements OnInit {
           if (!res) {
             return;
           }
-          const token = res.token;//res.jwtToken;
-          this.authService.setToken(token);
+          this.authService.setToken(res.token);
           this.sharedService.promijeniJezik(language);
-          //localStorage.setItem('currentUser', JSON.stringify({ username, token }));
-          localStorage.setItem('currentUser', res.user);
-          localStorage.setItem('typeOfUser', 'Administrator');
           localStorage.setItem('language', language);
+          this.authService.setSession(res);
           this.router.navigate(['/dashboard/main']);
         },
         (err: HttpErrorResponse) => {
           this.alert.showNotification('snackbar-danger','Invalid username or password!!!','top','center');
         }
       )
-      // localStorage.setItem('currentUser', username);
-      // localStorage.setItem('typeOfUser', 'Administrator');
-      // localStorage.setItem('language', language);
-      // this.router.navigate(['/dashboard/main']);
   }
 }

@@ -13,12 +13,15 @@ export enum RequestMethod {
   Patch = 'PATCH'
 }
 
-@Injectable()
+@Injectable({
+  providedIn: 'root'
+})
 export class ApiService {
 
   predmetiObservable: Observable<any>;
 
   headers = new HttpHeaders({
+    'Accept': 'application/json',
     'Content-Type': 'application/json'
   });
 

@@ -31,27 +31,34 @@ export class AuthService {
         return true;
     }
 
+    setSession(res) {
+      localStorage.setItem('currentUser', res.currentUser);
+      localStorage.setItem('tokenExpiration', res.expiration);
+      localStorage.setItem('imePrezime', res.imePrezime);
+      localStorage.setItem('typeOfUser', res.typeOfUser);
+      //localStorage.setItem('permissions', JSON.stringify(authResult.permissions));
+      localStorage.setItem('admin', res.admin);
+      localStorage.setItem('doktor', res.doktor);
+    }
+
     login(username: string, password: string) {
         var data = "username="+username+"&password="+password+"&grand_type=password";
         var reqHeader = new HttpHeaders({
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Credentials': 'true',
-        'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
+        // 'Access-Control-Allow-Origin': '*',
+        // 'Access-Control-Allow-Credentials': 'true',
+        // 'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
         'Authorization': 'Basic ' + btoa(username + ":" +  password)
         });
         return this.http.post(this.url, data, {headers: reqHeader});
     }
 
     logout() {
-        localStorage.clear();
-        localStorage.removeItem('currentUser');
-        localStorage.removeItem('typeOfUser');
-        localStorage.removeItem('language');
-        localStorage.removeItem('jwt_token');
-        return this.http.post<any>(this.url + '/logout', {
-          'refreshToken': this.getRefreshToken()})
+      localStorage.removeItem('currentUser');
+      localStorage.removeItem('jwt_token');
+      localStorage.clear();
+      //return this.http.post<any>(this.url + '/logout', null);
     }
 
     get isLoggedIn(): boolean {
@@ -89,18 +96,12 @@ export class AuthService {
     decodeToken(token?: string): any {
         return this.jwtHelper.decodeToken(token);
     }
-
-    getRefreshToken(){
-      // return this.http.post<any>(this.url + '/refresh', {
-      //   'refreshToken':this.refreshToken()
-      // }).pipe(top((tokens: Token)=>{
-      //   this.storeJwtToken(tokens.jwt);
-      // }));
-    }
 }
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
+
+  private jwtHelper = new JwtHelperService();
 
   constructor(
     private router: Router,
@@ -112,7 +113,7 @@ export class AuthInterceptor implements HttpInterceptor {
 
     const jwtToken = localStorage.getItem('jwt_token');
 
-    if (jwtToken) {
+    if (!this.jwtHelper.isTokenExpired(jwtToken)) {
       const cloned = req.clone({
         headers: req.headers.set('Authorization', 'Bearer ' + jwtToken)
       });
@@ -120,7 +121,7 @@ export class AuthInterceptor implements HttpInterceptor {
       return next.handle(cloned).subscribe((error) => {
         if (error.type === 401) {
           this.authService.logout();
-          this.router.navigate(['']);
+          this.router.navigate(['/authentication/signin']);
           return Observable.throw(error);
 
         }
