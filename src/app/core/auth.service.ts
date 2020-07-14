@@ -2,9 +2,10 @@ import { environment } from './../../environments/environment.prod';
 import { Injectable } from '@angular/core';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { Router } from '@angular/router';
-import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpClient } from '@angular/common/http';
+import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { mapTo, catchError } from 'rxjs/operators';
+import { base64 } from 'ngx-custom-validators/src/app/base64/validator';
 
 @Injectable({
     providedIn: 'root'
@@ -31,11 +32,23 @@ export class AuthService {
     }
 
     login(username: string, password: string) {
-        return this.http.post(this.url, { username, password });
+        var data = "username="+username+"&password="+password+"&grand_type=password";
+        var reqHeader = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Credentials': 'true',
+        'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
+        'Authorization': 'Basic ' + btoa(username + ":" +  password)
+        });
+        return this.http.post(this.url, data, {headers: reqHeader});
     }
 
     logout() {
         localStorage.clear();
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('typeOfUser');
+        localStorage.removeItem('language');
         localStorage.removeItem('jwt_token');
         return this.http.post<any>(this.url + '/logout', {
           'refreshToken': this.getRefreshToken()})

@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { environment } from './../../../environments/environment.prod';
 import { ApiService } from './../../core/api.service';
 import { AlertService } from './../../shared/services/alert.service';
@@ -48,27 +49,28 @@ export class SigninComponent implements OnInit {
     
       const { username, language, password } = this.loginForm.value;
 
-      this.apiService.post(`${environment.API_URL}login`, this.loginForm.valid).subscribe(
-        res => {
+      //this.apiService.post(`${environment.API_URL}login`, this.loginForm.valid).subscribe(
+      this.authService.login(username, password).subscribe(
+        (res: any) => {
           if (!res) {
             return;
           }
-          const token = res.jwtToken;
+          const token = res.token;//res.jwtToken;
           this.authService.setToken(token);
           this.sharedService.promijeniJezik(language);
           //localStorage.setItem('currentUser', JSON.stringify({ username, token }));
-          localStorage.setItem('currentUser', username);
+          localStorage.setItem('currentUser', res.user);
           localStorage.setItem('typeOfUser', 'Administrator');
           localStorage.setItem('language', language);
           this.router.navigate(['/dashboard/main']);
         },
-        err => {
+        (err: HttpErrorResponse) => {
           this.alert.showNotification('snackbar-danger','Invalid username or password!!!','top','center');
         }
       )
-      localStorage.setItem('currentUser', username);
-      localStorage.setItem('typeOfUser', 'Administrator');
-      localStorage.setItem('language', language);
-      this.router.navigate(['/dashboard/main']);
+      // localStorage.setItem('currentUser', username);
+      // localStorage.setItem('typeOfUser', 'Administrator');
+      // localStorage.setItem('language', language);
+      // this.router.navigate(['/dashboard/main']);
   }
 }

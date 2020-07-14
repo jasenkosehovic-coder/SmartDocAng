@@ -1,3 +1,4 @@
+import { AuthService } from './../../core/auth.service';
 import { DOCUMENT } from '@angular/common';
 import {
   Component,
@@ -19,7 +20,8 @@ export class HeaderComponent implements OnInit {
     @Inject(DOCUMENT) private document: Document,
     private renderer: Renderer2,
     public elementRef: ElementRef,
-    private dataService: RightSidebarService
+    private dataService: RightSidebarService,
+    private authService: AuthService
   ) {}
   notifications: any[] = [
     {
@@ -114,8 +116,6 @@ export class HeaderComponent implements OnInit {
   }
   public logOut(){
     console.log("logout: " + localStorage.getItem('currentUser'));
-    localStorage.removeItem('currentUser');
-    localStorage.removeItem('typeOfUser');
-    localStorage.removeItem('language');
+    this.authService.logout();
   }
 }
