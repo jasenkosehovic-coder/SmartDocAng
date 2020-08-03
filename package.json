@@ -76,7 +76,7 @@
     "owl.carousel": "^2.3.4",
     "popper.js": "^1.16.1",
     "raphael": "^2.3.0",
-    "rxjs": "^6.5.4",
+    "rxjs": "^6.5.3",
     "simple-line-icons": "^2.4.1",
     "sweetalert2": "^9.8.2",
     "tslib": "^1.11.0",

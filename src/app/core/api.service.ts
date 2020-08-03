@@ -22,7 +22,8 @@ export class ApiService {
 
   headers = new HttpHeaders({
     'Accept': 'application/json',
-    'Content-Type': 'application/json'
+    'Content-Type': 'application/json',
+    //'No-Auth': 'True'
   });
 
   constructor(private http: HttpClient) { }

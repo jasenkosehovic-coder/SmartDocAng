@@ -9,6 +9,7 @@ import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { MorrisJsModule } from 'angular-morris-js';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { ChartsModule as chartjsModule } from 'ng2-charts';
+import { DepartmentService } from './department.service';
 
 @NgModule({
   declarations: [
@@ -24,6 +25,9 @@ import { ChartsModule as chartjsModule } from 'ng2-charts';
     PerfectScrollbarModule,
     MatIconModule,
     MatButtonModule
+  ],
+  providers:[
+    DepartmentService
   ]
 })
 export class DepartmentsModule { }

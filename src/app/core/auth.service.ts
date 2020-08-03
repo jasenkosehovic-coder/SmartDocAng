@@ -1,11 +1,10 @@
+import { catchError } from 'rxjs/operators';
 import { environment } from './../../environments/environment.prod';
 import { Injectable } from '@angular/core';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { Router } from '@angular/router';
 import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
-import { mapTo, catchError } from 'rxjs/operators';
-import { base64 } from 'ngx-custom-validators/src/app/base64/validator';
+import { Observable, throwError } from 'rxjs';
 
 @Injectable({
     providedIn: 'root'
@@ -17,7 +16,7 @@ export class AuthService {
     constructor(
         private http: HttpClient
     ) {
-        this.url = `${environment.API_URL}login`;
+        this.url = `${environment.API_URL}/api/login`;
     }
 
     isAuthenticated(): boolean {
@@ -46,9 +45,9 @@ export class AuthService {
         var reqHeader = new HttpHeaders({
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-        // 'Access-Control-Allow-Origin': '*',
-        // 'Access-Control-Allow-Credentials': 'true',
-        // 'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Credentials': 'true',
+        'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
         'Authorization': 'Basic ' + btoa(username + ":" +  password)
         });
         return this.http.post(this.url, data, {headers: reqHeader});
@@ -101,35 +100,31 @@ export class AuthService {
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 
-  private jwtHelper = new JwtHelperService();
-
   constructor(
     private router: Router,
     private authService: AuthService
   ) { }
 
-  intercept(req: HttpRequest<any>,
+  intercept(request: HttpRequest<any>,
     next: HttpHandler): Observable<HttpEvent<any>> {
 
     const jwtToken = localStorage.getItem('jwt_token');
 
-    if (!this.jwtHelper.isTokenExpired(jwtToken)) {
-      const cloned = req.clone({
-        headers: req.headers.set('Authorization', 'Bearer ' + jwtToken)
+    if (jwtToken) {
+      const cloned = request.clone({
+        headers: request.headers.set('Authorization', 'Bearer ' + jwtToken)
       });
 
-      return next.handle(cloned).subscribe((error) => {
-        if (error.type === 401) {
+      return next.handle(cloned).pipe(catchError((error) => {
+        if (error.status === 401) {
           this.authService.logout();
-          this.router.navigate(['/authentication/signin']);
-          return Observable.throw(error);
-
+          this.router.navigate(['login']);
         }
-        return Observable.throw(error);
-      }) as any;
+        return throwError(error);
+      })) as any;
     }
     else {
-      return next.handle(req);
+      return next.handle(request);
     }
   }
 }
