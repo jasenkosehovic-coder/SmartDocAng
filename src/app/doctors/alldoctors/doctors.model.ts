@@ -1,7 +1,7 @@
 import { formatDate } from '@angular/common';
 export class Doctors {
   id: number;
-  img: string;
+  img: Blob;
   name: string;
   email: string;
   date: string;
@@ -9,6 +9,10 @@ export class Doctors {
   mobile: string;
   department: string;
   degree: string;
+  departmentBS: string;
+  departmentEN: string;
+  address: string;
+
   constructor(doctors) {
     {
       this.id = doctors.id || this.getRandomID();

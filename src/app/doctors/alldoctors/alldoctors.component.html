@@ -68,7 +68,8 @@
                                 </ng-container>
                                 <ng-container matColumnDef="img">
                                     <mat-header-cell mat-header-cell *matHeaderCellDef> Image </mat-header-cell>
-                                    <mat-cell mat-cell *matCellDef="let row" class="table-img"> <img [src]="row.img" />
+                                    <mat-cell mat-cell *matCellDef="let row" class="table-img"> 
+                                        <img src="../../../assets/images/logo/korisnikbig.png" />
                                     </mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="name">
@@ -77,15 +78,15 @@
                                 </ng-container>
                                 <ng-container matColumnDef="department">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Department</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.department}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.departmentBS}}</mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="specialization">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Specialization</mat-header-cell>
                                     <mat-cell *matCellDef="let row"> {{row.specialization}}</mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="degree">
-                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Degree</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.degree}}</mat-cell>
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Address</mat-header-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.address}}</mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="mobile">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Mobile</mat-header-cell>
@@ -97,7 +98,7 @@
                                 </ng-container>
                                 <ng-container matColumnDef="date">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Joining Date</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.date | date: 'MM/dd/yyyy'}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.date | date: 'dd-MM-yyyy'}}</mat-cell>
                                 </ng-container>
                                 <!-- actions -->
                                 <ng-container matColumnDef="actions">

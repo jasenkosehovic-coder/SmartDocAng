@@ -1,10 +1,11 @@
+import { environment } from './../../../environments/environment.prod';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Doctors } from './doctors.model';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 @Injectable()
 export class DoctorsService {
-  private readonly API_URL = 'assets/data/doctors.json';
+  private readonly API_URL = `${environment.API_URL}/api/korisnicis/GetDoctors`;
   dataChange: BehaviorSubject<Doctors[]> = new BehaviorSubject<Doctors[]>([]);
   // Temporarily stores data from dialogs
   dialogData: any;
