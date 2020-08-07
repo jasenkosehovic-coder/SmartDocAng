@@ -1,10 +1,10 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { DoctorsService } from './doctors.service';
+import { DoctorsService } from '../doctors.service';
 import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
-import { Doctors } from './doctors.model';
+import { Doctors } from '../doctors.model';
 import { DataSource } from '@angular/cdk/collections';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { BehaviorSubject, fromEvent, merge, Observable } from 'rxjs';
@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-alldoctors',
   templateUrl: './alldoctors.component.html',
-  styleUrls: ['./alldoctors.component.sass']
+  styleUrls: ['./alldoctors.component.css']
 })
 export class AlldoctorsComponent implements OnInit {
   displayedColumns = [

@@ -1,4 +1,3 @@
-import { DoctorService } from './doctor.service';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -55,7 +54,6 @@ import { MaterialFileInputModule } from 'ngx-material-file-input';
     DoctorsRoutingModule
   ],
   providers:[
-    DoctorService
   ]
 })
 export class DoctorsModule {}

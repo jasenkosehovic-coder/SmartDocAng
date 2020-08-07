@@ -7,3 +7,10 @@ Interface	ng g interface my-new-interface
 Enum	ng g enum my-new-enum
 Module	ng g module my-module
 class model ng generate class hero --type=model
+
+//bugovi
+LOGIN:
+-prevesti sve na BOS
+-sesija 30m od zadnje aktivnosti
+-iz druge se prijvljuje
+DOKTORI:

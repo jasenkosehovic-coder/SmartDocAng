@@ -9,6 +9,7 @@ export class AddDoctorComponent {
   docForm: FormGroup;
   hide3 = true;
   agree3 = false;
+  
   constructor(private fb: FormBuilder) {
     this.docForm = this.fb.group({
       first: ['', [Validators.required, Validators.pattern('[a-zA-Z]+')]],

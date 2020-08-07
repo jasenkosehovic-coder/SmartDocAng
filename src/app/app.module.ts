@@ -18,7 +18,7 @@ import { RightSidebarComponent } from './layout/right-sidebar/right-sidebar.comp
 import { LocationStrategy, HashLocationStrategy, CommonModule } from '@angular/common';
 import { DynamicScriptLoaderService } from './shared/services/dynamic-script-loader.service';
 import { AppointmentService } from '../app/appointment/viewappointment/appointment.service';
-import { DoctorsService } from '../app/doctors/alldoctors/doctors.service';
+import { DoctorsService } from './doctors/doctors.service';
 import { StaffService } from '../app/staff/allstaff/staff.service';
 import { PatientService } from '../app/patient/allpatient/patient.service';
 import { RoomService } from '../app/room/allroom/room.service';

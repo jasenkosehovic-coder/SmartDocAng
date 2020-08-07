@@ -1,4 +1,4 @@
-import { environment } from './../../../environments/environment.prod';
+import { environment } from '../../environments/environment.prod';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Doctors } from './doctors.model';

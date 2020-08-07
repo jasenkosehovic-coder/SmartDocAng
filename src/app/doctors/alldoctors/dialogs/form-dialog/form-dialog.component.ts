@@ -1,13 +1,13 @@
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Component, Inject } from '@angular/core';
-import { DoctorsService } from '../../doctors.service';
+import { DoctorsService } from '../../../doctors.service';
 import {
   FormControl,
   Validators,
   FormGroup,
   FormBuilder
 } from '@angular/forms';
-import { Doctors } from '../../doctors.model';
+import { Doctors } from '../../../doctors.model';
 import { formatDate } from '@angular/common';
 @Component({
   selector: 'app-form-dialog',
