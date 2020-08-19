@@ -1,3 +1,5 @@
+import { AuthService } from './../../core/auth.service';
+import { HttpErrorResponse } from '@angular/common/http';
 import { DOCUMENT } from '@angular/common';
 import {
   Component,
@@ -25,11 +27,13 @@ export class SidebarComponent implements OnInit {
   headerHeight = 60;
   korisnik: string;
   tipKorisnika: string;
+  slika: Blob;
 
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private renderer: Renderer2,
-    public elementRef: ElementRef
+    public elementRef: ElementRef,
+    private authService : AuthService
   ) {}
   @HostListener('window:resize', ['$event'])
   windowResizecall(event) {
@@ -63,12 +67,33 @@ export class SidebarComponent implements OnInit {
     }
   }
   ngOnInit() {
-    this.korisnik = localStorage.getItem('imePrezime');
-    this.tipKorisnika = localStorage.getItem('typeOfUser');
-    this.sidebarItems = ROUTES.filter(sidebarItem => sidebarItem);
-    this.initLeftSidebar();
-    this.bodyTag = this.document.body;
+    setTimeout(() => {
+      var id = localStorage.getItem('id');
+      this.authService.getCurrentUser(id).subscribe(
+        (res: any) => {
+          if (!res) {
+            return;
+          }
+          this.slika = res[0].img;
+          console.log("img: " + res[0].img);
+          this.korisnik = localStorage.getItem('imePrezime');
+          this.tipKorisnika = localStorage.getItem('typeOfUser');
+          this.sidebarItems = ROUTES.filter(sidebarItem => sidebarItem);
+          this.initLeftSidebar();
+          this.bodyTag = this.document.body;
+        },
+        (err: HttpErrorResponse) => {
+          console.log("err: " + err.error);
+        }
+      )
+    });
+    
   }
+
+  loadURL(image: Blob): any{
+    return "data:image/jpg;base64,"+image;
+  }
+
   initLeftSidebar() {
     const _this = this;
     // Set menu height

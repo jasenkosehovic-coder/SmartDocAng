@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from './../../core/auth.service';
 import { DOCUMENT } from '@angular/common';
 import {
@@ -116,6 +117,14 @@ export class HeaderComponent implements OnInit {
   }
   public logOut(){
     console.log("logout: " + localStorage.getItem('currentUser'));
-    this.authService.logout();
+    this.authService.logout(localStorage.getItem('id')).subscribe(
+      () => {
+        console.log("logout uredu");
+        this.authService.clear();
+      },
+      (error: HttpErrorResponse) => {
+        console.log(error.name + '-' + error.message);
+      }
+    )
   }
 }

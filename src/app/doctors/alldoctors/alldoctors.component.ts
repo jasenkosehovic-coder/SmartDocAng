@@ -48,7 +48,8 @@ export class AlldoctorsComponent implements OnInit {
     this.router.navigate(['/doctors/edit-doctor']);
   }
   viewProfile(row){
-    this.router.navigate(['/doctors/doctor-profile']);
+    console.log("rowID: " + row.id);
+    this.router.navigate(['/doctors/doctor-profile', row.id]);
   }
   ngOnInit() {
     this.loadData();

@@ -1,3 +1,5 @@
+import { AlertService } from './../../shared/services/alert.service';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Department } from './../department.model';
 import { ApiService } from './../../core/api.service';
 import { DepartmentsModule } from './../departments.module';
@@ -18,14 +20,22 @@ export class DepartmentsComponent implements OnInit {
   constructor(
     private router: Router, 
     private departService: DepartmentService,
-    private apiService: ApiService,
-    private sanitizer : DomSanitizer) { }
+    private alert: AlertService
+    ) { }
 
   ngOnInit(): void {
     this.departService.getDepartments().subscribe((result: Department[]) => {
       this.departments = result;
+    },
+    (error: HttpErrorResponse) => {
+      console.log(error.name + '-' + error.message);
+      this.alert.showNotification(
+        'snackbar-danger',
+        error.name + '\n ' + error.message,
+        'bottom',
+        'center'
+      );
     });
-    //this.apiService.get(`${environment.API_URL}/api/Odjelis`,null,null).subscribe((result: DepartmentsModule[]) => this.departments = result);
   }
 
   fullView(){

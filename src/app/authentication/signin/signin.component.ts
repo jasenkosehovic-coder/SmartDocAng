@@ -59,8 +59,10 @@ export class SigninComponent implements OnInit {
           this.sharedService.promijeniJezik(language);
           localStorage.setItem('language', language);
           this.authService.setSession(res);
-          this.router.navigate(['/dashboard/main']);
-          console.log("3: " + res.token);
+          setTimeout(()=> {
+            this.router.navigate(['/dashboard/main']);
+            console.log("3: " + res.token);
+          }, 1000);
         },
         (err: HttpErrorResponse) => {
           console.log("4: " + HttpErrorResponse);

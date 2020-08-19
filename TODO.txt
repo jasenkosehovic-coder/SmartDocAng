@@ -14,3 +14,4 @@ LOGIN:
 -sesija 30m od zadnje aktivnosti
 -iz druge se prijvljuje
 DOKTORI:
+-admin ima pravo add/edit/delete

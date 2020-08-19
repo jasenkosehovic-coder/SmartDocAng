@@ -1,15 +1,16 @@
 import { environment } from '../../environments/environment.prod';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { Doctors } from './doctors.model';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 @Injectable()
 export class DoctorsService {
-  private readonly API_URL = `${environment.API_URL}/api/korisnicis/GetDoctors`;
+  private readonly API_URL = `${environment.API_URL}`;
   dataChange: BehaviorSubject<Doctors[]> = new BehaviorSubject<Doctors[]>([]);
   // Temporarily stores data from dialogs
   dialogData: any;
   constructor(private httpClient: HttpClient) {}
+  
   get data(): Doctors[] {
     return this.dataChange.value;
   }
@@ -18,7 +19,7 @@ export class DoctorsService {
   }
   /** CRUD METHODS */
   getAllDoctorss(): void {
-    this.httpClient.get<Doctors[]>(this.API_URL).subscribe(
+    this.httpClient.get<Doctors[]>(this.API_URL + '/api/korisnicis/GetDoctors').subscribe(
       data => {
         this.dataChange.next(data);
       },
@@ -36,5 +37,9 @@ export class DoctorsService {
   }
   deleteDoctors(id: number): void {
     console.log(id);
+  }
+  viewDoctor(id: number): Observable<Doctors> {
+    console.log(id);
+    return this.httpClient.get<Doctors>(this.API_URL + '/api/korisnicis/GetDoctorFull/' + id);
   }
 }

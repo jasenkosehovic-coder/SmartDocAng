@@ -16,7 +16,7 @@ export class AuthService {
     constructor(
         private http: HttpClient
     ) {
-        this.url = `${environment.API_URL}/api/login`;
+        this.url = `${environment.API_URL}`;
     }
 
     isAuthenticated(): boolean {
@@ -38,6 +38,7 @@ export class AuthService {
       //localStorage.setItem('permissions', JSON.stringify(authResult.permissions));
       localStorage.setItem('admin', res.admin);
       localStorage.setItem('doktor', res.doktor);
+      localStorage.setItem('id', res.id);
     }
 
     login(username: string, password: string) {
@@ -50,14 +51,24 @@ export class AuthService {
         'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
         'Authorization': 'Basic ' + btoa(username + ":" +  password)
         });
-        return this.http.post(this.url, data, {headers: reqHeader});
+        return this.http.post(this.url + '/api/login', data, {headers: reqHeader});
     }
 
-    logout() {
+    logout(id: string): Observable<any> {
+      console.log("urlaaaa: " + this.url + '/api/login/logout/' + id);
+      return this.http.put(this.url + '/api/login/logout/' + id, id);
+    }
+
+    clear(){
+      console.log('cleared');
       localStorage.removeItem('currentUser');
       localStorage.removeItem('jwt_token');
       localStorage.clear();
-      //return this.http.post<any>(this.url + '/logout', null);
+    }
+
+    getCurrentUser(id: string): Observable<any> {
+      console.log(id);
+      return this.http.get<any>(this.url + '/api/login/GetCurrentUser/' + id);
     }
 
     get isLoggedIn(): boolean {
@@ -117,7 +128,7 @@ export class AuthInterceptor implements HttpInterceptor {
 
       return next.handle(cloned).pipe(catchError((error) => {
         if (error.status === 401) {
-          this.authService.logout();
+          this.authService.clear();
           this.router.navigate(['login']);
         }
         return throwError(error);

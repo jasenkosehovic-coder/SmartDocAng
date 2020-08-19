@@ -18,7 +18,7 @@ const routes: Routes = [
     component: EditDoctorComponent
   },
   {
-    path: 'doctor-profile',
+    path: 'doctor-profile/:id',
     component: DoctorProfileComponent
   }
 ];
