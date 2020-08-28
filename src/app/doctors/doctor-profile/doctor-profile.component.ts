@@ -20,14 +20,14 @@ export class DoctorProfileComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    setTimeout(()=>{
+
       this.route.params.subscribe(parm => this.idDoc = parm['id']);
       console.log('ids: ' + this.idDoc);  
       this.docService.viewDoctor(this.idDoc).subscribe((doc: Doctors) => 
       {
         console.log('docc: ' + doc[0]);
         this.doctorProfile = doc[0];
-        console.log('doc: ' + this.doctorProfile.name);
+        console.log('doc: ' + this.doctorProfile.imePrezime);
       },
       (error: HttpErrorResponse) => {
         console.log(error.name + '-' + error.message);
@@ -39,7 +39,6 @@ export class DoctorProfileComponent implements OnInit {
         );
       }
       );   
-    });
   }
   loadURL(image: Blob): any{
     return "data:image/jpg;base64,"+image;

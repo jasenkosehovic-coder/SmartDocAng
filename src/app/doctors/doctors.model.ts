@@ -1,43 +1,48 @@
 import { formatDate } from '@angular/common';
 export class Doctors {
   id: number;
-  img: Blob;
-  name: string;
-  email: string;
-  date: string;
-  specialization: string;
-  mobile: string;
-  department: string;
-  degree: string;
+  slika: Blob;
+  imePrezime: string;
+  mail: string;
+  vrijemeKreiranja: string;
+  specijalizacija: string;
+  telefon: string;
+  odjel: string;
   departmentBS: string;
   departmentEN: string;
-  address: string;
+  diploma: string;
+  adresa: string;
   active: boolean;
-  gender: string;
-  birth: string;
-  education: string;
-  about: string;
-  expiriance: string;
-
+  pol: string;
+  rodjendan: string;
+  edukacija: string;
+  opis: string;
+  iskustvo: string;
+  korisnickoIme: string;
+  lozinka: string;
+  
   constructor(doctors) {
     {
       this.id = doctors.id || null
-      this.img = doctors.avatar || 'assets/images/user/user1.jpg';
-      this.name = doctors.name || '';
-      this.email = doctors.email || '';
-      this.date = formatDate(new Date(), 'dd-MM-yyyy', 'en') || '';
-      this.specialization = doctors.specialization || '';
-      this.mobile = doctors.mobile || '';
-      this.department = doctors.department || '';
+      this.slika = doctors.slika || 'assets/images/user/user1.jpg';
+      this.imePrezime = doctors.imePrezime || '';
+      this.mail = doctors.mail || '';
+      this.vrijemeKreiranja = formatDate(null, 'dd-MM-yyyy', 'en') || null;
+      this.specijalizacija = doctors.specijalizacija || '';
+      this.telefon = doctors.telefon || '';
+      this.odjel = doctors.odjel || '';
       this.departmentBS = doctors.departmentBS || '';
       this.departmentEN = doctors.departmentEN || '';
+      this.diploma =  doctors.diploma || '';
+      this.adresa =  doctors.adresa || '';
       this.active = doctors.active || true;
-      this.gender = doctors.gender || '';
-      this.birth =  formatDate(doctors.birth, 'dd-MM-yyyy', 'en') || '';
-      this.education = doctors.education || '';
-      this.about = doctors.about || '';
-      this.expiriance = doctors.expiriance || '';
-
+      this.pol = doctors.pol || '';
+      this.rodjendan =  formatDate(null, 'dd-MM-yyyy', 'en') || null;
+      this.edukacija = doctors.edukacija || '';
+      this.opis = doctors.opis || '';
+      this.iskustvo = doctors.iskustvo || '';
+      this.korisnickoIme = doctors.korisnickoIme || '';
+      this.lozinka = doctors.lozinka || '';
     }
   }
 

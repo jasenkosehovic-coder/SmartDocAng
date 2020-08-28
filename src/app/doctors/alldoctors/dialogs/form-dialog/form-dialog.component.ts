@@ -28,8 +28,9 @@ export class FormDialogComponent {
     // Set the defaults
     this.action = data.action;
     if (this.action === 'edit') {
-      this.dialogTitle = data.doctors.name;
+      this.dialogTitle = data.doctors.imePrezime;
       this.doctors = data.doctors;
+      console.log(this.doctors);
     } else {
       this.dialogTitle = 'New Doctors';
       this.doctors = new Doctors({});
@@ -43,28 +44,22 @@ export class FormDialogComponent {
   getErrorMessage() {
     return this.formControl.hasError('required')
       ? 'Required field'
-      : this.formControl.hasError('email')
+      : this.formControl.hasError('mail')
       ? 'Not a valid email'
       : '';
   }
   createContactForm(): FormGroup {
     return this.fb.group({
       id: [this.doctors.id],
-      img: [this.doctors.img],
-      name: [this.doctors.name],
-      email: [this.doctors.email],
-      date: [
-        formatDate(this.doctors.date, 'yyyy-MM-dd', 'en'),
-        [Validators.required]
-      ],
-      specialization: [this.doctors.specialization],
-      mobile: [this.doctors.mobile],
-      department: [this.doctors.department],
-      degree: [this.doctors.degree]
+      imePrezime: [this.doctors.imePrezime],
+      mail: [this.doctors.mail],
+      specijalizacija: [this.doctors.specijalizacija],
+      telefon: [this.doctors.telefon],
+      odjel: [this.doctors.odjel],
+      adresa: [this.doctors.adresa]
     });
   }
   submit() {
-    // emppty stuff
   }
   onNoClick(): void {
     this.dialogRef.close();

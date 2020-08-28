@@ -1,3 +1,4 @@
+import { map } from 'rxjs/operators';
 import { environment } from '../../environments/environment.prod';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -29,14 +30,29 @@ export class DoctorsService {
     );
   }
   // DEMO ONLY, you can find working methods below
-  addDoctors(doctors: Doctors): void {
-    this.dialogData = doctors;
+  addDoctors(doctors: Doctors) {
+    return this.httpClient.post(this.API_URL + '/api/korisnicis/create', doctors).subscribe(
+      data => {
+        this.dialogData = data;
+      },
+      ((error: HttpErrorResponse) => console.log(error.name + ' ' + error.message)
+    ));    
   }
-  updateDoctors(doctors: Doctors): void {
-    this.dialogData = doctors;
+  updateDoctors(doctors: Doctors) {
+    return this.httpClient.put(this.API_URL + '/api/korisnicis/update', doctors).subscribe(
+      data => {
+        this.dialogData = data;
+      },
+      ((error: HttpErrorResponse) => console.log(error.name + ' ' + error.message)
+    ));   
   }
-  deleteDoctors(id: number): void {
-    console.log(id);
+  deleteDoctors(id: number) {
+    return this.httpClient.delete(this.API_URL + '/api/korisnicis/delete/' + id).subscribe(
+      data => {
+        this.dialogData = data;
+      },
+      ((error: HttpErrorResponse) => console.log(error.name + ' ' + error.message)
+    ));    
   }
   viewDoctor(id: number): Observable<Doctors> {
     console.log(id);

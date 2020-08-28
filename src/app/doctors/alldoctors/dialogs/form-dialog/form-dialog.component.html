@@ -2,7 +2,6 @@
     <div class="modalHeader">
         <div class="editRowModal">
             <div class="modalHeader clearfix">
-                <img [src]='doctors.img' alt="avatar">
                 <div class="modal-about">
                     <div class="font-weight-bold p-t-5 p-l-10 font-17">
                         {{dialogTitle}}</div>
@@ -19,19 +18,19 @@
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
                         <mat-label>Name</mat-label>
-                        <input matInput formControlName="name" required>
+                        <input matInput formControlName="imePrezime" required>
                         <mat-icon matSuffix>face</mat-icon>
-                        <mat-error *ngIf="doctorsForm.get('name').hasError('required')">
+                        <mat-error *ngIf="doctorsForm.get('imePrezime').hasError('required')">
                             Name is required
                         </mat-error>
                     </mat-form-field>
                 </div>
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
-                        <mat-label>department</mat-label>
-                        <input matInput formControlName="department" required>
+                        <mat-label>Department</mat-label>
+                        <input matInput formControlName="odjel" required>
                         <mat-icon matSuffix>business_center</mat-icon>
-                        <mat-error *ngIf="doctorsForm.get('department').hasError('required')">
+                        <mat-error *ngIf="doctorsForm.get('odjel').hasError('required')">
                             Department is required
                         </mat-error>
                     </mat-form-field>
@@ -41,20 +40,21 @@
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
                         <mat-label>Specialization</mat-label>
-                        <input matInput formControlName="specialization" required>
+                        <input matInput formControlName="specijalizacija" required>
                         <mat-icon matSuffix>flag</mat-icon>
-                        <mat-error *ngIf="doctorsForm.get('specialization').hasError('required')">
+                        <mat-error *ngIf="doctorsForm.get('specijalizacija').hasError('required')">
                             Specialization is required
                         </mat-error>
                     </mat-form-field>
                 </div>
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
-                        <mat-label>Degree</mat-label>
-                        <input matInput formControlName="degree" required>
-                        <mat-icon matSuffix>school</mat-icon>
-                        <mat-error *ngIf="doctorsForm.get('degree').hasError('required')">
-                            Department is required
+                        <mat-label>Address</mat-label>
+                        <input matInput formControlName="adresa" required>
+                        <mat-icon matSuffix>home</mat-icon>
+                        <mat-error
+                            *ngIf="doctorsForm.get('adresa').hasError('required')">
+                            Please enter a valid address
                         </mat-error>
                     </mat-form-field>
                 </div>
@@ -63,9 +63,9 @@
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
                         <mat-label>Mobile</mat-label>
-                        <input matInput formControlName="mobile" type="number">
+                        <input matInput formControlName="telefon" required>
                         <mat-icon matSuffix>phone</mat-icon>
-                        <mat-error *ngIf="doctorsForm.get('mobile').hasError('required')">
+                        <mat-error *ngIf="doctorsForm.get('telefon').hasError('required')">
                             Mobile is required
                         </mat-error>
                     </mat-form-field>
@@ -73,24 +73,11 @@
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
                         <mat-label>Email</mat-label>
-                        <input matInput formControlName="email" required>
-                        <mat-icon matSuffix>email</mat-icon>
+                        <input matInput formControlName="mail" required>
+                        <mat-icon matSuffix>mail</mat-icon>
                         <mat-error
-                            *ngIf="doctorsForm.get('email').hasError('required') || doctorsForm.get('email').touched">
+                            *ngIf="doctorsForm.get('mail').hasError('required') || doctorsForm.get('mail').touched">
                             Please enter a valid email address
-                        </mat-error>
-                    </mat-form-field>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
-                    <mat-form-field class="example-full-width" appearance="outline">
-                        <mat-label>Joining date</mat-label>
-                        <input matInput [matDatepicker]="picker" formControlName="date">
-                        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-                        <mat-datepicker #picker touchUi></mat-datepicker>
-                        <mat-error *ngIf="doctorsForm.get('date').hasError('required')">
-                            Please select date
                         </mat-error>
                     </mat-form-field>
                 </div>

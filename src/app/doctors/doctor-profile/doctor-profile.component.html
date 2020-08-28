@@ -26,15 +26,15 @@
                     <div class="m-b-20">
                         <div class="contact-grid">
                             <div class="profile-header bg-dark">
-                                <div class="user-name">{{doctorProfile.name}}</div>
-                                <div class="name-center">{{doctorProfile.specialization}}</div>
+                                <div class="user-name">{{doctorProfile.imePrezime}}</div>
+                                <div class="name-center">{{doctorProfile.specijalizacija}}</div>
                             </div>
-                            <img src="{{loadURL(doctorProfile.img)}}" class="user-img" alt="Image not found" onerror="this.src='../../../../assets/images/logo/korisnikbig.png';">
+                            <img src="{{loadURL(doctorProfile.slika)}}" class="user-img" alt="Image not found" onerror="this.src='../../../../assets/images/logo/korisnikbig.png';">
                                 <div class="user-name">{{doctorProfile.departmentBS}}</div>
-                                <br />{{doctorProfile.address}}
+                                <br />{{doctorProfile.adresa}}
                             <div>
                                 <span class="phone">
-                                    <i class="material-icons">phone</i>{{doctorProfile.mobile}}</span>
+                                    <i class="material-icons">phone</i>{{doctorProfile.telefon}}</span>
                             </div>
                         </div>
                     </div>
@@ -47,15 +47,15 @@
                     </ul>
                     <div class="tab-content">
                         <div class="tab-pane body active" id="about">
-                            <p class="text-default">{{doctorProfile.about}}</p>
+                            <p class="text-default">{{doctorProfile.opis}}</p>
                             <small class="text-muted">Gender: </small>
-                            <p>{{doctorProfile.gender}}</p>
+                            <p>{{doctorProfile.pol}}</p>
                             <hr>
                             <small class="text-muted">Birthday: </small>
-                            <p>{{doctorProfile.birth | date: 'dd-MM-yyyy'}}</p>
+                            <p>{{doctorProfile.rodjendan | date: 'dd-MM-yyyy'}}</p>
                             <hr>
                             <small class="text-muted">Degree: </small>
-                            <p>{{doctorProfile.degree}}</p>
+                            <p>{{doctorProfile.diploma}}</p>
                             <hr>
                         </div>
                         <div class="tab-pane body" id="skills">
@@ -112,17 +112,17 @@
                                             <div class="col-md-3 col-6 b-r">
                                                 <strong>Mobile</strong>
                                                 <br>
-                                                <p class="text-muted">{{doctorProfile.mobile}}</p>
+                                                <p class="text-muted">{{doctorProfile.telefon}}</p>
                                             </div>
                                             <div class="col-md-3 col-6 b-r">
                                                 <strong>Email</strong>
                                                 <br>
-                                                <p class="text-muted">{{doctorProfile.email}}</p>
+                                                <p class="text-muted">{{doctorProfile.mail}}</p>
                                             </div>
                                             <div class="col-md-3 col-6">
                                                 <strong>Joining Date</strong>
                                                 <br>
-                                                <p class="text-muted">{{doctorProfile.date | date: 'dd-MM-yyyy'}}</p>
+                                                <p class="text-muted">{{doctorProfile.vrijemeKreiranja | date: 'dd-MM-yyyy'}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -134,7 +134,7 @@
                                         <h2>Education</h2>
                                     </div>
                                     <div class="body">
-                                        <p class="text-default">{{doctorProfile.education}}</p>
+                                        <p class="text-default">{{doctorProfile.edukacija}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -144,7 +144,7 @@
                                         <h2>Experience</h2>
                                     </div>
                                     <div class="body">
-                                        <p class="text-default">{{doctorProfile.expiriance}}</p>
+                                        <p class="text-default">{{doctorProfile.iskustvo}}</p>
                                     </div>
                                 </div>
                             </div>

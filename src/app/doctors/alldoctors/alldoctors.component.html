@@ -66,39 +66,39 @@
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Id</mat-header-cell>
                                     <mat-cell *matCellDef="let row">{{row.id}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="img">
+                                <ng-container matColumnDef="slika">
                                     <mat-header-cell mat-header-cell *matHeaderCellDef> Image </mat-header-cell>
                                     <mat-cell mat-cell *matCellDef="let row" class="table-img"> 
                                         <img src="../../../assets/images/logo/korisnikbig.png" />
                                     </mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="name">
+                                <ng-container matColumnDef="imePrezime">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Name</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.name}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.imePrezime}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="department">
+                                <ng-container matColumnDef="odjel">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Department</mat-header-cell>
                                     <mat-cell *matCellDef="let row"> {{row.departmentBS}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="specialization">
+                                <ng-container matColumnDef="specijalizacija">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Specialization</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.specialization}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.specijalizacija}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="degree">
+                                <ng-container matColumnDef="adresa">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Address</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.address}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.adresa}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="mobile">
+                                <ng-container matColumnDef="telefon">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Mobile</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.mobile}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.telefon}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="email">
+                                <ng-container matColumnDef="mail">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Email</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.email}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.mail}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="date">
+                                <ng-container matColumnDef="vrijemeKreiranja">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Joining Date</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.date | date: 'dd-MM-yyyy'}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.vrijemeKreiranja | date: 'dd-MM-yyyy'}}</mat-cell>
                                 </ng-container>
                                 <!-- actions -->
                                 <ng-container matColumnDef="actions">

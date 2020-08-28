@@ -18,15 +18,16 @@ import { Router } from '@angular/router';
   styleUrls: ['./alldoctors.component.css']
 })
 export class AlldoctorsComponent implements OnInit {
+
   displayedColumns = [
-    'img',
-    'name',
-    'department',
-    'specialization',
-    'degree',
-    'mobile',
-    'email',
-    'date',
+    'slika',
+    'imePrezime',
+    'odjel',
+    'specijalizacija',
+    'adresa',
+    'telefon',
+    'mail',
+    'vrijemeKreiranja',
     'actions'
   ];
   exampleDatabase: DoctorsService | null;
@@ -153,6 +154,7 @@ export class AlldoctorsComponent implements OnInit {
         this.dataSource.filter = this.filter.nativeElement.value;
       });
   }
+  
   showNotification(colorName, text, placementFrom, placementAlign) {
     this.snackBar.open(text, '', {
       duration: 2000,
@@ -199,9 +201,9 @@ export class ExampleDataSource extends DataSource<Doctors> {
           .filter((doctors: Doctors) => {
             const searchStr = (
               doctors.id +
-              doctors.name +
-              doctors.email +
-              doctors.mobile
+              doctors.imePrezime +
+              doctors.mail +
+              doctors.telefon
             ).toLowerCase();
             return searchStr.indexOf(this.filter.toLowerCase()) !== -1;
           });
@@ -230,20 +232,20 @@ export class ExampleDataSource extends DataSource<Doctors> {
         case 'id':
           [propertyA, propertyB] = [a.id, b.id];
           break;
-        case 'name':
-          [propertyA, propertyB] = [a.name, b.name];
+        case 'imePrezime':
+          [propertyA, propertyB] = [a.imePrezime, b.imePrezime];
           break;
-        case 'email':
-          [propertyA, propertyB] = [a.email, b.email];
+        case 'mail':
+          [propertyA, propertyB] = [a.mail, b.mail];
           break;
-        case 'date':
-          [propertyA, propertyB] = [a.date, b.date];
+        case 'vrijemeKreiranja':
+          [propertyA, propertyB] = [a.vrijemeKreiranja, b.vrijemeKreiranja];
           break;
-        case 'time':
-          [propertyA, propertyB] = [a.department, b.department];
+        case 'odjel':
+          [propertyA, propertyB] = [a.odjel, b.odjel];
           break;
-        case 'mobile':
-          [propertyA, propertyB] = [a.mobile, b.mobile];
+        case 'telefon':
+          [propertyA, propertyB] = [a.telefon, b.telefon];
           break;
       }
       const valueA = isNaN(+propertyA) ? propertyA : +propertyA;
