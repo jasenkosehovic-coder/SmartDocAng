@@ -111,6 +111,7 @@ export class AlldoctorsComponent implements OnInit {
       }
     });
   }
+
   deleteItem(i: number, row) {
     this.index = i;
     this.id = row.id;
@@ -118,6 +119,7 @@ export class AlldoctorsComponent implements OnInit {
       data: row
     });
     dialogRef.afterClosed().subscribe(result => {
+      console.log(result);
       if (result === 1) {
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
@@ -134,6 +136,7 @@ export class AlldoctorsComponent implements OnInit {
       }
     });
   }
+
   private refreshTable() {
     this.paginator._changePageSize(this.paginator.pageSize);
   }

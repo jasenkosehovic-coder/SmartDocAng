@@ -1,36 +1,103 @@
-import { Component } from '@angular/core';
+import { map } from 'rxjs/operators';
+import { fromEvent, Observable } from 'rxjs';
+import { Doctors } from './../doctors.model';
+import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { AlertService } from './../../shared/services/alert.service';
+import { DoctorsService } from './../doctors.service';
+import { Department } from './../../departments/department.model';
+import { DepartmentService } from './../../departments/department.service';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { base64 } from 'ngx-custom-validators/src/app/base64/validator';
+import { FileInput, FileValidator } from 'ngx-material-file-input';
 @Component({
   selector: 'app-add-doctor',
   templateUrl: './add-doctor.component.html',
   styleUrls: ['./add-doctor.component.sass']
 })
-export class AddDoctorComponent {
+export class AddDoctorComponent implements OnInit {
   docForm: FormGroup;
   hide3 = true;
   agree3 = false;
-  
-  constructor(private fb: FormBuilder) {
+  departments: Department[];
+  doctor: Doctors;
+  imgSrc: Blob = null;
+  maxSize: number = 1048576;
+
+  constructor(private fb: FormBuilder,
+    private departService: DepartmentService,
+    private docService: DoctorsService,
+    private alert: AlertService,
+    private router: Router) {
     this.docForm = this.fb.group({
-      first: ['', [Validators.required, Validators.pattern('[a-zA-Z]+')]],
-      last: [''],
-      gender: ['', [Validators.required]],
-      mobile: ['', [Validators.required]],
-      password: ['', [Validators.required]],
-      conformPassword: ['', [Validators.required]],
-      designation: [''],
-      department: [''],
-      address: [''],
-      email: [
-        '',
-        [Validators.required, Validators.email, Validators.minLength(5)]
-      ],
-      dob: ['', [Validators.required]],
-      education: [''],
-      uploadImg: ['']
+      imePrezime: ['', [Validators.required, Validators.pattern('[a-zA-Z]+'), Validators.minLength(10)]],
+      korisnickoIme: ['', [Validators.required, Validators.pattern('[a-zA-Z]+'), Validators.minLength(5)]],
+      pol: ['', [Validators.required]],
+      telefon: ['', [Validators.required]],
+      lozinka: ['', [Validators.required, Validators.minLength(6)]],
+      diploma: [''],
+      adresa: [''],
+      odjel: ['', [Validators.required]],
+      specijalizacija: [''],
+      mail: ['', [Validators.required, Validators.email, Validators.minLength(5)]],
+      rodjendan: [null],
+      opis: [''],
+      slika: [undefined],
+      edukacija: [''],
+      iskustvo: ['']
     });
   }
-  onSubmit() {
-    console.log('Form Value', this.docForm.value);
+
+  ngOnInit(): void {
+
+    setTimeout(() => {
+      this.departService.getDepartments().subscribe((result: Department[]) => {
+        this.departments = result;
+        console.log("odjeli: " + this.departments);
+      });
+    });
   }
+
+  onSubmit() {
+
+    this.doctor = Object.assign({}, this.docForm.value);
+    var base64Img = String(this.imgSrc);
+    //base64Img = base64Img.split(',')[1];
+    if(this.imgSrc)
+      this.doctor.slika = this.imgSrc.slice(base64Img.indexOf(',') + 1, base64Img.length);
+    
+      console.log('Form Value', base64Img);
+    this.docService.addDoctors(this.doctor)
+      .subscribe(
+        data => {
+          this.alert.success("Doctor created...", "Success")
+          this.router.navigate(['/doctors/allDoctors']);
+        },
+        ((error: HttpErrorResponse) => this.alert.error(error.message + ' ' + error.name)
+        ));
+  }
+
+  readFile(file: File | Blob): Observable<any> {
+    const reader = new FileReader();
+    let loadend = fromEvent(reader, 'loadend').pipe(
+      map((read: any) => {
+        return read.target.result;
+      })
+    );
+    reader.readAsDataURL(file);
+    return loadend;
+  }
+
+  onFileChange(event) {
+    if (event.slika) {
+      this.readFile(<File>event.slika.files[0]).subscribe(res => {
+        console.log(res);
+        this.imgSrc = res;
+        //this.docForm.get('slika').patchValue( new FileInput([res]) );
+      });
+    } else
+      this.imgSrc = null;
+  }
+
 }

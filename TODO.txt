@@ -15,3 +15,5 @@ LOGIN:
 -iz druge se prijvljuje
 DOKTORI:
 -admin ima pravo add/edit/delete
+-dtp format dd.MM.yyyy
+-delete response doktor

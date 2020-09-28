@@ -12,7 +12,7 @@ export class Doctors {
   departmentEN: string;
   diploma: string;
   adresa: string;
-  active: boolean;
+  aktivan: boolean;
   pol: string;
   rodjendan: string;
   edukacija: string;
@@ -20,6 +20,8 @@ export class Doctors {
   iskustvo: string;
   korisnickoIme: string;
   lozinka: string;
+  kreatorID: number;
+  modifikatorID: number;
   
   constructor(doctors) {
     {
@@ -35,7 +37,7 @@ export class Doctors {
       this.departmentEN = doctors.departmentEN || '';
       this.diploma =  doctors.diploma || '';
       this.adresa =  doctors.adresa || '';
-      this.active = doctors.active || true;
+      this.aktivan = doctors.active || true;
       this.pol = doctors.pol || '';
       this.rodjendan =  formatDate(null, 'dd-MM-yyyy', 'en') || null;
       this.edukacija = doctors.edukacija || '';
@@ -43,6 +45,8 @@ export class Doctors {
       this.iskustvo = doctors.iskustvo || '';
       this.korisnickoIme = doctors.korisnickoIme || '';
       this.lozinka = doctors.lozinka || '';
+      this.kreatorID = doctors.kreatorID || null
+      this.modifikatorID = doctors.modifikatorID || null
     }
   }
 

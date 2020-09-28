@@ -1,3 +1,5 @@
+import { MAT_DATE_LOCALE } from '@angular/material/core';
+import { DepartmentService } from './../departments/department.service';
 import { DoctorsService } from './doctors.service';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -55,7 +57,8 @@ import { MaterialFileInputModule } from 'ngx-material-file-input';
     DoctorsRoutingModule
   ],
   providers:[
-    DoctorsService
-  ]
+    DoctorsService,
+    DepartmentService,
+    DoctorsService]
 })
 export class DoctorsModule {}

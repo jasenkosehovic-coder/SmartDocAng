@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Doctors } from './doctors.model';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { number } from 'ngx-custom-validators/src/app/number/validator';
 @Injectable()
 export class DoctorsService {
   private readonly API_URL = `${environment.API_URL}`;
@@ -31,13 +32,11 @@ export class DoctorsService {
   }
   // DEMO ONLY, you can find working methods below
   addDoctors(doctors: Doctors) {
-    return this.httpClient.post(this.API_URL + '/api/korisnicis/create', doctors).subscribe(
-      data => {
-        this.dialogData = data;
-      },
-      ((error: HttpErrorResponse) => console.log(error.name + ' ' + error.message)
-    ));    
+    doctors.kreatorID = Number(localStorage.getItem('id'));
+    doctors.modifikatorID = Number(localStorage.getItem('id'));
+    return this.httpClient.post(this.API_URL + '/api/korisnicis/createDoctor', doctors);
   }
+
   updateDoctors(doctors: Doctors) {
     return this.httpClient.put(this.API_URL + '/api/korisnicis/update', doctors).subscribe(
       data => {
@@ -50,6 +49,7 @@ export class DoctorsService {
     return this.httpClient.delete(this.API_URL + '/api/korisnicis/delete/' + id).subscribe(
       data => {
         this.dialogData = data;
+        console.log(data);
       },
       ((error: HttpErrorResponse) => console.log(error.name + ' ' + error.message)
     ));    
