@@ -8,7 +8,7 @@ import { DoctorsService } from './../doctors.service';
 import { Department } from './../../departments/department.model';
 import { DepartmentService } from './../../departments/department.service';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { base64 } from 'ngx-custom-validators/src/app/base64/validator';
 import { FileInput, FileValidator } from 'ngx-material-file-input';
 @Component({
@@ -98,6 +98,10 @@ export class AddDoctorComponent implements OnInit {
       });
     } else
       this.imgSrc = null;
+  }
+
+  get ddDateField(): AbstractControl {
+    return this.docForm.controls.rodjendan;
   }
 
 }

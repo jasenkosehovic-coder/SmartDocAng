@@ -41,14 +41,14 @@ export class AlldoctorsComponent implements OnInit {
     public doctorsService: DoctorsService,
     private snackBar: MatSnackBar,
     private router: Router
-  ) {}
+  ) { }
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
-  fullEdit(row){
+  fullEdit(row) {
     this.router.navigate(['/doctors/edit-doctor']);
   }
-  viewProfile(row){
+  viewProfile(row) {
     console.log("rowID: " + row.id);
     this.router.navigate(['/doctors/doctor-profile', row.id]);
   }
@@ -120,7 +120,7 @@ export class AlldoctorsComponent implements OnInit {
     });
     dialogRef.afterClosed().subscribe(result => {
       console.log(result);
-      if (result === 1) {
+      if (result === true) {
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
         );
@@ -130,6 +130,15 @@ export class AlldoctorsComponent implements OnInit {
         this.showNotification(
           'snackbar-danger',
           'Delete Record Successfully...!!!',
+          'bottom',
+          'center'
+        );
+      } else if (result === false) {
+
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
           'bottom',
           'center'
         );
@@ -157,7 +166,7 @@ export class AlldoctorsComponent implements OnInit {
         this.dataSource.filter = this.filter.nativeElement.value;
       });
   }
-  
+
   showNotification(colorName, text, placementFrom, placementAlign) {
     this.snackBar.open(text, '', {
       duration: 2000,
@@ -222,7 +231,7 @@ export class ExampleDataSource extends DataSource<Doctors> {
       })
     );
   }
-  disconnect() {}
+  disconnect() { }
   /** Returns a sorted copy of the database data. */
   sortData(data: Doctors[]): Doctors[] {
     if (!this._sort.active || this._sort.direction === '') {

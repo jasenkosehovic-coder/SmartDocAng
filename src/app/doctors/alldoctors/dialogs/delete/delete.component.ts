@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Component, Inject } from '@angular/core';
 import { DoctorsService } from '../../../doctors.service';
@@ -13,9 +14,19 @@ export class DeleteDialogComponent {
     public doctorsService: DoctorsService
   ) {}
   onNoClick(): void {
-    this.dialogRef.close();
+    this.dialogRef.close(false);
   }
   confirmDelete(): void {
-    this.doctorsService.deleteDoctors(this.data.id);
+    this.dialogRef.close("error");
+    this.doctorsService.deleteDoctors(this.data.id).subscribe(
+      data => {
+        console.log("delete: " + data);
+        this.dialogRef.close(true);
+      },
+      ((error: HttpErrorResponse) => {
+        this.dialogRef.close(error.message);
+        console.log(error.name + ' ' + error.message);        
+      }
+    ));    
   }
 }

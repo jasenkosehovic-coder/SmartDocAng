@@ -46,13 +46,7 @@ export class DoctorsService {
     ));   
   }
   deleteDoctors(id: number) {
-    return this.httpClient.delete(this.API_URL + '/api/korisnicis/delete/' + id).subscribe(
-      data => {
-        this.dialogData = data;
-        console.log(data);
-      },
-      ((error: HttpErrorResponse) => console.log(error.name + ' ' + error.message)
-    ));    
+    return this.httpClient.delete(this.API_URL + '/api/korisnicis/delete/' + id);
   }
   viewDoctor(id: number): Observable<Doctors> {
     console.log(id);

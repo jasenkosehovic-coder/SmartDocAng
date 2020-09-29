@@ -128,6 +128,10 @@
                                         <input matInput [matDatepicker]="picker" formControlName="rodjendan">
                                         <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                                         <mat-datepicker #picker touchUi></mat-datepicker>
+                                        <mat-error
+                                            *ngIf="docForm.get('rodjendan').hasError('rodjendan') && docForm.get('rodjendan').touched">
+                                            Please enter a valid date
+                                        </mat-error>
                                     </mat-form-field>
                                 </div>
                             </div>
