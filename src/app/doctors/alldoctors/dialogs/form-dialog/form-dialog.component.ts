@@ -8,7 +8,7 @@ import {
   FormBuilder
 } from '@angular/forms';
 import { Doctors } from '../../../doctors.model';
-import { formatDate } from '@angular/common';
+
 @Component({
   selector: 'app-form-dialog',
   templateUrl: './form-dialog.component.html',
@@ -30,7 +30,6 @@ export class FormDialogComponent {
     if (this.action === 'edit') {
       this.dialogTitle = data.doctors.imePrezime;
       this.doctors = data.doctors;
-      console.log(this.doctors);
     } else {
       this.dialogTitle = 'New Doctors';
       this.doctors = new Doctors({});
@@ -38,8 +37,8 @@ export class FormDialogComponent {
     this.doctorsForm = this.createContactForm();
   }
   formControl = new FormControl('', [
-    Validators.required
-    // Validators.email,
+    Validators.required,
+    Validators.email,
   ]);
   getErrorMessage() {
     return this.formControl.hasError('required')

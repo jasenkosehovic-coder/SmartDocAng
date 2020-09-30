@@ -38,18 +38,13 @@ export class DoctorsService {
   }
 
   updateDoctors(doctors: Doctors) {
-    return this.httpClient.put(this.API_URL + '/api/korisnicis/update', doctors).subscribe(
-      data => {
-        this.dialogData = data;
-      },
-      ((error: HttpErrorResponse) => console.log(error.name + ' ' + error.message)
-    ));   
+    doctors.modifikatorID = Number(localStorage.getItem('id'));
+    return this.httpClient.put(this.API_URL + '/api/korisnicis/update', doctors);
   }
   deleteDoctors(id: number) {
     return this.httpClient.delete(this.API_URL + '/api/korisnicis/delete/' + id);
   }
   viewDoctor(id: number): Observable<Doctors> {
-    console.log(id);
     return this.httpClient.get<Doctors>(this.API_URL + '/api/korisnicis/GetDoctorFull/' + id);
   }
 }

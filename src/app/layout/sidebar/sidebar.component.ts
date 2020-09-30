@@ -75,7 +75,6 @@ export class SidebarComponent implements OnInit {
             return;
           }
           this.slika = res[0].img;
-          console.log("img: " + res[0].img);
           this.korisnik = localStorage.getItem('imePrezime');
           this.tipKorisnika = localStorage.getItem('typeOfUser');
           this.sidebarItems = ROUTES.filter(sidebarItem => sidebarItem);

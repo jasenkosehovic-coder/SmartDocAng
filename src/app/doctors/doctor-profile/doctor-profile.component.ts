@@ -23,23 +23,23 @@ export class DoctorProfileComponent implements OnInit {
 
       this.route.params.subscribe(parm => this.idDoc = parm['id']);
       console.log('ids: ' + this.idDoc);  
-      this.docService.viewDoctor(this.idDoc).subscribe((doc: Doctors) => 
-      {
-        console.log('docc: ' + doc[0]);
-        this.doctorProfile = doc[0];
-        console.log('doc: ' + this.doctorProfile.imePrezime);
-      },
-      (error: HttpErrorResponse) => {
-        console.log(error.name + '-' + error.message);
-        this.alert.showNotification(
-          'snackbar-danger',
-          error.name + '\n ' + error.message,
-          'bottom',
-          'center'
-        );
-      }
-      );   
+      setTimeout(() => {
+        this.docService.viewDoctor(this.idDoc).subscribe((doc: Doctors) => 
+        {
+          this.doctorProfile = doc[0];
+        },
+        (error: HttpErrorResponse) => {
+          console.log(error.name + '-' + error.message);
+          this.alert.showNotification(
+            'snackbar-danger',
+            error.name + '\n ' + error.message,
+            'bottom',
+            'center'
+          );
+        }); 
+      });  
   }
+
   loadURL(image: Blob): any{
     return "data:image/jpg;base64,"+image;
   }

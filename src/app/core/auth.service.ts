@@ -55,7 +55,6 @@ export class AuthService {
     }
 
     logout(id: string): Observable<any> {
-      console.log("urlaaaa: " + this.url + '/api/login/logout/' + id);
       return this.http.put(this.url + '/api/login/logout/' + id, id);
     }
 
@@ -67,7 +66,6 @@ export class AuthService {
     }
 
     getCurrentUser(id: string): Observable<any> {
-      console.log(id);
       return this.http.get<any>(this.url + '/api/login/GetCurrentUser/' + id);
     }
 

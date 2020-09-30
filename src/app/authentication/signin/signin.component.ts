@@ -47,25 +47,22 @@ export class SigninComponent implements OnInit {
       return;
     
       const { username, language, password } = this.loginForm.value;
-      console.log("1: " + username);
       //this.apiService.post(`${environment.API_URL}/api/login`, this.loginForm.valid).subscribe(
       this.authService.login(username, password).subscribe(
         (res: any) => {
           if (!res) {
             return;
           }
-          console.log("2: " + res.token);
+          console.log("token: " + res.token);
           this.authService.setToken(res.token);
           this.sharedService.promijeniJezik(language);
           localStorage.setItem('language', language);
           this.authService.setSession(res);
           setTimeout(()=> {
             this.router.navigate(['/dashboard/main']);
-            console.log("3: " + res.token);
           }, 1000);
         },
         (err: HttpErrorResponse) => {
-          console.log("4: " + HttpErrorResponse);
           this.alert.showNotification('snackbar-danger','Invalid username or password!!!','top','center');
         }
       )

@@ -46,10 +46,9 @@ export class AlldoctorsComponent implements OnInit {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
   fullEdit(row) {
-    this.router.navigate(['/doctors/edit-doctor']);
+    this.router.navigate(['/doctors/edit-doctor', row.id]);
   }
   viewProfile(row) {
-    console.log("rowID: " + row.id);
     this.router.navigate(['/doctors/doctor-profile', row.id]);
   }
   ngOnInit() {
@@ -119,7 +118,6 @@ export class AlldoctorsComponent implements OnInit {
       data: row
     });
     dialogRef.afterClosed().subscribe(result => {
-      console.log(result);
       if (result === true) {
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id

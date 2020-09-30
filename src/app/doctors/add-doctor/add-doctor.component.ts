@@ -9,8 +9,7 @@ import { Department } from './../../departments/department.model';
 import { DepartmentService } from './../../departments/department.service';
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { base64 } from 'ngx-custom-validators/src/app/base64/validator';
-import { FileInput, FileValidator } from 'ngx-material-file-input';
+
 @Component({
   selector: 'app-add-doctor',
   templateUrl: './add-doctor.component.html',
@@ -31,8 +30,8 @@ export class AddDoctorComponent implements OnInit {
     private alert: AlertService,
     private router: Router) {
     this.docForm = this.fb.group({
-      imePrezime: ['', [Validators.required, Validators.pattern('[a-zA-Z]+'), Validators.minLength(10)]],
-      korisnickoIme: ['', [Validators.required, Validators.pattern('[a-zA-Z]+'), Validators.minLength(5)]],
+      imePrezime: ['', [Validators.required, Validators.minLength(10)]],
+      korisnickoIme: ['', [Validators.required, Validators.minLength(5)]],
       pol: ['', [Validators.required]],
       telefon: ['', [Validators.required]],
       lozinka: ['', [Validators.required, Validators.minLength(6)]],
@@ -54,7 +53,6 @@ export class AddDoctorComponent implements OnInit {
     setTimeout(() => {
       this.departService.getDepartments().subscribe((result: Department[]) => {
         this.departments = result;
-        console.log("odjeli: " + this.departments);
       });
     });
   }
@@ -67,7 +65,6 @@ export class AddDoctorComponent implements OnInit {
     if(this.imgSrc)
       this.doctor.slika = this.imgSrc.slice(base64Img.indexOf(',') + 1, base64Img.length);
     
-      console.log('Form Value', base64Img);
     this.docService.addDoctors(this.doctor)
       .subscribe(
         data => {
@@ -92,7 +89,6 @@ export class AddDoctorComponent implements OnInit {
   onFileChange(event) {
     if (event.slika) {
       this.readFile(<File>event.slika.files[0]).subscribe(res => {
-        console.log(res);
         this.imgSrc = res;
         //this.docForm.get('slika').patchValue( new FileInput([res]) );
       });
