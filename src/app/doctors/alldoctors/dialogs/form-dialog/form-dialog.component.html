@@ -13,7 +13,7 @@
         </button>
     </div>
     <div mat-dialog-content>
-        <form class="register-form m-4" [formGroup]="doctorsForm" (ngSubmit)="submit">
+        <form class="register-form m-4" [formGroup]="doctorsForm" (ngSubmit)="OnSubmit">
             <div class="row">
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
@@ -27,11 +27,42 @@
                 </div>
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
-                        <mat-label>Department</mat-label>
-                        <input matInput formControlName="odjel" required>
+                        <mat-label>Username</mat-label>
+                        <input matInput formControlName="korisnickoIme" required>
                         <mat-icon matSuffix>business_center</mat-icon>
+                        <mat-error *ngIf="doctorsForm.get('korisnickoIme').hasError('required')">
+                            Username is required
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Gender</mat-label>
+                        <mat-select formControlName="pol" required>
+                            <mat-option [value]="'M'">
+                                Male
+                            </mat-option>
+                            <mat-option [value]="'F'">
+                                Female
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="doctorsForm.get('pol').hasError('required')">
+                            Gender is required
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Select Department</mat-label>
+                        <mat-select formControlName="odjel" required>
+                            <mat-option *ngFor="let item of departments" [value]="item.sifra">
+                                {{item.nazivBs}}
+                            </mat-option>
+                        </mat-select>
                         <mat-error *ngIf="doctorsForm.get('odjel').hasError('required')">
-                            Department is required
+                            Select Any Department
                         </mat-error>
                     </mat-form-field>
                 </div>
@@ -40,7 +71,7 @@
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
                         <mat-label>Specialization</mat-label>
-                        <input matInput formControlName="specijalizacija" required>
+                        <input matInput formControlName="specijalizacija">
                         <mat-icon matSuffix>flag</mat-icon>
                         <mat-error *ngIf="doctorsForm.get('specijalizacija').hasError('required')">
                             Specialization is required
@@ -50,7 +81,7 @@
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
                         <mat-label>Address</mat-label>
-                        <input matInput formControlName="adresa" required>
+                        <input matInput formControlName="adresa">
                         <mat-icon matSuffix>home</mat-icon>
                         <mat-error
                             *ngIf="doctorsForm.get('adresa').hasError('required')">
@@ -82,11 +113,23 @@
                     </mat-form-field>
                 </div>
             </div>
+            <div class="row" *ngIf="!edited">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Password</mat-label>
+                        <input matInput formControlName="lozinka" type="password" required>
+                        <mat-icon matSuffix>fingerprint</mat-icon>
+                        <mat-error *ngIf="doctorsForm.get('lozinka').hasError('required')">
+                            Password is required
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
             <div class="row">
                 <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
                     <div class="example-button-row">
-                        <button mat-raised-button color="primary" [type]="submit" [disabled]="!doctorsForm.valid"
-                            [mat-dialog-close]="1" (click)="confirmAdd()">Save</button>
+                        <button mat-raised-button color="primary" [disabled]="!doctorsForm.valid"
+                            [mat-dialog-close]="false" (click)="onConfirm()">Save</button>
                         <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
                     </div>
                 </div>

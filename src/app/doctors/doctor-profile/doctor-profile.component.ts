@@ -22,7 +22,6 @@ export class DoctorProfileComponent implements OnInit {
   ngOnInit(): void {
 
       this.route.params.subscribe(parm => this.idDoc = parm['id']);
-      console.log('ids: ' + this.idDoc);  
       setTimeout(() => {
         this.docService.viewDoctor(this.idDoc).subscribe((doc: Doctors) => 
         {

@@ -34,13 +34,21 @@ export class DoctorsService {
   addDoctors(doctors: Doctors) {
     doctors.kreatorID = Number(localStorage.getItem('id'));
     doctors.modifikatorID = Number(localStorage.getItem('id'));
+    this.dialogData = doctors;
     return this.httpClient.post(this.API_URL + '/api/korisnicis/createDoctor', doctors);
   }
 
   updateDoctors(doctors: Doctors) {
     doctors.modifikatorID = Number(localStorage.getItem('id'));
+    this.dialogData = doctors;
     return this.httpClient.put(this.API_URL + '/api/korisnicis/update', doctors);
   }
+  updateDoctor(doctors: Doctors, id: number) {
+    doctors.modifikatorID = Number(localStorage.getItem('id'));
+    this.dialogData = doctors;
+    return this.httpClient.put(this.API_URL + '/api/Korisnicis/update2/' + id, doctors);
+  }
+
   deleteDoctors(id: number) {
     return this.httpClient.delete(this.API_URL + '/api/korisnicis/delete/' + id);
   }

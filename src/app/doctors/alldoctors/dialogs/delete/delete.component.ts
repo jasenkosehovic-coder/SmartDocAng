@@ -20,7 +20,6 @@ export class DeleteDialogComponent {
     this.dialogRef.close("error");
     this.doctorsService.deleteDoctors(this.data.id).subscribe(
       data => {
-        console.log("delete: " + data);
         this.dialogRef.close(true);
       },
       ((error: HttpErrorResponse) => {

@@ -1,4 +1,3 @@
-import { DoctorsModule } from './../doctors.module';
 import { HttpErrorResponse } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { fromEvent, Observable } from 'rxjs';
@@ -39,7 +38,6 @@ export class EditDoctorComponent implements OnInit {
 
     this.docService.viewDoctor(this.idDoc).subscribe((doc: Doctors) => {
       this.doctor = doc[0];
-      console.log(doc[0]);
       this.docForm.patchValue(this.doctor);
       this.imgSrc = this.loadURL(this.doctor.slika);
     },
@@ -57,11 +55,8 @@ export class EditDoctorComponent implements OnInit {
   }
 
   onSubmit() {
-    console.log('doctor before', this.doctor);
-    console.log('Form Value', this.docForm.value);
     this.doctor = Object.assign({}, this.docForm.value);
     this.doctor.id = Number(this.idDoc);
-    console.log('doctor after', this.doctor);
     var base64Img = String(this.imgSrc);
     //base64Img = base64Img.split(',')[1];
     if(this.imgSrc)

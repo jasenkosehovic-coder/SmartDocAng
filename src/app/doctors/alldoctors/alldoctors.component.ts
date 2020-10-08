@@ -65,16 +65,25 @@ export class AlldoctorsComponent implements OnInit {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
+      if (result === true) {
         // After dialog is closed we're doing frontend updates
         // For add we're just pushing a new row inside DataServicex
         this.exampleDatabase.dataChange.value.unshift(
           this.doctorsService.getDialogData()
         );
         this.refreshTable();
+        this.loadData();
         this.showNotification(
           'snackbar-success',
           'Add Record Successfully...!!!',
+          'bottom',
+          'center'
+        );
+      } else if (result === false) {
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
           'bottom',
           'center'
         );
@@ -90,7 +99,7 @@ export class AlldoctorsComponent implements OnInit {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
+      if (result === true) {
         // When using an edit things are little different, firstly we find record inside DataService by id
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
@@ -101,9 +110,18 @@ export class AlldoctorsComponent implements OnInit {
         ] = this.doctorsService.getDialogData();
         // And lastly refresh table
         this.refreshTable();
+        this.loadData();
         this.showNotification(
           'black',
           'Edit Record Successfully...!!!',
+          'bottom',
+          'center'
+        );
+      }else if (result === false) {
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
           'bottom',
           'center'
         );
@@ -167,7 +185,7 @@ export class AlldoctorsComponent implements OnInit {
 
   showNotification(colorName, text, placementFrom, placementAlign) {
     this.snackBar.open(text, '', {
-      duration: 2000,
+      duration: 3000,
       verticalPosition: placementFrom,
       horizontalPosition: placementAlign,
       panelClass: colorName
