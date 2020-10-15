@@ -1,3 +1,4 @@
+import { AuthService } from './../../core/auth.service';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { DoctorsService } from '../doctors.service';
 import { HttpClient } from '@angular/common/http';
@@ -40,19 +41,24 @@ export class AlldoctorsComponent implements OnInit {
     public dialog: MatDialog,
     public doctorsService: DoctorsService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) { }
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
   fullEdit(row) {
-    this.router.navigate(['/doctors/edit-doctor', row.id]);
+    if(this.isAdmin())
+      this.router.navigate(['/doctors/edit-doctor', row.id]);
   }
   viewProfile(row) {
     this.router.navigate(['/doctors/doctor-profile', row.id]);
   }
   ngOnInit() {
     this.loadData();
+  }
+  isAdmin(){
+    return this.authService.daLiJeAdmin();
   }
   refresh() {
     this.loadData();

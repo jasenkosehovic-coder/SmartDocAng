@@ -93,6 +93,10 @@ export class SidebarComponent implements OnInit {
     return "data:image/jpg;base64,"+image;
   }
 
+  isAdmin(){
+    return this.authService.daLiJeAdmin();
+  }
+
   initLeftSidebar() {
     const _this = this;
     // Set menu height

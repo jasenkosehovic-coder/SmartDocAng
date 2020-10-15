@@ -33,7 +33,7 @@
                         <li *ngFor="let sidebarSubItem of sidebarItem.submenu"
                             [class.activeSub]="showSubMenu === sidebarSubItem.title"
                             [routerLinkActive]="sidebarSubItem.submenu.length > 0 ? '' : 'active'">
-                            <a [routerLink]="sidebarSubItem.submenu.length > 0 ? null : [sidebarSubItem.path]"
+                            <a *ngIf="isAdmin() || (!isAdmin() && !sidebarSubItem.path.includes('/add-'))" [routerLink]="sidebarSubItem.submenu.length > 0 ? null : [sidebarSubItem.path]"
                                 (click)="callSubMenuToggle(sidebarSubItem.title)" [ngClass]="[sidebarSubItem.class]">
                                 {{sidebarSubItem.title}}
                             </a>

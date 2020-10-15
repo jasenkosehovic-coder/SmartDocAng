@@ -11,7 +11,5 @@ class model ng generate class hero --type=model
 //bugovi
 LOGIN:
 -prevesti sve na BOS
--sesija 30m od zadnje aktivnosti
 -iz druge se prijvljuje
-DOKTORI:
--admin ima pravo add/edit/delete
+-sesija 30m od zadnje aktivnosti

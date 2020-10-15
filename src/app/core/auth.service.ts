@@ -30,6 +30,17 @@ export class AuthService {
         return true;
     }
 
+    daLiJeAdmin(): boolean {
+      if(localStorage.getItem('admin')=='true')
+        return true;
+      else
+        return false;
+    }
+
+    daLiJeDoktor() {
+      return localStorage.getItem('doktor');
+    }
+
     setSession(res) {
       localStorage.setItem('currentUser', res.currentUser);
       localStorage.setItem('tokenExpiration', res.expiration);
