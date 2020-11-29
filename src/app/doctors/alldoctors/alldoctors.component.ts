@@ -25,7 +25,7 @@ export class AlldoctorsComponent implements OnInit {
     'name',
     'departmentId',
     'specialization',
-    'address',
+    'titleId',
     'phone',
     'email',
     'creationDate',
@@ -237,7 +237,10 @@ export class ExampleDataSource extends DataSource<Doctors> {
               doctors.id +
               doctors.name +
               doctors.email +
-              doctors.phone
+              doctors.phone +
+              doctors.departmentBS + 
+              doctors.specialization + 
+              doctors.titleBS
             ).toLowerCase();
             return searchStr.indexOf(this.filter.toLowerCase()) !== -1;
           });
@@ -272,14 +275,17 @@ export class ExampleDataSource extends DataSource<Doctors> {
         case 'email':
           [propertyA, propertyB] = [a.email, b.email];
           break;
-        case 'creationDate':
-          [propertyA, propertyB] = [a.creationDate, b.creationDate];
+        case 'titleBS':
+          [propertyA, propertyB] = [a.titleBS, b.titleBS];
           break;
-        case 'departmentId':
-          [propertyA, propertyB] = [a.departmentId, b.departmentId];
+        case 'departmentBS':
+          [propertyA, propertyB] = [a.departmentBS, b.departmentBS];
           break;
         case 'phone':
           [propertyA, propertyB] = [a.phone, b.phone];
+          break;
+        case 'specialization':
+            [propertyA, propertyB] = [a.specialization, b.specialization];
           break;
       }
       const valueA = isNaN(+propertyA) ? propertyA : +propertyA;
