@@ -29,12 +29,7 @@ export class DepartmentsComponent implements OnInit {
     },
     (error: HttpErrorResponse) => {
       console.log(error.name + '-' + error.message);
-      this.alert.showNotification(
-        'snackbar-danger',
-        error.name + '\n ' + error.message,
-        'bottom',
-        'center'
-      );
+      this.alert.showNotification('snackbar-danger',error.status + "\n" + error.statusText + "\n" + error.error,'top','center')
     });
   }
 
@@ -43,6 +38,7 @@ export class DepartmentsComponent implements OnInit {
   }
 
   loadURL(image: Blob): any{
+    if(image!=null)
     return "data:image/jpg;base64,"+image;
   }
 }

@@ -1,3 +1,4 @@
+import { Title } from './../../../../model/title.model';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AlertService } from './../../../../shared/services/alert.service';
 import { DepartmentService } from './../../../../departments/department.service';
@@ -24,6 +25,7 @@ export class FormDialogComponent {
   doctorsForm: FormGroup;
   doctors: Doctors;
   departments: Department[];
+  titles: Title[];
   public edited: boolean = false;
 
   constructor(
@@ -37,7 +39,7 @@ export class FormDialogComponent {
     // Set the defaults
     this.action = data.action;
     if (this.action === 'edit') {
-      this.dialogTitle = data.doctors.imePrezime;
+      this.dialogTitle = data.doctors.name;
       this.doctors = data.doctors;
       this.edited = true;
     } else {
@@ -51,20 +53,18 @@ export class FormDialogComponent {
 
     if (this.action === 'edit'){
     this.docService.viewDoctor(this.doctors.id).subscribe((doc: Doctors) => {
-      this.doctors = doc[0];
+      this.doctors = doc;
       this.doctorsForm.patchValue(this.doctors);
     },
     (error: HttpErrorResponse) => {
-        this.alert.showNotification(
-          'snackbar-danger',
-          error.name + '\n ' + error.message,
-          'bottom',
-          'center'
-        );
+        this.alert.showNotification('snackbar-danger',error.status + "\n" + error.statusText + "\n" + error.error,'top','center');
     });
   }
     this.departmentService.getDepartments().subscribe((result: Department[]) => {
       this.departments = result;
+    });
+    this.departmentService.getTitles().subscribe((result: Title[]) => {
+      this.titles = result;
     });
   }
 
@@ -76,22 +76,23 @@ export class FormDialogComponent {
   getErrorMessage() {
     return this.formControl.hasError('required')
       ? 'Required field'
-      : this.formControl.hasError('mail')
+      : this.formControl.hasError('email')
       ? 'Not a valid email'
       : '';
   }
  
   createContactForm(): FormGroup {
     return this.fb.group({
-      imePrezime: ['', [Validators.required, Validators.minLength(10)]],
-      korisnickoIme: ['', [Validators.required, Validators.minLength(5)]],
-      pol: ['', [Validators.required]],
-      telefon: ['', [Validators.required]],
-      lozinka: ['', [Validators.required, Validators.minLength(6)]],
-      adresa: [''],
-      odjel: ['', [Validators.required]],
-      specijalizacija: [''],
-      mail: ['', [Validators.required, Validators.email, Validators.minLength(5)]]
+      name: ['', [Validators.required, Validators.minLength(10)]],
+      userName: ['', [Validators.required, Validators.minLength(4)]],
+      gender: ['', [Validators.required]],
+      phone: ['', [Validators.required]],
+      password: ['', [Validators.required, Validators.minLength(4)]],
+      address: [''],
+      departmentId: ['', [Validators.required]],
+      titleId: ['', [Validators.required]],
+      specialization: [''],
+      email: ['', [Validators.required, Validators.email, Validators.minLength(5)]]
     });
   }
   

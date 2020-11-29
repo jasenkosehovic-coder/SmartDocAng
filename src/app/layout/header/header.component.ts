@@ -23,7 +23,8 @@ export class HeaderComponent implements OnInit {
     public elementRef: ElementRef,
     private dataService: RightSidebarService,
     private authService: AuthService
-  ) {}
+  ) { }
+
   notifications: any[] = [
     {
       userImg: 'assets/images/user/user1.jpg',
@@ -32,9 +33,37 @@ export class HeaderComponent implements OnInit {
       message: 'Please check your mail'
     }
   ];
+  company: string;
+  image: Blob;
+
   ngOnInit() {
     this.setStartupStyles();
+    setTimeout(() => {
+      var id = localStorage.getItem('userId');
+      if (id != null)
+        this.authService.getCurrentUser(id).subscribe(
+          (res: any) => {
+            if (!res) {
+              return;
+            }
+            this.image = res.image;
+            this.company = res.company;
+            this.notifications[0].userName = res.userName;
+          },
+          (err: HttpErrorResponse) => {
+            console.log("err: " + err.error);
+          }
+        )
+    });
   }
+
+  loadURL(image: Blob): any{
+    if(image!=null)
+      return "data:image/jpg;base64,"+image;
+    return null;
+    
+  }
+  
   setStartupStyles() {
     // set theme on startup
     if (localStorage.getItem('theme')) {
@@ -115,9 +144,9 @@ export class HeaderComponent implements OnInit {
         .currentStatus._isScalar)
     );
   }
-  public logOut(){
-    console.log("logout: " + localStorage.getItem('currentUser'));
-    this.authService.logout(localStorage.getItem('id')).subscribe(
+  public logOut() {
+    console.log("logout: " + localStorage.getItem('userId'));
+    this.authService.logout(localStorage.getItem('userId')).subscribe(
       () => {
         console.log("logout uredu");
         this.authService.clear();

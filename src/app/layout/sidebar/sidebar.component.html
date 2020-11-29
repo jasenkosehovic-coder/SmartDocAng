@@ -9,12 +9,15 @@
                 <li class="sidebar-user-panel">
                     <div class="user-panel">
                         <div class=" image">
-                            <img src="{{loadURL(slika)}}" class="img-circle user-img-circle" alt="User Image" onerror="this.src='assets/images/logo/korisnikbig.png';"/>
+                            <img src="{{loadURL(image)}}" class="img-circle user-img-circle" alt="User Image" onerror="this.src='assets/images/logo/korisnikbig.png';"/>
                         </div>
                     </div>
                     <div class="profile-usertitle">
-                        <div class="sidebar-userpic-name font-weight-bold">{{korisnik}}</div>
-                        <div class="profile-usertitle-job ">{{tipKorisnika}}</div>
+                        <div class="profile-usertitle-job">{{typeOfUser}}</div>
+                        <div class="sidebar-userpic-name font-weight-bold">{{user}}</div>
+                    </div>
+                    <div class="profile-usertitle">
+                        <div class="profile-usertitle-job ">{{department}}</div>
                     </div>
                 </li>
                 <!-- First level menu -->

@@ -24,14 +24,6 @@
                             <h2>
                                 <strong>Departments</strong></h2>
                         </div>
-                        <ul class="header-dropdown m-r--5">
-                            <li class="dropdown">
-                                <a href="#" onClick="return false;" data-toggle="dropdown" role="button"
-                                    aria-haspopup="true" aria-expanded="false">
-                                    <i class="material-icons">more_vert</i>
-                                </a>
-                            </li>
-                        </ul>
                     </div>
                     <div class="body">
                         <div class="row">
@@ -40,14 +32,19 @@
                                     <div class="m-b-20">
                                         <div class="contact-grid">
                                             <div class="profile-header l-bg-purple-dark">
-                                                <div class="user-name">{{dept.nazivBs}}</div>
+                                                <div class="user-name">{{dept.nameBs}}</div>
                                             </div>
-                                            <img src="{{loadURL(dept.slika)}}" class="user-img" alt="Image not found" onerror="this.src='../../../assets/images/logo/korisnikbig.png';" >
-                                            <p>{{dept.opis}}</p>
+                                            <img src="{{loadURL(dept.image)}}" class="user-img" alt="Image not found" onerror="this.src='../../../assets/images/logo/korisnikbig.png';" >
+                                            <p>{{dept.description}}</p>
                                             <div>
                                                 <span class="phone">
-                                                    <i class="material-icons">phone</i>{{dept.telefon}}</span>
+                                                    <i class="material-icons">phone</i>{{dept.phone}}</span>
                                             </div>
+                                            <div>
+                                                <span class="email">
+                                                    <i class="material-icons">email</i>{{dept.email}}</span>
+                                            </div>
+                                            
                                             <div class="profile-userbuttons">
                                                 <button mat-flat-button color="primary" (click)="fullView()">More</button>
                                             </div>

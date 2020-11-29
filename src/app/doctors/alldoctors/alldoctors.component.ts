@@ -21,14 +21,14 @@ import { Router } from '@angular/router';
 export class AlldoctorsComponent implements OnInit {
 
   displayedColumns = [
-    'slika',
-    'imePrezime',
-    'odjel',
-    'specijalizacija',
-    'adresa',
-    'telefon',
-    'mail',
-    'vrijemeKreiranja',
+    'image',
+    'name',
+    'departmentId',
+    'specialization',
+    'address',
+    'phone',
+    'email',
+    'creationDate',
     'actions'
   ];
   exampleDatabase: DoctorsService | null;
@@ -235,9 +235,9 @@ export class ExampleDataSource extends DataSource<Doctors> {
           .filter((doctors: Doctors) => {
             const searchStr = (
               doctors.id +
-              doctors.imePrezime +
-              doctors.mail +
-              doctors.telefon
+              doctors.name +
+              doctors.email +
+              doctors.phone
             ).toLowerCase();
             return searchStr.indexOf(this.filter.toLowerCase()) !== -1;
           });
@@ -266,20 +266,20 @@ export class ExampleDataSource extends DataSource<Doctors> {
         case 'id':
           [propertyA, propertyB] = [a.id, b.id];
           break;
-        case 'imePrezime':
-          [propertyA, propertyB] = [a.imePrezime, b.imePrezime];
+        case 'name':
+          [propertyA, propertyB] = [a.name, b.name];
           break;
-        case 'mail':
-          [propertyA, propertyB] = [a.mail, b.mail];
+        case 'email':
+          [propertyA, propertyB] = [a.email, b.email];
           break;
-        case 'vrijemeKreiranja':
-          [propertyA, propertyB] = [a.vrijemeKreiranja, b.vrijemeKreiranja];
+        case 'creationDate':
+          [propertyA, propertyB] = [a.creationDate, b.creationDate];
           break;
-        case 'odjel':
-          [propertyA, propertyB] = [a.odjel, b.odjel];
+        case 'departmentId':
+          [propertyA, propertyB] = [a.departmentId, b.departmentId];
           break;
-        case 'telefon':
-          [propertyA, propertyB] = [a.telefon, b.telefon];
+        case 'phone':
+          [propertyA, propertyB] = [a.phone, b.phone];
           break;
       }
       const valueA = isNaN(+propertyA) ? propertyA : +propertyA;

@@ -5,8 +5,8 @@
                 data-target="#navbar-collapse" aria-expanded="false"></a>
             <a href="#" onClick="return false;" class="bars" (click)="mobileMenuSidebarOpen($event,'overlay-open')"></a>
             <a class="navbar-brand" routerLink="dashboard/main">
-                <img src="assets/images/logo/logo_30_30.png" alt="" />
-                <span class="logo-name">Klinika</span>
+                <img src="{{loadURL(image)}}" alt="Company Image" onerror="this.src='assets/images/logo/logo_30_30.png';"/>
+                <span class="mr-3 font-weight-bold">{{company}}</span>
             </a>
         </div>
         <div class="collapse navbar-collapse" id="navbar-collapse">

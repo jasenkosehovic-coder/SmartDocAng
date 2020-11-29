@@ -9,10 +9,15 @@ export class DepartmentService {
 
   url: string;
   constructor(private http: HttpClient) {
-    this.url = `${environment.API_URL}/api/Odjelis`;
+    this.url = `${environment.API_URL}`;
    }
 
-   getDepartments(): Observable<any> {
-    return this.http.get(this.url);
+  getDepartments(): Observable<any> {
+    return this.http.get(this.url + '/api/Departments/' + localStorage.getItem('companyId'));
   }
+
+  getTitles(): Observable<any>{
+    return this.http.get(this.url + '/api/Title');
+  }
+
 }

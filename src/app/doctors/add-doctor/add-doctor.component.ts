@@ -1,3 +1,4 @@
+import { Title } from './../../model/title.model';
 import { map } from 'rxjs/operators';
 import { fromEvent, Observable } from 'rxjs';
 import { Doctors } from './../doctors.model';
@@ -20,6 +21,7 @@ export class AddDoctorComponent implements OnInit {
   hide3 = true;
   agree3 = false;
   departments: Department[];
+  titles: Title[];
   doctor: Doctors;
   imgSrc: Blob = null;
   maxSize: number = 1048576;
@@ -30,21 +32,22 @@ export class AddDoctorComponent implements OnInit {
     private alert: AlertService,
     private router: Router) {
     this.docForm = this.fb.group({
-      imePrezime: ['', [Validators.required, Validators.minLength(10)]],
-      korisnickoIme: ['', [Validators.required, Validators.minLength(5)]],
-      pol: ['', [Validators.required]],
-      telefon: ['', [Validators.required]],
-      lozinka: ['', [Validators.required, Validators.minLength(6)]],
-      diploma: [''],
-      adresa: [''],
-      odjel: ['', [Validators.required]],
-      specijalizacija: [''],
-      mail: ['', [Validators.required, Validators.email, Validators.minLength(5)]],
-      rodjendan: [null],
-      opis: [''],
-      slika: [undefined],
-      edukacija: [''],
-      iskustvo: ['']
+      name: ['', [Validators.required, Validators.minLength(10)]],
+      userName: ['', [Validators.required, Validators.minLength(4)]],
+      gender: ['', [Validators.required]],
+      phone: ['', [Validators.required]],
+      password: ['', [Validators.required, Validators.minLength(4)]],
+      degree: [''],
+      address: [''],
+      departmentId: ['', [Validators.required]],
+      titleId: ['', [Validators.required]],
+      specialization: [''],
+      email: ['', [Validators.required, Validators.email, Validators.minLength(5)]],
+      birthday: [null],
+      description: [''],
+      image: [undefined],
+      education: [''],
+      experience: ['']
     });
   }
 
@@ -53,6 +56,9 @@ export class AddDoctorComponent implements OnInit {
     setTimeout(() => {
       this.departService.getDepartments().subscribe((result: Department[]) => {
         this.departments = result;
+      });
+      this.departService.getTitles().subscribe((result: Title[]) => {
+        this.titles = result;
       });
     });
   }
@@ -63,15 +69,20 @@ export class AddDoctorComponent implements OnInit {
     var base64Img = String(this.imgSrc);
     //base64Img = base64Img.split(',')[1];
     if(this.imgSrc)
-      this.doctor.slika = this.imgSrc.slice(base64Img.indexOf(',') + 1, base64Img.length);
+      this.doctor.image = this.imgSrc.slice(base64Img.indexOf(',') + 1, base64Img.length);
     
     this.docService.addDoctors(this.doctor)
       .subscribe(
         data => {
-          this.alert.success("Doctor created...", "Success")
+          this.alert.showNotification(
+            'snackbar-success',
+            'Add Record Successfully...!!!',
+            'bottom',
+            'center'
+          );
           this.router.navigate(['/doctors/allDoctors']);
         },
-        ((error: HttpErrorResponse) => this.alert.error(error.message + ' ' + error.name)
+        ((error: HttpErrorResponse) => this.alert.showNotification('snackbar-danger',error.status + "\n" + error.statusText + "\n" + error.error,'top','center')
         ));
   }
 
@@ -87,17 +98,17 @@ export class AddDoctorComponent implements OnInit {
   }
 
   onFileChange(event) {
-    if (event.slika) {
-      this.readFile(<File>event.slika.files[0]).subscribe(res => {
+    if (event.image) {
+      this.readFile(<File>event.image.files[0]).subscribe(res => {
         this.imgSrc = res;
-        //this.docForm.get('slika').patchValue( new FileInput([res]) );
+        //this.docForm.get('image').patchValue( new FileInput([res]) );
       });
     } else
       this.imgSrc = null;
   }
 
   get ddDateField(): AbstractControl {
-    return this.docForm.controls.rodjendan;
+    return this.docForm.controls.birthday;
   }
 
 }

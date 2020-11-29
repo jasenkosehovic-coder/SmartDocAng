@@ -1,52 +1,60 @@
 import { formatDate } from '@angular/common';
 export class Doctors {
   id: number;
-  slika: Blob;
-  imePrezime: string;
-  mail: string;
-  vrijemeKreiranja: string;
-  specijalizacija: string;
-  telefon: string;
-  odjel: string;
+  image: Blob;
+  name: string;
+  email: string;
+  creationDate: string;
+  specialization: string;
+  phone: string;
+  departmentId: string;
   departmentBS: string;
   departmentEN: string;
-  diploma: string;
-  adresa: string;
-  aktivan: boolean;
-  pol: string;
-  rodjendan: string;
-  edukacija: string;
-  opis: string;
-  iskustvo: string;
-  korisnickoIme: string;
-  lozinka: string;
-  kreatorID: number;
-  modifikatorID: number;
-  
+  degree: string;
+  address: string;
+  active: boolean;
+  gender: string;
+  birthday: string;
+  education: string;
+  description: string;
+  experience: string;
+  userName: string;
+  password: string;
+  creatorId: number;
+  modifierId: number;
+  companyId: number;
+  titleId: number;
+  titleBS: string;
+  titleEN: string;
+
   constructor(doctors) {
     {
       this.id = doctors.id || null
-      this.slika = doctors.slika || 'assets/images/user/user1.jpg';
-      this.imePrezime = doctors.imePrezime || '';
-      this.mail = doctors.mail || '';
-      this.vrijemeKreiranja = formatDate(null, 'dd-MM-yyyy', 'en') || null;
-      this.specijalizacija = doctors.specijalizacija || '';
-      this.telefon = doctors.telefon || '';
-      this.odjel = doctors.odjel || '';
+      this.image = doctors.image || 'assets/images/user/user1.jpg';
+      this.name = doctors.name || '';
+      this.email = doctors.email || '';
+      this.creationDate = formatDate(null, 'dd-MM-yyyy', 'en') || null;
+      this.specialization = doctors.specialization || '';
+      this.phone = doctors.phone || '';
+      this.departmentId = doctors.departmentId || '';
       this.departmentBS = doctors.departmentBS || '';
       this.departmentEN = doctors.departmentEN || '';
-      this.diploma =  doctors.diploma || '';
-      this.adresa =  doctors.adresa || '';
-      this.aktivan = doctors.active || true;
-      this.pol = doctors.pol || '';
-      this.rodjendan =  formatDate(null, 'dd-MM-yyyy', 'en') || null;
-      this.edukacija = doctors.edukacija || '';
-      this.opis = doctors.opis || '';
-      this.iskustvo = doctors.iskustvo || '';
-      this.korisnickoIme = doctors.korisnickoIme || '';
-      this.lozinka = doctors.lozinka || '';
-      this.kreatorID = doctors.kreatorID || null
-      this.modifikatorID = doctors.modifikatorID || null
+      this.degree =  doctors.degree || '';
+      this.address =  doctors.address || '';
+      this.active = doctors.active || true;
+      this.gender = doctors.gender || '';
+      this.birthday =  formatDate(null, 'dd-MM-yyyy', 'en') || null;
+      this.education = doctors.education || '';
+      this.description = doctors.description || '';
+      this.experience = doctors.experience || '';
+      this.userName = doctors.userName || '';
+      this.password = doctors.password || '';
+      this.creatorId = doctors.creatorId || null;
+      this.modifierId = doctors.modifierId || null;
+      this.companyId = doctors.companyId || null;
+      this.titleId = doctors.titleId || null;
+      this.titleBS = doctors.titleBS || '';
+      this.titleEN = doctors.titleEN || '';
     }
   }
 

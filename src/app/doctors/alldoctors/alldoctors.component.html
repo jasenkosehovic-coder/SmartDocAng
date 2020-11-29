@@ -66,61 +66,61 @@
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Id</mat-header-cell>
                                     <mat-cell *matCellDef="let row">{{row.id}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="slika">
+                                <ng-container matColumnDef="image">
                                     <mat-header-cell mat-header-cell *matHeaderCellDef> Image </mat-header-cell>
                                     <mat-cell mat-cell *matCellDef="let row" class="table-img"> 
                                         <img src="../../../assets/images/logo/korisnikbig.png" />
                                     </mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="imePrezime">
+                                <ng-container matColumnDef="name">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Name</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.imePrezime}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.name}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="odjel">
+                                <ng-container matColumnDef="departmentId">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Department</mat-header-cell>
                                     <mat-cell *matCellDef="let row"> {{row.departmentBS}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="specijalizacija">
+                                <ng-container matColumnDef="specialization">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Specialization</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.specijalizacija}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.specialization}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="adresa">
+                                <ng-container matColumnDef="address">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Address</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.adresa}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.address}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="telefon">
+                                <ng-container matColumnDef="phone">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Mobile</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.telefon}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.phone}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="mail">
+                                <ng-container matColumnDef="email">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Email</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.mail}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.email}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="vrijemeKreiranja">
+                                <ng-container matColumnDef="creationDate">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Joining Date</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.vrijemeKreiranja | date: 'dd-MM-yyyy'}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.creationDate | date: 'dd-MM-yyyy'}}</mat-cell>
                                 </ng-container>
                                 <!-- actions -->
                                 <ng-container matColumnDef="actions">
                                     <mat-header-cell class="pr-0" *matHeaderCellDef>Actions</mat-header-cell>
                                     <mat-cell *matCellDef="let row; let i=index;" class="pr-0">
                                         <button *ngIf="isAdmin()" mat-icon-button color="accent" class="btn-tbl-edit"
-                                            (click)="$event.stopPropagation()" (click)="editCall(row)">
+                                            (click)="$event.stopPropagation()" (click)="fullEdit(row)">
                                             <mat-icon aria-label="Edit" class="col-white">edit</mat-icon>
                                         </button>
                                         <button *ngIf="isAdmin()" mat-icon-button color="accent" class="btn-tbl-delete"
                                             (click)="$event.stopPropagation()" (click)="deleteItem(i, row)">
                                             <mat-icon aria-label="Delete" class="col-white">delete</mat-icon>
                                         </button>
-                                        <button mat-icon-button color="accent" class="btn-tbl-view"
-                                            (click)="$event.stopPropagation()" (click)="viewProfile(row)">
-                                            <mat-icon aria-label="Edit" class="col-white">pageview</mat-icon>
+                                        <button *ngIf="isAdmin()" mat-icon-button color="accent" class="btn-tbl-view"
+                                            (click)="$event.stopPropagation()" (click)="editCall(row)">
+                                            <mat-icon aria-label="Edit" class="col-white">rate_review</mat-icon>
                                         </button>
                                     </mat-cell>
                                 </ng-container>
                                 <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
                                 <!-- <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row> -->
-                                <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="fullEdit(row)"
+                                <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="viewProfile(row)"
                                     [style.cursor]="'pointer'" matRipple>
                                 </mat-row>
                             </mat-table>

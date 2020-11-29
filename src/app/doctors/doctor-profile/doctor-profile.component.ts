@@ -25,16 +25,11 @@ export class DoctorProfileComponent implements OnInit {
       setTimeout(() => {
         this.docService.viewDoctor(this.idDoc).subscribe((doc: Doctors) => 
         {
-          this.doctorProfile = doc[0];
+          this.doctorProfile = doc;
         },
         (error: HttpErrorResponse) => {
           console.log(error.name + '-' + error.message);
-          this.alert.showNotification(
-            'snackbar-danger',
-            error.name + '\n ' + error.message,
-            'bottom',
-            'center'
-          );
+          this.alert.showNotification('snackbar-danger',error.status + "\n" + error.statusText + "\n" + error.error,'top','center');
         }); 
       });  
   }

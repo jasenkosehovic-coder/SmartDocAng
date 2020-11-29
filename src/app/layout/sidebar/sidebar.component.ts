@@ -25,9 +25,11 @@ export class SidebarComponent implements OnInit {
   listMaxHeight: string;
   listMaxWidth: string;
   headerHeight = 60;
-  korisnik: string;
-  tipKorisnika: string;
-  slika: Blob;
+  user: string;
+  typeOfUser: string;
+  image: Blob;
+  company: string;
+  department: string;
 
   constructor(
     @Inject(DOCUMENT) private document: Document,
@@ -68,15 +70,18 @@ export class SidebarComponent implements OnInit {
   }
   ngOnInit() {
     setTimeout(() => {
-      var id = localStorage.getItem('id');
+      var id = localStorage.getItem('userId');
+      if(id!= null)
       this.authService.getCurrentUser(id).subscribe(
         (res: any) => {
           if (!res) {
             return;
           }
-          this.slika = res[0].img;
-          this.korisnik = localStorage.getItem('imePrezime');
-          this.tipKorisnika = localStorage.getItem('typeOfUser');
+          this.image = res.img;
+          this.company = res.company;
+          this.department = res.departmentBS;
+          this.user = res.name;
+          this.typeOfUser = res.titleBS;
           this.sidebarItems = ROUTES.filter(sidebarItem => sidebarItem);
           this.initLeftSidebar();
           this.bodyTag = this.document.body;
@@ -90,7 +95,10 @@ export class SidebarComponent implements OnInit {
   }
 
   loadURL(image: Blob): any{
-    return "data:image/jpg;base64,"+image;
+    if(image!=null)
+      return "data:image/jpg;base64,"+image;
+    return null;
+    
   }
 
   isAdmin(){

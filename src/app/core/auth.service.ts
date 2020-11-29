@@ -38,18 +38,16 @@ export class AuthService {
     }
 
     daLiJeDoktor() {
-      return localStorage.getItem('doktor');
+      return localStorage.getItem('doctor');
     }
 
     setSession(res) {
-      localStorage.setItem('currentUser', res.currentUser);
       localStorage.setItem('tokenExpiration', res.expiration);
-      localStorage.setItem('imePrezime', res.imePrezime);
-      localStorage.setItem('typeOfUser', res.typeOfUser);
       //localStorage.setItem('permissions', JSON.stringify(authResult.permissions));
       localStorage.setItem('admin', res.admin);
-      localStorage.setItem('doktor', res.doktor);
-      localStorage.setItem('id', res.id);
+      localStorage.setItem('doctor', res.doctor);
+      localStorage.setItem('userId', res.id);
+      localStorage.setItem('companyId', res.companyId);
     }
 
     login(username: string, password: string) {
@@ -71,7 +69,6 @@ export class AuthService {
 
     clear(){
       console.log('cleared');
-      localStorage.removeItem('currentUser');
       localStorage.removeItem('jwt_token');
       localStorage.clear();
     }
@@ -81,7 +78,7 @@ export class AuthService {
     }
 
     get isLoggedIn(): boolean {
-        return !!localStorage.getItem('currentUser');
+        return !!localStorage.getItem('userId');
         //!! - dupla negacija provjerava postojanost sadržaja, a ne njegov value
     }
 

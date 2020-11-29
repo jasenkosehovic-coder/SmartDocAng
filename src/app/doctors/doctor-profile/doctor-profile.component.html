@@ -26,16 +26,11 @@
                     <div class="m-b-20">
                         <div class="contact-grid">
                             <div class="profile-header bg-dark">
-                                <div class="user-name">{{doctorProfile.imePrezime}}</div>
-                                <div class="name-center">{{doctorProfile.specijalizacija}}</div>
+                                <div class="name-center">{{doctorProfile.titleBS}}</div>
+                                <div class="user-name">{{doctorProfile.name}}</div>
                             </div>
-                            <img src="{{loadURL(doctorProfile.slika)}}" class="user-img" alt="Image not found" onerror="this.src='../../../../assets/images/logo/korisnikbig.png';">
+                            <img src="{{loadURL(doctorProfile.image)}}" class="user-img" alt="Image not found" onerror="this.src='../../../../assets/images/logo/korisnikbig.png';">
                                 <div class="user-name">{{doctorProfile.departmentBS}}</div>
-                                <br />{{doctorProfile.adresa}}
-                            <div>
-                                <span class="phone">
-                                    <i class="material-icons">phone</i>{{doctorProfile.telefon}}</span>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -47,15 +42,18 @@
                     </ul>
                     <div class="tab-content">
                         <div class="tab-pane body active" id="about">
-                            <p class="text-default">{{doctorProfile.opis}}</p>
+                            
                             <small class="text-muted">Gender: </small>
-                            <p>{{doctorProfile.pol}}</p>
+                            <p>{{doctorProfile.gender}}</p>
                             <hr>
                             <small class="text-muted">Birthday: </small>
-                            <p>{{doctorProfile.rodjendan | date: 'dd-MM-yyyy'}}</p>
+                            <p>{{doctorProfile.birthday | date: 'dd-MM-yyyy'}}</p>
                             <hr>
                             <small class="text-muted">Degree: </small>
-                            <p>{{doctorProfile.diploma}}</p>
+                            <p>{{doctorProfile.degree}}</p>
+                            <hr>
+                            <small class="text-muted">Joining Date: </small>
+                            <p>{{doctorProfile.creationDate | date: 'dd-MM-yyyy'}}</p>
                             <hr>
                         </div>
                         <div class="tab-pane body" id="skills">
@@ -105,26 +103,36 @@
                                     <div class="body">
                                         <div class="row">
                                             <div class="col-md-3 col-6 b-r">
-                                                <strong>Full Name</strong>
+                                                <strong>Username</strong>
                                                 <br>
-                                                <p class="text-muted">Emily Smith</p>
+                                                <i class="material-icons">person</i><p class="text-muted">{{doctorProfile.userName}}</p>
                                             </div>
                                             <div class="col-md-3 col-6 b-r">
-                                                <strong>Mobile</strong>
+                                                <strong>Phone</strong>
                                                 <br>
-                                                <p class="text-muted">{{doctorProfile.telefon}}</p>
+                                                <i class="material-icons">phone</i><p class="text-muted">{{doctorProfile.phone}}</p>
                                             </div>
                                             <div class="col-md-3 col-6 b-r">
                                                 <strong>Email</strong>
                                                 <br>
-                                                <p class="text-muted">{{doctorProfile.mail}}</p>
+                                                <i class="material-icons">email</i><p class="text-muted">{{doctorProfile.email}}</p>
                                             </div>
                                             <div class="col-md-3 col-6">
-                                                <strong>Joining Date</strong>
+                                                <strong>Address</strong>
                                                 <br>
-                                                <p class="text-muted">{{doctorProfile.vrijemeKreiranja | date: 'dd-MM-yyyy'}}</p>
+                                                <i class="material-icons">home</i><p class="text-muted">{{doctorProfile.address}}</p>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 col-md-12 col-sm-12">
+                                <div class="card project_widget">
+                                    <div class="header">
+                                        <h2>Specialization</h2>
+                                    </div>
+                                    <div class="body">
+                                        <p class="text-default">{{doctorProfile.specialization}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -134,7 +142,7 @@
                                         <h2>Education</h2>
                                     </div>
                                     <div class="body">
-                                        <p class="text-default">{{doctorProfile.edukacija}}</p>
+                                        <p class="text-default">{{doctorProfile.education}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -144,7 +152,17 @@
                                         <h2>Experience</h2>
                                     </div>
                                     <div class="body">
-                                        <p class="text-default">{{doctorProfile.iskustvo}}</p>
+                                        <p class="text-default">{{doctorProfile.experience}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 col-md-12 col-sm-12">
+                                <div class="card project_widget">
+                                    <div class="header">
+                                        <h2>Description</h2>
+                                    </div>
+                                    <div class="body">
+                                        <p class="text-default">{{doctorProfile.description}}</p>
                                     </div>
                                 </div>
                             </div>

@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Doctors } from './doctors.model';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { number } from 'ngx-custom-validators/src/app/number/validator';
+
 @Injectable()
 export class DoctorsService {
   private readonly API_URL = `${environment.API_URL}`;
@@ -21,7 +21,7 @@ export class DoctorsService {
   }
   /** CRUD METHODS */
   getAllDoctorss(): void {
-    this.httpClient.get<Doctors[]>(this.API_URL + '/api/korisnicis/GetDoctors').subscribe(
+    this.httpClient.get<Doctors[]>(this.API_URL + '/api/Users/GetDoctors/' + localStorage.getItem('companyId')).subscribe(
       data => {
         this.dataChange.next(data);
       },
@@ -32,27 +32,28 @@ export class DoctorsService {
   }
   // DEMO ONLY, you can find working methods below
   addDoctors(doctors: Doctors) {
-    doctors.kreatorID = Number(localStorage.getItem('id'));
-    doctors.modifikatorID = Number(localStorage.getItem('id'));
+    doctors.creatorId = Number(localStorage.getItem('userId'));
+    doctors.modifierId = Number(localStorage.getItem('userId'));
+    doctors.companyId = Number(localStorage.getItem('companyId'));
     this.dialogData = doctors;
-    return this.httpClient.post(this.API_URL + '/api/korisnicis/createDoctor', doctors);
+    return this.httpClient.post(this.API_URL + '/api/Users/createDoctor', doctors);
   }
 
   updateDoctors(doctors: Doctors) {
-    doctors.modifikatorID = Number(localStorage.getItem('id'));
+    doctors.modifierId = Number(localStorage.getItem('userId'));
     this.dialogData = doctors;
-    return this.httpClient.put(this.API_URL + '/api/korisnicis/update', doctors);
+    return this.httpClient.put(this.API_URL + '/api/Users/updateFull', doctors);
   }
   updateDoctor(doctors: Doctors, id: number) {
-    doctors.modifikatorID = Number(localStorage.getItem('id'));
+    doctors.modifierId = Number(localStorage.getItem('userId'));
     this.dialogData = doctors;
-    return this.httpClient.put(this.API_URL + '/api/Korisnicis/update2/' + id, doctors);
+    return this.httpClient.put(this.API_URL + '/api/Users/update/' + id, doctors);
   }
 
   deleteDoctors(id: number) {
-    return this.httpClient.delete(this.API_URL + '/api/korisnicis/delete/' + id);
+    return this.httpClient.delete(this.API_URL + '/api/Users/delete/' + id);
   }
   viewDoctor(id: number): Observable<Doctors> {
-    return this.httpClient.get<Doctors>(this.API_URL + '/api/korisnicis/GetDoctorFull/' + id);
+    return this.httpClient.get<Doctors>(this.API_URL + '/api/Users/GetDoctorFull/' + id);
   }
 }
