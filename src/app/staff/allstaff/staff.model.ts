@@ -1,29 +1,65 @@
+import { Doctors } from './../../doctors/doctors.model';
 import { formatDate } from '@angular/common';
+
 export class Staff {
+
   id: number;
-  img: string;
+  img: Blob;
   name: string;
   email: string;
-  date: string;
+  creationDate: string;
+  specialization: string;
+  phone: string;
+  departmentId: string;
+  departmentBS: string;
+  departmentEN: string;
+  degree: string;
   address: string;
-  mobile: string;
-  designation: string;
+  active: boolean;
+  doctor: boolean;
+  gender: string;
+  birthday: string;
+  education: string;
+  description: string;
+  experience: string;
+  userName: string;
+  password: string;
+  creatorId: number;
+  modifierId: number;
+  companyId: number;
+  titleId: number;
+  titleBS: string;
+  titleEN: string;
+
   constructor(staff) {
     {
-      this.id = staff.id || this.getRandomID();
-      this.img = staff.avatar || 'assets/images/user/user1.jpg';
+      this.id = staff.id || null
+      this.img = staff.image || 'assets/images/user/user1.jpg';
       this.name = staff.name || '';
-      this.designation = staff.designation || '';
       this.email = staff.email || '';
-      this.date = formatDate(new Date(), 'yyyy-MM-dd', 'en') || '';
-      this.address = staff.address || '';
-      this.mobile = staff.mobile || '';
+      this.creationDate = formatDate(null, 'dd-MM-yyyy', 'en') || null;
+      this.specialization = staff.specialization || '';
+      this.phone = staff.phone || '';
+      this.departmentId = staff.departmentId || '';
+      this.departmentBS = staff.departmentBS || '';
+      this.departmentEN = staff.departmentEN || '';
+      this.degree =  staff.degree || '';
+      this.address =  staff.address || '';
+      this.active = staff.active || true;
+      this.doctor = staff.doctor || false;
+      this.gender = staff.gender || '';
+      this.birthday =  formatDate(null, 'dd-MM-yyyy', 'en') || null;
+      this.education = staff.education || '';
+      this.description = staff.description || '';
+      this.experience = staff.experience || '';
+      this.userName = staff.userName || '';
+      this.password = staff.password || '';
+      this.creatorId = staff.creatorId || null;
+      this.modifierId = staff.modifierId || null;
+      this.companyId = staff.companyId || null;
+      this.titleId = staff.titleId || null;
+      this.titleBS = staff.titleBS || '';
+      this.titleEN = staff.titleEN || '';
     }
-  }
-  public getRandomID(): string {
-    const S4 = () => {
-      return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
-    };
-    return S4() + S4();
   }
 }

@@ -54,12 +54,12 @@ export class FormDialogComponent {
       name: [this.staff.name],
       email: [this.staff.email],
       date: [
-        formatDate(this.staff.date, 'yyyy-MM-dd', 'en'),
+        formatDate(this.staff.creationDate, 'yyyy-MM-dd', 'en'),
         [Validators.required]
       ],
-      designation: [this.staff.designation],
+      designation: [this.staff.titleBS],
       address: [this.staff.address],
-      mobile: [this.staff.mobile]
+      mobile: [this.staff.phone]
     });
   }
   submit() {

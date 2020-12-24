@@ -1,3 +1,4 @@
+import { AuthService } from './../../core/auth.service';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { StaffService } from './staff.service';
 import { HttpClient } from '@angular/common/http';
@@ -15,17 +16,19 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-allstaff',
   templateUrl: './allstaff.component.html',
-  styleUrls: ['./allstaff.component.sass']
+  styleUrls: ['./allstaff.component.css']
 })
 export class AllstaffComponent implements OnInit {
   displayedColumns = [
     'img',
     'name',
-    'designation',
-    'mobile',
+    'titleId',
+    'phone',
     'email',
-    'date',
-    'address',
+    'departmentId',
+    'specialization',
+    'active',
+    'doctor',
     'actions'
   ];
   exampleDatabase: StaffService | null;
@@ -38,7 +41,8 @@ export class AllstaffComponent implements OnInit {
     public dialog: MatDialog,
     public staffService: StaffService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {}
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
@@ -54,6 +58,9 @@ export class AllstaffComponent implements OnInit {
   }
   refresh() {
     this.loadData();
+  }
+  isAdmin(){
+    return this.authService.daLiJeAdmin();
   }
   addNew() {
     const dialogRef = this.dialog.open(FormDialogComponent, {
@@ -199,7 +206,7 @@ export class ExampleDataSource extends DataSource<Staff> {
               staff.id +
               staff.name +
               staff.email +
-              staff.mobile
+              staff.phone
             ).toLowerCase();
             return searchStr.indexOf(this.filter.toLowerCase()) !== -1;
           });
@@ -234,14 +241,17 @@ export class ExampleDataSource extends DataSource<Staff> {
         case 'email':
           [propertyA, propertyB] = [a.email, b.email];
           break;
-        case 'date':
-          [propertyA, propertyB] = [a.date, b.date];
+        case 'titleBS':
+            [propertyA, propertyB] = [a.titleBS, b.titleBS];
+            break;
+        case 'departmentBS':
+          [propertyA, propertyB] = [a.departmentBS, b.departmentBS];
           break;
-        case 'address':
-          [propertyA, propertyB] = [a.address, b.address];
+        case 'specialization':
+          [propertyA, propertyB] = [a.specialization, b.specialization];
           break;
-        case 'mobile':
-          [propertyA, propertyB] = [a.mobile, b.mobile];
+        case 'phone':
+          [propertyA, propertyB] = [a.phone, b.phone];
           break;
       }
       const valueA = isNaN(+propertyA) ? propertyA : +propertyA;

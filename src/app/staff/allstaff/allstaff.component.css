@@ -1,0 +1,16 @@
+.mat-column-img {
+    flex: none;
+    width: 70px;
+}
+.mat-column-active {
+    flex: none;
+    width: 60px;
+}
+.mat-column-doctor {
+    flex: none;
+    width: 60px;
+}
+.mat-column-phone {
+    flex: none;
+    width: 110px;
+}
