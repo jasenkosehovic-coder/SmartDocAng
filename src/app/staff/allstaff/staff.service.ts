@@ -34,7 +34,7 @@ export class StaffService {
   updateStaff(staff: Staff): void {
     this.dialogData = staff;
   }
-  deleteStaff(id: number): void {
-    console.log(id);
+  deleteStaff(id: number) {
+    return this.httpClient.delete(this.API_URL + '/api/Users/delete/' + id);
   }
 }

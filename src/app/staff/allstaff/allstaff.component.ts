@@ -122,7 +122,7 @@ export class AllstaffComponent implements OnInit {
       data: row
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
+      if (result === true) {
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
         );
@@ -132,6 +132,15 @@ export class AllstaffComponent implements OnInit {
         this.showNotification(
           'snackbar-danger',
           'Delete Record Successfully...!!!',
+          'bottom',
+          'center'
+        );
+      } else if (result === false) {
+
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
           'bottom',
           'center'
         );
