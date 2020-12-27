@@ -20,7 +20,7 @@ import { Router } from '@angular/router';
 })
 export class AllstaffComponent implements OnInit {
   displayedColumns = [
-    'img',
+    'image',
     'name',
     'titleId',
     'phone',
@@ -48,10 +48,10 @@ export class AllstaffComponent implements OnInit {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
   fullEdit(row){
-    this.router.navigate(['/staff/edit-staff']);
+    this.router.navigate(['/staff/edit-staff', row.id]);
   }
   viewProfile(row){
-    this.router.navigate(['/staff/staff-profile']);
+    this.router.navigate(['/staff/staff-profile', row.id]);
   }
   ngOnInit() {
     this.loadData();

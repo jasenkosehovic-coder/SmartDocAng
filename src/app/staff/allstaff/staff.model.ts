@@ -4,7 +4,7 @@ import { formatDate } from '@angular/common';
 export class Staff {
 
   id: number;
-  img: Blob;
+  image: Blob;
   name: string;
   email: string;
   creationDate: string;
@@ -34,7 +34,7 @@ export class Staff {
   constructor(staff) {
     {
       this.id = staff.id || null
-      this.img = staff.image || 'assets/images/user/user1.jpg';
+      this.image = staff.image || 'assets/images/user/user1.jpg';
       this.name = staff.name || '';
       this.email = staff.email || '';
       this.creationDate = formatDate(null, 'dd-MM-yyyy', 'en') || null;

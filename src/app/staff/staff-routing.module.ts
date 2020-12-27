@@ -14,11 +14,11 @@ const routes: Routes = [
     component: AddStaffComponent
   },
   {
-    path: 'edit-staff',
+    path: 'edit-staff/:id',
     component: EditStaffComponent
   },
   {
-    path: 'staff-profile',
+    path: 'staff-profile/:id',
     component: StaffProfileComponent
   }
 ];

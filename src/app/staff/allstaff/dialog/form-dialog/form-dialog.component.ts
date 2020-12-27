@@ -50,7 +50,7 @@ export class FormDialogComponent {
   createContactForm(): FormGroup {
     return this.fb.group({
       id: [this.staff.id],
-      img: [this.staff.img],
+      img: [this.staff.image],
       name: [this.staff.name],
       email: [this.staff.email],
       date: [
