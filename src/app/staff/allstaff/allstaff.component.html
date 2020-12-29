@@ -102,6 +102,12 @@
                                         <mat-checkbox [(ngModel)]="row.doctor"></mat-checkbox>
                                     </mat-cell>
                                 </ng-container>
+                                <ng-container matColumnDef="admin">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Admin</mat-header-cell>
+                                    <mat-cell *matCellDef="let row">
+                                        <mat-checkbox [(ngModel)]="row.admin"></mat-checkbox>
+                                    </mat-cell>
+                                </ng-container>
                                 <ng-container matColumnDef="active">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Active</mat-header-cell>
                                     <mat-cell *matCellDef="let row">

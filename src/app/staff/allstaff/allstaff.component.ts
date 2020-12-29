@@ -27,8 +27,9 @@ export class AllstaffComponent implements OnInit {
     'email',
     'departmentId',
     'specialization',
-    'active',
     'doctor',
+    'admin',
+    'active',
     'actions'
   ];
   exampleDatabase: StaffService | null;
@@ -43,14 +44,14 @@ export class AllstaffComponent implements OnInit {
     private snackBar: MatSnackBar,
     private router: Router,
     private authService: AuthService
-  ) {}
+  ) { }
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
-  fullEdit(row){
+  fullEdit(row) {
     this.router.navigate(['/staff/edit-staff', row.id]);
   }
-  viewProfile(row){
+  viewProfile(row) {
     this.router.navigate(['/staff/staff-profile', row.id]);
   }
   ngOnInit() {
@@ -59,7 +60,7 @@ export class AllstaffComponent implements OnInit {
   refresh() {
     this.loadData();
   }
-  isAdmin(){
+  isAdmin() {
     return this.authService.daLiJeAdmin();
   }
   addNew() {
@@ -70,16 +71,25 @@ export class AllstaffComponent implements OnInit {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
+      if (result == true) {
         // After dialog is closed we're doing frontend updates
         // For add we're just pushing a new row inside DataService
         this.exampleDatabase.dataChange.value.unshift(
           this.staffService.getDialogData()
         );
         this.refreshTable();
+        this.loadData();
         this.showNotification(
           'snackbar-success',
           'Add Record Successfully...!!!',
+          'bottom',
+          'center'
+        );
+      } else if (result == false) {
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
           'bottom',
           'center'
         );
@@ -95,7 +105,7 @@ export class AllstaffComponent implements OnInit {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
+      if (result == true) {
         // When using an edit things are little different, firstly we find record inside DataService by id
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
@@ -106,9 +116,18 @@ export class AllstaffComponent implements OnInit {
         ] = this.staffService.getDialogData();
         // And lastly refresh table
         this.refreshTable();
+        this.loadData();
         this.showNotification(
           'black',
           'Edit Record Successfully...!!!',
+          'bottom',
+          'center'
+        );
+      } else if (result == false) {
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
           'bottom',
           'center'
         );
@@ -122,20 +141,21 @@ export class AllstaffComponent implements OnInit {
       data: row
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === true) {
+      if (result == true) {
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
         );
         // for delete we use splice in order to remove single object from DataService
         this.exampleDatabase.dataChange.value.splice(foundIndex, 1);
         this.refreshTable();
+        this.loadData();
         this.showNotification(
           'snackbar-danger',
           'Delete Record Successfully...!!!',
           'bottom',
           'center'
         );
-      } else if (result === false) {
+      } else if (result == false) {
 
       } else {
         this.showNotification(
@@ -231,7 +251,7 @@ export class ExampleDataSource extends DataSource<Staff> {
       })
     );
   }
-  disconnect() {}
+  disconnect() { }
   /** Returns a sorted copy of the database data. */
   sortData(data: Staff[]): Staff[] {
     if (!this._sort.active || this._sort.direction === '') {
@@ -251,8 +271,8 @@ export class ExampleDataSource extends DataSource<Staff> {
           [propertyA, propertyB] = [a.email, b.email];
           break;
         case 'titleBS':
-            [propertyA, propertyB] = [a.titleBS, b.titleBS];
-            break;
+          [propertyA, propertyB] = [a.titleBS, b.titleBS];
+          break;
         case 'departmentBS':
           [propertyA, propertyB] = [a.departmentBS, b.departmentBS];
           break;

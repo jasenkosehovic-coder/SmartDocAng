@@ -17,6 +17,7 @@ export class Staff {
   address: string;
   active: boolean;
   doctor: boolean;
+  admin: boolean;
   gender: string;
   birthday: string;
   education: string;
@@ -47,6 +48,7 @@ export class Staff {
       this.address =  staff.address || '';
       this.active = staff.active || true;
       this.doctor = staff.doctor || false;
+      this.admin = staff.admin || false;
       this.gender = staff.gender || '';
       this.birthday =  formatDate(null, 'dd-MM-yyyy', 'en') || null;
       this.education = staff.education || '';

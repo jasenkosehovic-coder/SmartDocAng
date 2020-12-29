@@ -57,7 +57,6 @@ import { MaterialFileInputModule } from 'ngx-material-file-input';
     DoctorsRoutingModule
   ],
   providers:[
-    DoctorsService,
     DepartmentService,
     DoctorsService]
 })

@@ -1,14 +1,18 @@
-.mat-column-img {
+.mat-column-image {
     flex: none;
     width: 70px;
 }
 .mat-column-active {
     flex: none;
-    width: 60px;
+    width: 55px;
 }
 .mat-column-doctor {
     flex: none;
-    width: 60px;
+    width: 55px;
+}
+.mat-column-admin {
+    flex: none;
+    width: 55px;
 }
 .mat-column-phone {
     flex: none;

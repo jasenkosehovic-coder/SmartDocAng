@@ -28,11 +28,22 @@ export class StaffService {
     );
   }
   // DEMO ONLY, you can find working methods below
-  addStaff(staff: Staff): void {
+  addStaff(staff: Staff) {
+    staff.creatorId = Number(localStorage.getItem('userId'));
+    staff.modifierId = Number(localStorage.getItem('userId'));
+    staff.companyId = Number(localStorage.getItem('companyId'));
     this.dialogData = staff;
+    return this.httpClient.post(this.API_URL + '/api/Users/createStaff', staff);
   }
-  updateStaff(staff: Staff): void {
+  updateStaffs(staff: Staff) {
+    staff.modifierId = Number(localStorage.getItem('userId'));
     this.dialogData = staff;
+    return this.httpClient.put(this.API_URL + '/api/Users/updateFullStaff', staff);
+  }
+  updateStaff(staff: Staff, id: number) {
+    staff.modifierId = Number(localStorage.getItem('userId'));
+    this.dialogData = staff;
+    return this.httpClient.put(this.API_URL + '/api/Users/updateStaff/' + id, staff);
   }
   deleteStaff(id: number) {
     return this.httpClient.delete(this.API_URL + '/api/Users/delete/' + id);

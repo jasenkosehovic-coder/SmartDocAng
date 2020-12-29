@@ -42,12 +42,12 @@ export class DoctorsService {
   updateDoctors(doctors: Doctors) {
     doctors.modifierId = Number(localStorage.getItem('userId'));
     this.dialogData = doctors;
-    return this.httpClient.put(this.API_URL + '/api/Users/updateFull', doctors);
+    return this.httpClient.put(this.API_URL + '/api/Users/updateFullDoc', doctors);
   }
   updateDoctor(doctors: Doctors, id: number) {
     doctors.modifierId = Number(localStorage.getItem('userId'));
     this.dialogData = doctors;
-    return this.httpClient.put(this.API_URL + '/api/Users/update/' + id, doctors);
+    return this.httpClient.put(this.API_URL + '/api/Users/updateDoc/' + id, doctors);
   }
 
   deleteDoctors(id: number) {

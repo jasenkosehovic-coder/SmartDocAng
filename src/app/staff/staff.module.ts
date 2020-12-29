@@ -1,3 +1,5 @@
+import { StaffService } from './allstaff/staff.service';
+import { DepartmentService } from './../departments/department.service';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -52,6 +54,12 @@ import { MaterialFileInputModule } from 'ngx-material-file-input';
     MatDatepickerModule,
     MaterialFileInputModule,
     StaffRoutingModule
-  ]
+  ],
+  providers:[
+    DepartmentService,
+    StaffService],
+  exports: [ 
+      MatFormFieldModule, 
+      MatInputModule ]
 })
 export class StaffModule {}
