@@ -14,11 +14,11 @@ const routes: Routes = [
     component: AddPatientComponent
   },
   {
-    path: 'edit-patient',
+    path: 'edit-patient/:id',
     component: EditPatientComponent
   },
   {
-    path: 'patient-profile',
+    path: 'patient-profile/:id',
     component: PatientProfileComponent
   }
 ];

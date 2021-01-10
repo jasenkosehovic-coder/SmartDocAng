@@ -1,10 +1,11 @@
+import { AuthService } from './../../core/auth.service';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { PatientService } from './patient.service';
+import { PatientService } from '../patient.service';
 import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
-import { Patient } from './patient.model';
+import { Patient } from '../patient.model';
 import { DataSource } from '@angular/cdk/collections';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FormDialogComponent } from './dialog/form-dialog/form-dialog.component';
@@ -15,18 +16,21 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-allpatient',
   templateUrl: './allpatient.component.html',
-  styleUrls: ['./allpatient.component.sass']
+  styleUrls: ['./allpatient.component.css']
 })
 export class AllpatientComponent implements OnInit {
   displayedColumns = [
-    'img',
     'name',
     'gender',
+    'age',
+    'city',
     'address',
-    'mobile',
-    'date',
-    'bGroup',
-    'treatment',
+    'phone',
+    'email',
+    'bloodGroup',
+    'status',
+    'ssn',
+    'married',
     'actions'
   ];
   exampleDatabase: PatientService | null;
@@ -39,22 +43,26 @@ export class AllpatientComponent implements OnInit {
     public dialog: MatDialog,
     public patientService: PatientService,
     private snackBar: MatSnackBar,
-    private router: Router
-  ) {}
+    private router: Router,
+    private authService: AuthService
+  ) { }
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
-  fullEdit(row){
-    this.router.navigate(['/patient/edit-patient']);
+  fullEdit(row) {
+    this.router.navigate(['/patient/edit-patient', row.id]);
   }
-  viewProfile(row){
-    this.router.navigate(['/patient/patient-profile']);
+  viewProfile(row) {
+    this.router.navigate(['/patient/patient-profile', row.id]);
   }
   ngOnInit() {
     this.loadData();
   }
   refresh() {
     this.loadData();
+  }
+  isAdmin() {
+    return this.authService.daLiJeAdmin();
   }
   addNew() {
     const dialogRef = this.dialog.open(FormDialogComponent, {
@@ -64,16 +72,25 @@ export class AllpatientComponent implements OnInit {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
+      if (result === true) {
         // After dialog is closed we're doing frontend updates
         // For add we're just pushing a new row inside DataService
         this.exampleDatabase.dataChange.value.unshift(
           this.patientService.getDialogData()
         );
         this.refreshTable();
+        this.loadData();
         this.showNotification(
           'snackbar-success',
           'Add Record Successfully...!!!',
+          'bottom',
+          'center'
+        );
+      } else if (result == false) {
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
           'bottom',
           'center'
         );
@@ -89,7 +106,7 @@ export class AllpatientComponent implements OnInit {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
+      if (result === true) {
         // When using an edit things are little different, firstly we find record inside DataService by id
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
@@ -100,9 +117,18 @@ export class AllpatientComponent implements OnInit {
         ] = this.patientService.getDialogData();
         // And lastly refresh table
         this.refreshTable();
+        this.loadData();
         this.showNotification(
           'black',
           'Edit Record Successfully...!!!',
+          'bottom',
+          'center'
+        );
+      } else if (result == false) {
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
           'bottom',
           'center'
         );
@@ -116,16 +142,26 @@ export class AllpatientComponent implements OnInit {
       data: row
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
+      if (result === true) {
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
         );
         // for delete we use splice in order to remove single object from DataService
         this.exampleDatabase.dataChange.value.splice(foundIndex, 1);
         this.refreshTable();
+        this.loadData();
         this.showNotification(
           'snackbar-danger',
           'Delete Record Successfully...!!!',
+          'bottom',
+          'center'
+        );
+      } else if (result == false) {
+
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
           'bottom',
           'center'
         );
@@ -199,8 +235,10 @@ export class ExampleDataSource extends DataSource<Patient> {
             const searchStr = (
               patient.id +
               patient.name +
-              patient.gender +
-              patient.mobile
+              patient.city +
+              patient.phone +
+              patient.email +
+              patient.ssn
             ).toLowerCase();
             return searchStr.indexOf(this.filter.toLowerCase()) !== -1;
           });
@@ -216,7 +254,7 @@ export class ExampleDataSource extends DataSource<Patient> {
       })
     );
   }
-  disconnect() {}
+  disconnect() { }
   /** Returns a sorted copy of the database data. */
   sortData(data: Patient[]): Patient[] {
     if (!this._sort.active || this._sort.direction === '') {
@@ -232,18 +270,21 @@ export class ExampleDataSource extends DataSource<Patient> {
         case 'name':
           [propertyA, propertyB] = [a.name, b.name];
           break;
-        case 'gender':
-          [propertyA, propertyB] = [a.gender, b.gender];
-          break;
-        case 'date':
-          [propertyA, propertyB] = [a.date, b.date];
-          break;
+        case 'city':
+          [propertyA, propertyB] = [a.city, b.city];
+           break;
         case 'address':
           [propertyA, propertyB] = [a.address, b.address];
           break;
-        case 'mobile':
-          [propertyA, propertyB] = [a.mobile, b.mobile];
+        case 'phone':
+          [propertyA, propertyB] = [a.phone, b.phone];
           break;
+        case 'email':
+          [propertyA, propertyB] = [a.email, b.email];
+          break;
+        case 'ssn':
+            [propertyA, propertyB] = [a.ssn, b.ssn];
+            break;
       }
       const valueA = isNaN(+propertyA) ? propertyA : +propertyA;
       const valueB = isNaN(+propertyB) ? propertyB : +propertyB;

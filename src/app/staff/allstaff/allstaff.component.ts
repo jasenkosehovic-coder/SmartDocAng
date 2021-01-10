@@ -1,11 +1,11 @@
 import { AuthService } from './../../core/auth.service';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { StaffService } from './staff.service';
+import { StaffService } from '../staff.service';
 import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
-import { Staff } from './staff.model';
+import { Staff } from '../staff.model';
 import { DataSource } from '@angular/cdk/collections';
 import { FormDialogComponent } from './dialog/form-dialog/form-dialog.component';
 import { DeleteDialogComponent } from './dialog/delete/delete.component';

@@ -2,7 +2,6 @@
     <div class="modalHeader">
         <div class="editRowModal">
             <div class="modalHeader clearfix">
-                <img [src]='patient.img' alt="avatar">
                 <div class="modal-about">
                     <div class="font-weight-bold p-t-5 p-l-10 font-17">
                         {{dialogTitle}}</div>
@@ -29,9 +28,9 @@
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
                         <mat-label>Mobile</mat-label>
-                        <input matInput formControlName="mobile" type="number">
+                        <input matInput formControlName="phone" type="number">
                         <mat-icon matSuffix>phone</mat-icon>
-                        <mat-error *ngIf="patientForm.get('mobile').hasError('required')">
+                        <mat-error *ngIf="patientForm.get('phone').hasError('required')">
                             Mobile is required
                         </mat-error>
                     </mat-form-field>
@@ -63,10 +62,10 @@
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
                         <mat-label>Birth date</mat-label>
-                        <input matInput [matDatepicker]="picker" formControlName="date">
+                        <input matInput [matDatepicker]="picker" formControlName="birthday">
                         <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                         <mat-datepicker #picker touchUi></mat-datepicker>
-                        <mat-error *ngIf="patientForm.get('date').hasError('required')">
+                        <mat-error *ngIf="patientForm.get('birthday').hasError('required')">
                             Please select date
                         </mat-error>
                     </mat-form-field>
@@ -74,7 +73,7 @@
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width " appearance="outline">
                         <mat-label>Blood Group</mat-label>
-                        <mat-select formControlName="bGroup" required>
+                        <mat-select formControlName="bloodGroup" required>
                             <mat-option [value]="'A+'">
                                 A+
                             </mat-option>
@@ -88,7 +87,7 @@
                                 AB+
                             </mat-option>
                         </mat-select>
-                        <mat-error *ngIf="patientForm.get('bGroup').hasError('required')">
+                        <mat-error *ngIf="patientForm.get('bloodGroup').hasError('required')">
                             Blood Group is required
                         </mat-error>
                     </mat-form-field>
@@ -98,9 +97,9 @@
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
                         <mat-label>Treatment</mat-label>
-                        <input matInput formControlName="treatment" required>
+                        <input matInput formControlName="title" required>
                         <mat-icon matSuffix>healing</mat-icon>
-                        <mat-error *ngIf="patientForm.get('treatment').hasError('required')">
+                        <mat-error *ngIf="patientForm.get('title').hasError('required')">
                             Treatment is required
                         </mat-error>
                     </mat-form-field>

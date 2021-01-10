@@ -1,10 +1,11 @@
+import { environment } from './../../environments/environment';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Patient } from './patient.model';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 @Injectable()
 export class PatientService {
-  private readonly API_URL = 'assets/data/patient.json';
+  private readonly API_URL = `${environment.API_URL}`;
   dataChange: BehaviorSubject<Patient[]> = new BehaviorSubject<Patient[]>([]);
   // Temporarily stores data from dialogs
   dialogData: any;
@@ -17,7 +18,7 @@ export class PatientService {
   }
   /** CRUD METHODS */
   getAllPatients(): void {
-    this.httpClient.get<Patient[]>(this.API_URL).subscribe(
+    this.httpClient.get<Patient[]>(this.API_URL + '/api/Patients/GetPatients/' + localStorage.getItem('companyId')).subscribe(
       data => {
         this.dataChange.next(data);
       },

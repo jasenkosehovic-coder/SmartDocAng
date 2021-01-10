@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Component, Inject } from '@angular/core';
-import { StaffService } from '../../staff.service';
+import { StaffService } from '../../../staff.service';
 @Component({
   selector: 'app-delete',
   templateUrl: './delete.component.html',

@@ -1,13 +1,13 @@
 import { map } from 'rxjs/operators';
 import { fromEvent, Observable } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
-import { StaffService } from './../allstaff/staff.service';
+import { StaffService } from '../staff.service';
 import { Router } from '@angular/router';
 import { AlertService } from './../../shared/services/alert.service';
 import { DepartmentService } from './../../departments/department.service';
 import { Department } from './../../departments/department.model';
 import { Title } from './../../model/title.model';
-import { Staff } from './../allstaff/staff.model';
+import { Staff } from '../staff.model';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';
 

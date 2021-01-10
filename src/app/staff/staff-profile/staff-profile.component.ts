@@ -1,9 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { AlertService } from './../../shared/services/alert.service';
-import { StaffService } from './../allstaff/staff.service';
+import { StaffService } from '../staff.service';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Staff } from '../allstaff/staff.model';
+import { Staff } from '../staff.model';
 @Component({
   selector: 'app-staff-profile',
   templateUrl: './staff-profile.component.html',

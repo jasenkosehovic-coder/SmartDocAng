@@ -36,7 +36,7 @@ export class Doctors {
       this.creationDate = formatDate(null, 'dd-MM-yyyy', 'en') || null;
       this.specialization = doctors.specialization || '';
       this.phone = doctors.phone || '';
-      this.departmentId = doctors.departmentId || '';
+      this.departmentId = doctors.departmentId || null;
       this.departmentBS = doctors.departmentBS || '';
       this.departmentEN = doctors.departmentEN || '';
       this.degree =  doctors.degree || '';

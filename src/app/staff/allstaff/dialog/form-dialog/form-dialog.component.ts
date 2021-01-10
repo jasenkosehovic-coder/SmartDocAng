@@ -5,14 +5,14 @@ import { Title } from './../../../../model/title.model';
 import { Department } from './../../../../departments/department.model';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Component, Inject, OnInit } from '@angular/core';
-import { StaffService } from '../../staff.service';
+import { StaffService } from '../../../staff.service';
 import {
   FormControl,
   Validators,
   FormGroup,
   FormBuilder
 } from '@angular/forms';
-import { Staff } from '../../staff.model';
+import { Staff } from '../../../staff.model';
 
 @Component({
   selector: 'app-form-dialog',

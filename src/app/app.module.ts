@@ -4,7 +4,7 @@ import { AuthGuard } from './core/auth.guard';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { ToastrModule } from 'ngx-toastr';
 import { SharedService } from './shared/services/shared.service';
-import { LOCALE_ID, NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -18,8 +18,6 @@ import { RightSidebarComponent } from './layout/right-sidebar/right-sidebar.comp
 import { LocationStrategy, HashLocationStrategy, CommonModule } from '@angular/common';
 import { DynamicScriptLoaderService } from './shared/services/dynamic-script-loader.service';
 import { AppointmentService } from '../app/appointment/viewappointment/appointment.service';
-import { StaffService } from '../app/staff/allstaff/staff.service';
-import { PatientService } from '../app/patient/allpatient/patient.service';
 import { RoomService } from '../app/room/allroom/room.service';
 import { PaymentService } from '../app/payment/allpayment/payment.service';
 import { RightSidebarService } from './shared/services/rightsidebar.service';
@@ -118,8 +116,6 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     DynamicScriptLoaderService,
     RightSidebarService,
     AppointmentService,
-    StaffService,
-    PatientService,
     RoomService,
     PaymentService,
     SharedService,

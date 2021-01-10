@@ -1,4 +1,3 @@
-import { Doctors } from './../../doctors/doctors.model';
 import { formatDate } from '@angular/common';
 
 export class Staff {
@@ -41,7 +40,7 @@ export class Staff {
       this.creationDate = formatDate(null, 'dd-MM-yyyy', 'en') || null;
       this.specialization = staff.specialization || '';
       this.phone = staff.phone || '';
-      this.departmentId = staff.departmentId || '';
+      this.departmentId = staff.departmentId || null;
       this.departmentBS = staff.departmentBS || '';
       this.departmentEN = staff.departmentEN || '';
       this.degree =  staff.degree || '';

@@ -1,3 +1,4 @@
+import { PatientService } from './patient.service';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -54,6 +55,8 @@ import { MaterialFileInputModule } from 'ngx-material-file-input';
     MatCheckboxModule,
     MaterialFileInputModule,
     PatientRoutingModule
-  ]
+  ],
+  providers:[
+    PatientService],
 })
 export class PatientModule {}

@@ -1,0 +1,20 @@
+.mat-column-gender {
+    flex: none;
+    width: 55px;
+}
+.mat-column-age {
+    flex: none;
+    width: 55px;
+}
+.mat-column-bloodGroup {
+    flex: none;
+    width: 55px;
+}
+.mat-column-married {
+    flex: none;
+    width: 55px;
+}
+.mat-column-phone {
+    flex: none;
+    width: 110px;
+}

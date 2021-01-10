@@ -1,4 +1,4 @@
-import { StaffService } from './allstaff/staff.service';
+import { StaffService } from './staff.service';
 import { DepartmentService } from './../departments/department.service';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
