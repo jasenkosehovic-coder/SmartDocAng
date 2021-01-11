@@ -34,7 +34,7 @@ export class PatientService {
   updatePatient(patient: Patient): void {
     this.dialogData = patient;
   }
-  deletePatient(id: number): void {
-    console.log(id);
+  deletePatient(id: number) {
+    return this.httpClient.delete(this.API_URL + '/api/patients/delete/' + id);
   }
 }
