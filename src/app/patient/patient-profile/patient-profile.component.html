@@ -23,27 +23,29 @@
             <div class="col-lg-4 col-md-12">
                 <div class="card">
                     <div class="header">
-                        <h2>Info</h2>
+                        <h3>{{patientProfile?.name}}</h3>
                     </div>
                     <div class="tab-pane body active" id="about">
-                        <p class="text-default">Lorem Ipsum is simply dummy text of the printing and
-                            typesetting industry. Lorem Ipsum has
-                            been the industry's standard dummy text ever since the 1500s, when an unknown
-                            printer
-                            took a galley of type and scrambled it to make a type specimen book. It has
-                            survived
-                            not only five centuries, but also the leap into electronic typesetting, remaining
-                            essentially
-                            unchanged.</p>
+                        <small class="text-muted">Social security number: </small>
+                        <p>{{patientProfile?.ssn}}</p>
+                        <hr>
+                        <small class="text-muted">Title: </small>
+                        <p>{{patientProfile?.title}}</p>
+                        <hr>
                         <small class="text-muted">Email address: </small>
-                        <p>john@gmail.com</p>
+                        <p>{{patientProfile?.email}}</p>
                         <hr>
                         <small class="text-muted">Phone: </small>
-                        <p>+91 1234567890</p>
+                        <p>{{patientProfile?.phone}}</p>
+                        <hr>
+                        <small class="text-muted">Country: </small>
+                        <p>{{patientProfile?.countryBS}}</p>
+                        <hr>
+                        <small class="text-muted">City: </small>
+                        <p>{{patientProfile?.city}}</p>
                         <hr>
                         <small class="text-muted">Address: </small>
-                        <p>345, Sarju Appt., Mota Varacha, Surat
-                            Gujarat, India.</p>
+                        <p>{{patientProfile?.address}}</p>
                         <hr>
                     </div>
                 </div>
@@ -52,24 +54,23 @@
                         <h2>About Patient</h2>
                     </div>
                     <div class="tab-pane body active" id="about">
-                        <p class="text-default">Lorem Ipsum is simply dummy text of the printing and
-                            typesetting industry. Lorem Ipsum has
-                            been the industry's standard dummy text ever since the 1500s, when an unknown
-                            printer
-                            took a galley of type and scrambled it to make a type specimen book. It has
-                            survived
-                            not only five centuries, but also the leap into electronic typesetting, remaining
-                            essentially
-                            unchanged.</p>
-                        <small class="text-muted">Email address: </small>
-                        <p>john@gmail.com</p>
+                        <small class="text-muted">Status: </small>
+                        <p>{{patientProfile?.status}}</p>
                         <hr>
-                        <small class="text-muted">Phone: </small>
-                        <p>+91 1234567890</p>
+                        <small class="text-muted">Blood Group: </small>
+                        <p>{{patientProfile?.bloodGroup}}</p>
                         <hr>
-                        <small class="text-muted">Address: </small>
-                        <p>345, Sarju Appt., Mota Varacha, Surat
-                            Gujarat, India.</p>
+                        <small class="text-muted">Age: </small>
+                        <p>{{patientProfile?.age}}</p>
+                        <hr>
+                        <small class="text-muted">Gender: </small>
+                        <p>{{patientProfile?.gender}}</p>
+                        <hr>
+                        <small class="text-muted">Birthday: </small>
+                        <p>{{patientProfile?.birthday  | date: 'dd-MM-yyyy'}}</p>
+                        <hr>
+                        <small class="text-muted">Married: </small>
+                        <mat-checkbox [disabled]="true" [checked]="patientProfile?.married"></mat-checkbox>
                         <hr>
                     </div>
                 </div>
@@ -81,60 +82,10 @@
                             <div class="col-lg-12 col-md-12 col-sm-12">
                                 <div class="card project_widget">
                                     <div class="header">
-                                        <h5>Description</h5>
-                                    </div>
-                                    <div class="body">
-                                        <p>It is also used to identify any abnormal tissue in the uterine cavity, such
-                                            as uterine fibroids, endometrial polyps, scar tissue, or retained pregnancy
-                                            tissue, the presence of which may be suggested by history or previous tests
-                                            such as a hysterosalpingogram (x-ray of the uterus and tubes). This
-                                            procedure is done in the office here at IVF New England, and is done by one
-                                            of the physicians.</p>
-                                        <p>Approximately an hour before the exam we suggest that you take Ibuprofen 600
-                                            mg (Motrin/Advil) or a similar medication to minimize some mild to moderate
-                                            cramping that you may experience during the procedure.</p>
-                                        <br>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-12 col-md-12 col-sm-12">
-                                <div class="card project_widget">
-                                    <div class="header">
                                         <h5>Diagnoses</h5>
                                     </div>
                                     <div class="body">
-                                        <ul class="list-unstyled">
-                                            <li>
-                                                <h5>Heart Beat <span class="pull-right">85</span></h5>
-                                                <div class="progress skill-progress m-b-20">
-                                                    <div class="progress-bar l-bg-green width-per-45" role="progressbar"
-                                                        aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h5>Blood Pressure<span class="pull-right">93</span></h5>
-                                                <div class="progress skill-progress m-b-20">
-                                                    <div class="progress-bar l-bg-orange width-per-38"
-                                                        role="progressbar" aria-valuenow="38" aria-valuemin="0"
-                                                        aria-valuemax="100"></div>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h5>Sugar<span class="pull-right">55</span></h5>
-                                                <div class="progress skill-progress m-b-20">
-                                                    <div class="progress-bar l-bg-cyan width-per-39" role="progressbar"
-                                                        aria-valuenow="39" aria-valuemin="0" aria-valuemax="100"></div>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h5>Haemoglobin<span class="pull-right">78%</span></h5>
-                                                <div class="progress skill-progress m-b-20">
-                                                    <div class="progress-bar l-bg-purple width-per-70"
-                                                        role="progressbar" aria-valuenow="70" aria-valuemin="0"
-                                                        aria-valuemax="100"></div>
-                                                </div>
-                                            </li>
-                                        </ul>
+                                        <p>{{patientProfile?.diagnoses}}</p>
                                     </div>
                                 </div>
                             </div>

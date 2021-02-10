@@ -1,6 +1,6 @@
 import { environment } from './../../environments/environment';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { Patient } from './patient.model';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 @Injectable()
@@ -35,6 +35,9 @@ export class PatientService {
     this.dialogData = patient;
   }
   deletePatient(id: number) {
-    return this.httpClient.delete(this.API_URL + '/api/patients/delete/' + id);
+    return this.httpClient.delete(this.API_URL + '/api/Patients/delete/' + id);
+  }
+  viewPatient(id: number):Observable<Patient>{
+    return this.httpClient.get<Patient>(this.API_URL + '/api/Patients/GetPatientFull/' + id);
   }
 }
