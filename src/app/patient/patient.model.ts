@@ -7,7 +7,9 @@ export class Patient {
     creationDate: string;
     phone: string;
     ssn: string;
-    contryId: number;
+    countryId: number;
+    countryBS: string;
+    countryEN: string;
     city: string;
     address: string;
     gender: string;
@@ -20,6 +22,7 @@ export class Patient {
     creatorId: number;
     modifierId: number;
     companyId: number;
+    diagnoses: string;
     
     constructor(patient) {
         this.id = patient.id || null
@@ -28,7 +31,9 @@ export class Patient {
         this.creationDate = formatDate(null, 'dd-MM-yyyy', 'en') || null;
         this.phone = patient.phone || '';
         this.ssn =  patient.ssn || '';
-        this.contryId = patient.contryId || null;
+        this.countryId = patient.countryId || null;
+        this.countryBS = patient.countryBS || '';
+        this.countryEN = patient.countryEN || '';
         this.city = patient.city || '';
         this.address =  patient.address || '';
         this.gender = patient.gender || '';
@@ -40,5 +45,6 @@ export class Patient {
         this.creatorId = patient.creatorId || null;
         this.modifierId = patient.modifierId || null;
         this.companyId = patient.companyId || null;
+        this.diagnoses = patient.diagnoses || '';
     }
 }
