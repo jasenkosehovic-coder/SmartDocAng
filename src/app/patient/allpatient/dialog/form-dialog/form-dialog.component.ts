@@ -1,3 +1,7 @@
+import { Subscription } from 'rxjs';
+import { Countries } from './../../../../model/countries.model';
+import { HttpErrorResponse } from '@angular/common/http';
+import { AlertService } from './../../../../shared/services/alert.service';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Component, Inject } from '@angular/core';
 import { PatientService } from '../../../patient.service';
@@ -18,11 +22,14 @@ export class FormDialogComponent {
   dialogTitle: string;
   patientForm: FormGroup;
   patient: Patient;
+  countries: Countries[];
+
   constructor(
     public dialogRef: MatDialogRef<FormDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     public patientService: PatientService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private alert: AlertService
   ) {
     // Set the defaults
     this.action = data.action;
@@ -35,36 +42,83 @@ export class FormDialogComponent {
     }
     this.patientForm = this.createContactForm();
   }
+
+  ngOnInit(): void {
+
+    if (this.action === 'edit') {
+      this.patientService.viewPatient(this.patient.id).subscribe((patient: Patient) => {
+        this.patient = patient;
+        this.patientForm.patchValue(this.patient);
+      },
+        (error: HttpErrorResponse) => {
+          this.alert.showNotification('snackbar-danger', error.status + "\n" + error.statusText + "\n" + error.error, 'top', 'center');
+        });
+    }
+    this.patientService.getCountries().subscribe((res:Countries[])=>{
+      this.countries = res;
+    });
+  }
+
   formControl = new FormControl('', [
-    Validators.required
-    // Validators.email,
+    Validators.required,
+    Validators.email
   ]);
   getErrorMessage() {
     return this.formControl.hasError('required')
       ? 'Required field'
       : this.formControl.hasError('email')
-      ? 'Not a valid email'
-      : '';
+        ? 'Not a valid email'
+        : '';
   }
   createContactForm(): FormGroup {
     return this.fb.group({
-      id: [this.patient.id],
       name: [this.patient.name],
       gender: [this.patient.gender],
-      birthday: [this.patient.birthday],
       bloodGroup: [this.patient.bloodGroup],
       phone: [this.patient.phone],
       address: [this.patient.address],
-      title: [this.patient.title]
+      email: [this.patient.email],
+      city: [this.patient.city],
+      ssn: [this.patient.ssn],
+      married: [this.patient.married],
+      status: [this.patient.status],
+      birthday: [this.patient.birthday],
+      title: [this.patient.title],
+      diagnoses: [this.patient.diagnoses],
+      countryId: [this.patient.countryId]
     });
   }
   submit() {
     // emppty stuff
   }
   onNoClick(): void {
-    this.dialogRef.close();
+    this.dialogRef.close(false);
+  }
+  public confirm(): void {
+    this.patient.id ? this.confirmUpdate() : this.confirmAdd();
   }
   public confirmAdd(): void {
-    this.patientService.addPatient(this.patientForm.getRawValue());
+    this.patientService.addPatient(this.patientForm.getRawValue()).subscribe(
+      data => {
+        this.dialogRef.close(true);
+      },
+      ((error: HttpErrorResponse) => {
+        this.dialogRef.close(error.message);
+        console.log(error.name + ' ' + error.message);        
+      }
+    ));
+  }
+
+  public confirmUpdate(): void {
+
+    this.patientService.updatePatients(this.patientForm.getRawValue(), this.patient.id).subscribe(
+      data => {
+        this.dialogRef.close(true);
+      },
+      ((error: HttpErrorResponse) => {
+        this.dialogRef.close(error.message);
+        console.log(error.name + ' ' + error.message);        
+      }
+    ));
   }
 }

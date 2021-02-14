@@ -97,14 +97,6 @@ export const ROUTES: RouteInfo[] = [
         class: 'ml-menu',
         groupTitle: false,
         submenu: []
-      },
-      {
-        path: '/patient/add-patient',
-        title: 'Add Patient',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
       }
     ]
   },

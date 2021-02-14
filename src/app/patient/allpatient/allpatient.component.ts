@@ -49,9 +49,7 @@ export class AllpatientComponent implements OnInit {
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
-  fullEdit(row) {
-    this.router.navigate(['/patient/edit-patient', row.id]);
-  }
+
   viewProfile(row) {
     this.router.navigate(['/patient/patient-profile', row.id]);
   }
@@ -72,7 +70,7 @@ export class AllpatientComponent implements OnInit {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === true) {
+      if (result == true) {
         // After dialog is closed we're doing frontend updates
         // For add we're just pushing a new row inside DataService
         this.exampleDatabase.dataChange.value.unshift(
@@ -106,7 +104,7 @@ export class AllpatientComponent implements OnInit {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === true) {
+      if (result == true) {
         // When using an edit things are little different, firstly we find record inside DataService by id
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
@@ -142,7 +140,7 @@ export class AllpatientComponent implements OnInit {
       data: row
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === true) {
+      if (result == true) {
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
         );

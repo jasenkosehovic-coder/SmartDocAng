@@ -41,7 +41,7 @@ export class Patient {
         this.title = patient.title || '';
         this.status = patient.status || '';
         this.bloodGroup = patient.bloodGroup || '';
-        this.married = patient.married || null;
+        this.married = patient.married || false;
         this.creatorId = patient.creatorId || null;
         this.modifierId = patient.modifierId || null;
         this.companyId = patient.companyId || null;

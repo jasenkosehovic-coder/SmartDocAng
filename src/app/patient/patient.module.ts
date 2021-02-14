@@ -21,8 +21,6 @@ import { PatientRoutingModule } from './patient-routing.module';
 import { AllpatientComponent } from './allpatient/allpatient.component';
 import { FormDialogComponent } from './allpatient/dialog/form-dialog/form-dialog.component';
 import { DeleteDialogComponent } from './allpatient/dialog/delete/delete.component';
-import { AddPatientComponent } from './add-patient/add-patient.component';
-import { EditPatientComponent } from './edit-patient/edit-patient.component';
 import { PatientProfileComponent } from './patient-profile/patient-profile.component';
 import { MaterialFileInputModule } from 'ngx-material-file-input';
 @NgModule({
@@ -30,8 +28,6 @@ import { MaterialFileInputModule } from 'ngx-material-file-input';
     AllpatientComponent,
     FormDialogComponent,
     DeleteDialogComponent,
-    AddPatientComponent,
-    EditPatientComponent,
     PatientProfileComponent
   ],
   imports: [
