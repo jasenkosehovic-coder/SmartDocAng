@@ -18,15 +18,11 @@ import { RoomRoutingModule } from './room-routing.module';
 import { AllroomComponent } from './allroom/allroom.component';
 import { DeleteDialogComponent } from './allroom/dialog/delete/delete.component';
 import { FormDialogComponent } from './allroom/dialog/form-dialog/form-dialog.component';
-import { EditAllotmentComponent } from './edit-allotment/edit-allotment.component';
-import { AddAllotmentComponent } from './add-allotment/add-allotment.component';
 @NgModule({
   declarations: [
     AllroomComponent,
     DeleteDialogComponent,
-    FormDialogComponent,
-    EditAllotmentComponent,
-    AddAllotmentComponent
+    FormDialogComponent
   ],
   imports: [
     CommonModule,

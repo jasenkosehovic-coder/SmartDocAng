@@ -14,8 +14,6 @@ import { MatCardModule } from '@angular/material/card';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { AppointmentRoutingModule } from './appointment-routing.module';
-import { BookappointmentComponent } from './bookappointment/bookappointment.component';
-import { EditappointmentComponent } from './editappointment/editappointment.component';
 import { ViewappointmentComponent } from './viewappointment/viewappointment.component';
 import { DeleteDialogComponent } from './viewappointment/dialogs/delete/delete.component';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -25,8 +23,6 @@ import { FormDialogComponent } from './viewappointment/dialogs/form-dialog/form-
 import { MaterialFileInputModule } from 'ngx-material-file-input';
 @NgModule({
   declarations: [
-    BookappointmentComponent,
-    EditappointmentComponent,
     ViewappointmentComponent,
     DeleteDialogComponent,
     FormDialogComponent

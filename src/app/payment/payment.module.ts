@@ -15,7 +15,6 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { PaymentRoutingModule } from './payment-routing.module';
-import { AddPaymentComponent } from './add-payment/add-payment.component';
 import { InvoiceComponent } from './invoice/invoice.component';
 import { AllpaymentComponent } from './allpayment/allpayment.component';
 import { FormDialogComponent } from './allpayment/dialog/form-dialog/form-dialog.component';
@@ -23,7 +22,6 @@ import { DeleteDialogComponent } from './allpayment/dialog/delete/delete.compone
 import { PriceListComponent } from './price-list/price-list.component';
 @NgModule({
   declarations: [
-    AddPaymentComponent,
     InvoiceComponent,
     AllpaymentComponent,
     FormDialogComponent,

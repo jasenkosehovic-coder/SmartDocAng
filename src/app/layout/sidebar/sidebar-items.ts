@@ -22,14 +22,6 @@ export const ROUTES: RouteInfo[] = [
         class: 'ml-menu',
         groupTitle: false,
         submenu: []
-      },
-      {
-        path: '/appointment/bookAppointment',
-        title: 'Book Appointment',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
       }
     ]
   },
@@ -114,14 +106,6 @@ export const ROUTES: RouteInfo[] = [
         class: 'ml-menu',
         groupTitle: false,
         submenu: []
-      },
-      {
-        path: '/room/add-allotment',
-        title: 'New Allotment',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
       }
     ]
   },
@@ -135,14 +119,6 @@ export const ROUTES: RouteInfo[] = [
       {
         path: '/payment/all-payment',
         title: 'All Payment',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      },
-      {
-        path: '/payment/add-payment',
-        title: 'Add Payment',
         icon: '',
         class: 'ml-menu',
         groupTitle: false,

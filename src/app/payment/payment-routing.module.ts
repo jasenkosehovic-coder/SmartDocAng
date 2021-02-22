@@ -1,14 +1,9 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { AddPaymentComponent } from './add-payment/add-payment.component';
 import { InvoiceComponent } from './invoice/invoice.component';
 import { AllpaymentComponent } from './allpayment/allpayment.component';
 import { PriceListComponent } from './price-list/price-list.component';
 const routes: Routes = [
-  {
-    path: 'add-payment',
-    component: AddPaymentComponent
-  },
   {
     path: 'all-payment',
     component: AllpaymentComponent
