@@ -1,13 +1,13 @@
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Component, Inject } from '@angular/core';
-import { PaymentService } from '../../payment.service';
+import { PaymentService } from '../../../payment.service';
 import {
   FormControl,
   Validators,
   FormGroup,
   FormBuilder
 } from '@angular/forms';
-import { Payment } from '../../payment.model';
+import { Payment } from '../../../payment.model';
 @Component({
   selector: 'app-form-dialog',
   templateUrl: './form-dialog.component.html',

@@ -1,13 +1,13 @@
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Component, Inject } from '@angular/core';
-import { RoomService } from '../../room.service';
+import { RoomService } from '../../../room.service';
 import {
   FormControl,
   Validators,
   FormGroup,
   FormBuilder
 } from '@angular/forms';
-import { Room } from '../../room.model';
+import { Room } from '../../../room.model';
 @Component({
   selector: 'app-form-dialog',
   templateUrl: './form-dialog.component.html',

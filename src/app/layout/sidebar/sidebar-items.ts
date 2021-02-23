@@ -1,3 +1,5 @@
+import { AllroomAllotmentComponent } from './../../roomAllotment/allroom-allotment/allroom-allotment.component';
+import { RoomAllotment } from './../../roomAllotment/room-allotment.model';
 import { RouteInfo } from './sidebar.metadata';
 export const ROUTES: RouteInfo[] = [
   {
@@ -100,7 +102,7 @@ export const ROUTES: RouteInfo[] = [
     groupTitle: false,
     submenu: [
       {
-        path: '/room/all-rooms',
+        path: '/roomAllotment/all-roomAllotment',
         title: 'Alloted Rooms',
         icon: '',
         class: 'ml-menu',
@@ -138,6 +140,14 @@ export const ROUTES: RouteInfo[] = [
     path: '/departments/allDepartments',
     title: 'Departments',
     icon: 'fas fa-users',
+    class: '',
+    groupTitle: false,
+    submenu: []
+  },
+  {
+    path: '/room/all-rooms',
+    title: 'Rooms',
+    icon: 'fas fa-bed',
     class: '',
     groupTitle: false,
     submenu: []

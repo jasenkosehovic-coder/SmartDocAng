@@ -52,6 +52,10 @@ const routes: Routes = [
         loadChildren: () => import('./room/room.module').then(m => m.RoomModule)
       },
       {
+        path: 'roomAllotment',
+        loadChildren: () => import('./roomAllotment/room-allotment.module').then(m => m.RoomAllotmentModule)
+      },
+      {
         path: 'payment',
         loadChildren: () =>
           import('./payment/payment.module').then(m => m.PaymentModule)

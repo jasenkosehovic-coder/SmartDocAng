@@ -1,3 +1,4 @@
+import { RoomAllotmentService } from './roomAllotment/room-allotment.service';
 import { AuthInterceptor, AuthService } from './core/auth.service';
 import { ApiService } from './core/api.service';
 import { AuthGuard } from './core/auth.guard';
@@ -17,9 +18,9 @@ import { SidebarComponent } from './layout/sidebar/sidebar.component';
 import { RightSidebarComponent } from './layout/right-sidebar/right-sidebar.component';
 import { LocationStrategy, HashLocationStrategy, CommonModule } from '@angular/common';
 import { DynamicScriptLoaderService } from './shared/services/dynamic-script-loader.service';
-import { AppointmentService } from '../app/appointment/viewappointment/appointment.service';
-import { RoomService } from '../app/room/allroom/room.service';
-import { PaymentService } from '../app/payment/allpayment/payment.service';
+import { AppointmentService } from './appointment/appointment.service';
+import { RoomService } from './room/room.service';
+import { PaymentService } from './payment/payment.service';
 import { RightSidebarService } from './shared/services/rightsidebar.service';
 import {
   PerfectScrollbarModule,
@@ -117,6 +118,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     RightSidebarService,
     AppointmentService,
     RoomService,
+    RoomAllotmentService,
     PaymentService,
     SharedService,
     JwtHelperService,
