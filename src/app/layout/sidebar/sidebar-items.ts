@@ -193,38 +193,6 @@ export const ROUTES: RouteInfo[] = [
     submenu: []
   },
   {
-    path: '/workingTime/allWorkingTime',
-    title: 'Working Time',
-    icon: 'fas fa-user-clock',
-    class: '',
-    groupTitle: false,
-    submenu: []
-  },
-  {
-    path: '/email/inbox',
-    title: 'Email',
-    icon: 'fas fa-mail-bulk',
-    class: '',
-    groupTitle: false,
-    submenu: []
-  },
-  {
-    path: '/apps/chat',
-    title: 'Chat',
-    icon: 'fab fa-rocketchat',
-    class: '',
-    groupTitle: false,
-    submenu: []
-  },
-  {
-    path: '/maps/google',
-    title: 'Maps',
-    icon: 'fas fa-globe-americas',
-    class: '',
-    groupTitle: false,
-    submenu: []
-  },
-  {
     path: '',
     title: 'Apps',
     icon: 'fab fa-google-play',
@@ -234,14 +202,6 @@ export const ROUTES: RouteInfo[] = [
       {
         path: '/apps/calendar',
         title: 'Calendar',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      },
-      {
-        path: '/apps/chat',
-        title: 'Chat',
         icon: '',
         class: 'ml-menu',
         groupTitle: false,
@@ -728,14 +688,7 @@ export const ROUTES: RouteInfo[] = [
         groupTitle: false,
         submenu: []
       },
-      {
-        path: '/authentication/locked',
-        title: 'Locked',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      },
+
       {
         path: '/authentication/page404',
         title: '404 - Not Found',
@@ -770,14 +723,6 @@ export const ROUTES: RouteInfo[] = [
         submenu: []
       },
       {
-        path: '/extra-pages/pricing',
-        title: 'Pricing',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      },
-      {
         path: '/extra-pages/invoice',
         title: 'Invoice',
         icon: '',
@@ -788,14 +733,6 @@ export const ROUTES: RouteInfo[] = [
       {
         path: '/extra-pages/faqs',
         title: 'Faqs',
-        icon: '',
-        class: 'ml-menu',
-        groupTitle: false,
-        submenu: []
-      },
-      {
-        path: '/extra-pages/blank',
-        title: 'Blank Page',
         icon: '',
         class: 'ml-menu',
         groupTitle: false,

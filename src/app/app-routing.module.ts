@@ -25,10 +25,6 @@ const routes: Routes = [
           import('./dashboard/dashboard.module').then(m => m.DashboardModule)
       },
       {
-        path: 'email',
-        loadChildren: () => import('./email/email.module').then(m => m.EmailModule)
-      },
-      {
         path: 'appointment',
         loadChildren: () =>
           import('./appointment/appointment.module').then(m => m.AppointmentModule)
@@ -91,11 +87,6 @@ const routes: Routes = [
           import('./medicines/medicines.module').then(m => m.MedicinesModule)
       },
       {
-        path: 'workingTime',
-        loadChildren: () =>
-          import('./working-time/working-time.module').then(m => m.WorkingTimeModule)
-      },
-      {
         path: 'apps',
         loadChildren: () => import('./apps/apps.module').then(m => m.AppsModule)
       },
@@ -139,11 +130,7 @@ const routes: Routes = [
         path: 'extra-pages',
         loadChildren: () =>
           import('./extra-pages/extra-pages.module').then(m => m.ExtraPagesModule)
-      },
-      {
-        path: 'maps',
-        loadChildren: () => import('./maps/maps.module').then(m => m.MapsModule)
-      },      
+      }    
     ]
   },
   {

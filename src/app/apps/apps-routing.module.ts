@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { CalendarComponent } from './calendar/calendar.component';
-import { ChatComponent } from './chat/chat.component';
 import { ContactGridComponent } from './contact-grid/contact-grid.component';
 import { ContactListComponent } from './contact-list/contact-list.component';
 import { SupportComponent } from './support/support.component';
@@ -10,10 +9,6 @@ const routes: Routes = [
   {
     path: 'calendar',
     component: CalendarComponent
-  },
-  {
-    path: 'chat',
-    component: ChatComponent
   },
   {
     path: 'contact-grid',
