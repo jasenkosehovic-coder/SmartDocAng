@@ -8,6 +8,10 @@ import {
   FormBuilder
 } from '@angular/forms';
 import { Room } from '../../../room.model';
+import { RoomType } from 'src/app/room/room-type.model';
+import { AlertService } from 'src/app/shared/services/alert.service';
+import { Subscription } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
 @Component({
   selector: 'app-form-dialog',
   templateUrl: './form-dialog.component.html',
@@ -18,16 +22,19 @@ export class FormDialogComponent {
   dialogTitle: string;
   roomForm: FormGroup;
   room: Room;
+  roomTypes: RoomType[];
+
   constructor(
     public dialogRef: MatDialogRef<FormDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     public roomService: RoomService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private alert: AlertService
   ) {
     // Set the defaults
     this.action = data.action;
     if (this.action === 'edit') {
-      this.dialogTitle = data.room.pName;
+      this.dialogTitle = data.room.roomTypeBS + ': ' + data.room.roomNumber;
       this.room = data.room;
     } else {
       this.dialogTitle = 'New Room';
@@ -35,10 +42,19 @@ export class FormDialogComponent {
     }
     this.roomForm = this.createContactForm();
   }
+
+  ngOnInit(): void {
+
+    this.roomService.getAllRoomTypes().subscribe((res:RoomType[])=>{
+      this.roomTypes = res;
+    });
+  }
+
   formControl = new FormControl('', [
     Validators.required
     // Validators.email,
   ]);
+
   getErrorMessage() {
     return this.formControl.hasError('required')
       ? 'Required field'
@@ -46,25 +62,48 @@ export class FormDialogComponent {
       ? 'Not a valid email'
       : '';
   }
+
   createContactForm(): FormGroup {
     return this.fb.group({
-      id: [this.room.id],
-      img: [this.room.img],
-      pName: [this.room.pName],
-      rType: [this.room.rType],
-      admitDate: [this.room.admitDate],
-      dischargeDate: [this.room.dischargeDate],
-      rNo: [this.room.rNo],
-      sex: [this.room.sex]
+      description: [this.room.description],
+      phone: [this.room.phone],
+      roomNumber: [this.room.roomNumber],
+      roomType: [this.room.roomType],
+      floor: [this.room.floor],
+      capacity: [this.room.capacity]
     });
   }
   submit() {
     // emppty stuff
   }
   onNoClick(): void {
-    this.dialogRef.close();
+    this.dialogRef.close(false);
+  }
+  public confirm(): void {
+    this.room.id ? this.confirmUpdate() : this.confirmAdd();
   }
   public confirmAdd(): void {
-    this.roomService.addRoom(this.roomForm.getRawValue());
+    this.roomService.addRoom(this.roomForm.getRawValue()).subscribe(
+      data => {
+        this.dialogRef.close(true);
+      },
+      ((error: HttpErrorResponse) => {
+        this.dialogRef.close(error.message);
+        console.log(error.name + ' ' + error.message);        
+      }
+    ));
+  }
+
+  public confirmUpdate(): void {
+
+    this.roomService.updateRoom(this.roomForm.getRawValue(), this.room.id).subscribe(
+      data => {
+        this.dialogRef.close(true);
+      },
+      ((error: HttpErrorResponse) => {
+        this.dialogRef.close(error.message);
+        console.log(error.name + ' ' + error.message);        
+      }
+    ));
   }
 }

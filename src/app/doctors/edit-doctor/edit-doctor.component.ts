@@ -1,4 +1,4 @@
-import { Title } from './../../model/title.model';
+import { Title } from '../../staff/title.model';
 import { HttpErrorResponse } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { fromEvent, Observable } from 'rxjs';

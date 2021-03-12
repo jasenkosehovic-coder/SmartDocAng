@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { AlertService } from './../../shared/services/alert.service';
 import { DepartmentService } from './../../departments/department.service';
 import { Department } from './../../departments/department.model';
-import { Title } from './../../model/title.model';
+import { Title } from '../title.model';
 import { Staff } from '../staff.model';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';

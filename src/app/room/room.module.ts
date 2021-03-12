@@ -18,11 +18,14 @@ import { RoomRoutingModule } from './room-routing.module';
 import { AllroomComponent } from './allroom/allroom.component';
 import { DeleteDialogComponent } from './allroom/dialog/delete/delete.component';
 import { FormDialogComponent } from './allroom/dialog/form-dialog/form-dialog.component';
+import { ViewRoomComponent } from './view-room/view-room.component';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 @NgModule({
   declarations: [
     AllroomComponent,
     DeleteDialogComponent,
-    FormDialogComponent
+    FormDialogComponent,
+    ViewRoomComponent
   ],
   imports: [
     CommonModule,
@@ -41,7 +44,8 @@ import { FormDialogComponent } from './allroom/dialog/form-dialog/form-dialog.co
     MatToolbarModule,
     MatSelectModule,
     MatDatepickerModule,
-    RoomRoutingModule
+    RoomRoutingModule,
+    MatCheckboxModule
   ]
 })
 export class RoomModule {}

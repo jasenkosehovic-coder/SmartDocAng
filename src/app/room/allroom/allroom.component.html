@@ -44,7 +44,7 @@
                                         <ul class="header-buttons">
                                             <li>
                                                 <div class="icon-button-demo">
-                                                    <button mat-mini-fab color="primary" (click)="addNew()">
+                                                    <button *ngIf="isAdmin()" mat-mini-fab color="primary" (click)="addNew()">
                                                         <mat-icon class="col-white">add</mat-icon>
                                                     </button>
                                                 </div>
@@ -66,57 +66,53 @@
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Id</mat-header-cell>
                                     <mat-cell *matCellDef="let row">{{row.id}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="img">
-                                    <mat-header-cell mat-header-cell *matHeaderCellDef> Image </mat-header-cell>
-                                    <mat-cell mat-cell *matCellDef="let row" class="table-img"> <img [src]="row.img" />
-                                    </mat-cell>
+                                <ng-container matColumnDef="roomType">
+                                    <mat-header-cell mat-header-cell *matHeaderCellDef>Room Type</mat-header-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.roomTypeBS}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="rNo">
-                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Room No</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.rNo}}</mat-cell>
+                                <ng-container matColumnDef="roomNumber">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Room Number</mat-header-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.roomNumber}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="pName">
-                                    <mat-header-cell *matHeaderCellDef mat-sort-header>patient Name</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.pName}}</mat-cell>
+                                <ng-container matColumnDef="floor">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Floor</mat-header-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.floor}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="rType">
-                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Room Type</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.rType}}</mat-cell>
+                                <ng-container matColumnDef="capacity">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Capacity</mat-header-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.capacity}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="sex">
-                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Sex</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.sex}}</mat-cell>
+                                <ng-container matColumnDef="phone">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Phone</mat-header-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.phone}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="admitDate">
-                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Admit Date</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.admitDate | date: 'MM/dd/yyyy'}}
-                                    </mat-cell>
+                                <ng-container matColumnDef="description">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Description</mat-header-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.description}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="dischargeDate">
-                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Discharge Date</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.dischargeDate | date: 'MM/dd/yyyy'}}
+                                <ng-container matColumnDef="available">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Available</mat-header-cell>
+                                    <mat-cell *matCellDef="let row">
+                                        <mat-checkbox [(ngModel)]="row.available"></mat-checkbox>
                                     </mat-cell>
                                 </ng-container>
                                 <!-- actions -->
                                 <ng-container matColumnDef="actions">
                                     <mat-header-cell *matHeaderCellDef class="pr-0">Actions</mat-header-cell>
                                     <mat-cell *matCellDef="let row; let i=index;" class="pr-0">
-                                        <button mat-icon-button color="accent" class="btn-tbl-edit"
+                                        <button *ngIf="isAdmin()" mat-icon-button color="accent" class="btn-tbl-edit"
                                             (click)="$event.stopPropagation()" (click)="editCall(row)">
                                             <mat-icon aria-label="Edit" class="col-white">edit</mat-icon>
                                         </button>
-                                        <button mat-icon-button color="accent" class="btn-tbl-delete"
+                                        <button *ngIf="isAdmin()" mat-icon-button color="accent" class="btn-tbl-delete"
                                             (click)="$event.stopPropagation()" (click)="deleteItem(i, row)">
                                             <mat-icon aria-label="Delete" class="col-white">delete</mat-icon>
-                                        </button>
-                                        <button mat-icon-button color="accent" class="btn-tbl-view"
-                                            (click)="$event.stopPropagation()" (click)="fullEdit(row)">
-                                            <mat-icon aria-label="Edit" class="col-white">pageview</mat-icon>
                                         </button>
                                     </mat-cell>
                                 </ng-container>
                                 <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-                                <mat-row *matRowDef="let row; columns: displayedColumns;" matRipple>
+                                <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="viewProfile(row)"
+                                [style.cursor]="'pointer'" matRipple>
                                 </mat-row>
                             </mat-table>
                             <div class="no-results" [style.display]="dataSource.renderedData.length == 0 ? '' : 'none'">

@@ -1,29 +1,35 @@
 import { formatDate } from '@angular/common';
 export class Room {
   id: number;
-  img: string;
-  pName: string;
-  rNo: string;
-  rType: string;
-  sex: string;
-  admitDate: string;
-  dischargeDate: string;
+  companyId: number;
+  roomType: string;
+  roomTypeBS: string;
+  roomTypeEN: string;
+  roomNumber: string;
+  floor: number;
+  capacity: number;
+  available: boolean;
+  phone: string;
+  description: string;
+  creatorId: number;
+  modifierId: number;
+
   constructor(room) {
     {
-      this.id = room.id || this.getRandomID();
-      this.img = room.avatar || 'assets/images/user/user1.jpg';
-      this.pName = room.pName || '';
-      this.rNo = room.rNo || '';
-      this.rType = room.rType || '';
-      this.sex = room.sex || '';
-      this.admitDate = formatDate(new Date(), 'yyyy-MM-dd', 'en') || '';
-      this.dischargeDate = formatDate(new Date(), 'yyyy-MM-dd', 'en') || '';
+      this.id = room.id || null;
+      this.companyId = room.companyId || null;
+      this.roomType = room.roomType || '';
+      this.roomTypeBS = room.roomTypeBS || '';
+      this.roomTypeEN = room.roomTypeEN || '';
+      this.roomNumber = room.roomNumber || '';
+      this.floor = room.floor || null;
+      this.capacity = room.capacitiy || null;
+      this.available = room.available || true;
+      this.phone = room.phone || '';
+      this.description = room.description || '';
+      this.creatorId = room.creatorId || null;
+      this.modifierId = room.modifierId || null;
     }
   }
-  public getRandomID(): string {
-    const S4 = () => {
-      return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
-    };
-    return S4() + S4();
-  }
+
 }

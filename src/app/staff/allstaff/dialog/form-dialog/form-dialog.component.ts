@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { AlertService } from './../../../../shared/services/alert.service';
 import { DepartmentService } from './../../../../departments/department.service';
-import { Title } from './../../../../model/title.model';
+import { Title } from '../../../title.model';
 import { Department } from './../../../../departments/department.model';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Component, Inject } from '@angular/core';

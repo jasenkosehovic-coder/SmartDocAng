@@ -1,4 +1,4 @@
-import { Title } from './../../../../model/title.model';
+import { Title } from '../../../../staff/title.model';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AlertService } from './../../../../shared/services/alert.service';
 import { DepartmentService } from './../../../../departments/department.service';

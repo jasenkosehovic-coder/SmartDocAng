@@ -6,7 +6,7 @@ import { AlertService } from './../../shared/services/alert.service';
 import { StaffService } from '../staff.service';
 import { DepartmentService } from './../../departments/department.service';
 import { Staff } from '../staff.model';
-import { Title } from './../../model/title.model';
+import { Title } from '../title.model';
 import { Department } from './../../departments/department.model';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';

@@ -2,7 +2,6 @@
     <div class="modalHeader">
         <div class="editRowModal">
             <div class="modalHeader clearfix">
-                <img [src]='room.img' alt="avatar">
                 <div class="modal-about">
                     <div class="font-weight-bold p-t-5 p-l-10 font-17">
                         {{dialogTitle}}</div>
@@ -18,43 +17,25 @@
             <div class="row">
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
-                        <mat-label>Room No</mat-label>
-                        <input matInput formControlName="rNo" required>
-                        <mat-icon matSuffix>assignment</mat-icon>
-                        <mat-error *ngIf="roomForm.get('rNo').hasError('required')">
-                            Room no is required
-                        </mat-error>
-                    </mat-form-field>
-                </div>
-                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
-                    <mat-form-field class="example-full-width" appearance="outline">
-                        <mat-label>Patient Name</mat-label>
-                        <input matInput formControlName="pName" required>
-                        <mat-icon matSuffix>face</mat-icon>
-                        <mat-error *ngIf="roomForm.get('pName').hasError('required')">
-                            Patient Name is required
-                        </mat-error>
-                    </mat-form-field>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
-                    <mat-form-field class="example-full-width" appearance="outline">
                         <mat-label>Room Type</mat-label>
-                        <input matInput formControlName="rType" required>
+                        <mat-select formControlName="roomType" required>
+                            <mat-option *ngFor="let item of roomTypes" [value]="item.code">
+                                {{item.typeBs}}
+                            </mat-option>
+                        </mat-select>
                         <mat-icon matSuffix>store</mat-icon>
-                        <mat-error *ngIf="roomForm.get('rType').hasError('required')">
-                            Room type is required
+                        <mat-error *ngIf="roomForm.get('roomType').hasError('required')">
+                            Room Type is required
                         </mat-error>
                     </mat-form-field>
                 </div>
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
-                        <mat-label>Sex</mat-label>
-                        <input matInput formControlName="sex" required>
-                        <mat-icon matSuffix>supervisor_account</mat-icon>
-                        <mat-error *ngIf="roomForm.get('sex').hasError('required')">
-                            Sex is required
+                        <mat-label>Room No</mat-label>
+                        <input matInput formControlName="roomNumber" required>
+                        <mat-icon matSuffix>airline_seat_individual_suite</mat-icon>
+                        <mat-error *ngIf="roomForm.get('roomNumber').hasError('required')">
+                            Room No is required
                         </mat-error>
                     </mat-form-field>
                 </div>
@@ -62,24 +43,38 @@
             <div class="row">
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
-                        <mat-label>Admit date</mat-label>
-                        <input matInput [matDatepicker]="picker" formControlName="admitDate">
-                        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-                        <mat-datepicker #picker touchUi></mat-datepicker>
-                        <mat-error *ngIf="roomForm.get('admitDate').hasError('required')">
-                            Please select Admit date
+                        <mat-label>Floor</mat-label>
+                        <input matInput formControlName="floor" required type="number">
+                        <mat-icon matSuffix>business</mat-icon>
+                        <mat-error *ngIf="roomForm.get('floor').hasError('required')">
+                            Flore is required
                         </mat-error>
                     </mat-form-field>
                 </div>
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
                     <mat-form-field class="example-full-width" appearance="outline">
-                        <mat-label>Discharge date</mat-label>
-                        <input matInput [matDatepicker]="pickerTo" formControlName="dischargeDate">
-                        <mat-datepicker-toggle matSuffix [for]="pickerTo"></mat-datepicker-toggle>
-                        <mat-datepicker #pickerTo touchUi></mat-datepicker>
-                        <mat-error *ngIf="roomForm.get('dischargeDate').hasError('required')">
-                            Please select Discharge date
+                        <mat-label>Capacity</mat-label>
+                        <input matInput formControlName="capacity" required type="number">
+                        <mat-icon matSuffix>supervisor_account</mat-icon>
+                        <mat-error *ngIf="roomForm.get('capacity').hasError('required')">
+                            Capacity is required
                         </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Phone</mat-label>
+                        <input matInput formControlName="phone">
+                        <mat-icon matSuffix>phone</mat-icon>
+                    </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Description</mat-label>
+                        <textarea matInput formControlName="description"></textarea>
+                        <mat-icon matSuffix>import_contacts</mat-icon>
                     </mat-form-field>
                 </div>
             </div>
@@ -87,7 +82,7 @@
                 <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
                     <div class="example-button-row">
                         <button mat-raised-button color="primary" [type]="submit" [disabled]="!roomForm.valid"
-                            [mat-dialog-close]="1" (click)="confirmAdd()">Save</button>
+                            [mat-dialog-close]="1" (click)="confirm()">Save</button>
                         <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
                     </div>
                 </div>

@@ -12,20 +12,21 @@ import { DeleteDialogComponent } from './dialog/delete/delete.component';
 import { BehaviorSubject, fromEvent, merge, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Router } from '@angular/router';
+import { AuthService } from 'src/app/core/auth.service';
 @Component({
   selector: 'app-allroom',
   templateUrl: './allroom.component.html',
-  styleUrls: ['./allroom.component.sass']
+  styleUrls: ['./allroom.component.css']
 })
 export class AllroomComponent implements OnInit {
   displayedColumns = [
-    'img',
-    'rNo',
-    'pName',
-    'rType',
-    'sex',
-    'admitDate',
-    'dischargeDate',
+    'roomType',
+    'roomNumber',
+    'phone',
+    'floor',
+    'capacity',
+    'description',
+    'available',
     'actions'
   ];
   exampleDatabase: RoomService | null;
@@ -38,19 +39,24 @@ export class AllroomComponent implements OnInit {
     public dialog: MatDialog,
     public roomService: RoomService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {}
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
-  fullEdit(row){
-    this.router.navigate(['/room/edit-allotment']);
+  
+  viewProfile(row){
+    this.router.navigate(['/room/view-Room', row.id]);
   }
   ngOnInit() {
     this.loadData();
   }
   refresh() {
     this.loadData();
+  }
+  isAdmin() {
+    return this.authService.daLiJeAdmin();
   }
   addNew() {
     const dialogRef = this.dialog.open(FormDialogComponent, {
@@ -60,12 +66,13 @@ export class AllroomComponent implements OnInit {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
+      if (result == true) {
         // After dialog is closed we're doing frontend updates
         // For add we're just pushing a new row inside DataService
         this.exampleDatabase.dataChange.value.unshift(
           this.roomService.getDialogData()
         );
+        this.loadData();
         this.refreshTable();
         this.showNotification(
           'snackbar-success',
@@ -73,9 +80,18 @@ export class AllroomComponent implements OnInit {
           'bottom',
           'center'
         );
+      } else if (result == false) {
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
+          'bottom',
+          'center'
+        );
       }
     });
   }
+
   editCall(row) {
     this.id = row.id;
     const dialogRef = this.dialog.open(FormDialogComponent, {
@@ -85,7 +101,7 @@ export class AllroomComponent implements OnInit {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
+      if (result == true) {
         // When using an edit things are little different, firstly we find record inside DataService by id
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
@@ -95,6 +111,7 @@ export class AllroomComponent implements OnInit {
           foundIndex
         ] = this.roomService.getDialogData();
         // And lastly refresh table
+        this.loadData();
         this.refreshTable();
         this.showNotification(
           'black',
@@ -102,9 +119,18 @@ export class AllroomComponent implements OnInit {
           'bottom',
           'center'
         );
+      } else if (result == false) {
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
+          'bottom',
+          'center'
+        );
       }
     });
   }
+
   deleteItem(i: number, row) {
     this.index = i;
     this.id = row.id;
@@ -112,7 +138,7 @@ export class AllroomComponent implements OnInit {
       data: row
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
+      if (result == true) {
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
         );
@@ -122,6 +148,15 @@ export class AllroomComponent implements OnInit {
         this.showNotification(
           'snackbar-danger',
           'Delete Record Successfully...!!!',
+          'bottom',
+          'center'
+        );
+      } else if (result == false) {
+
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
           'bottom',
           'center'
         );
@@ -193,10 +228,8 @@ export class ExampleDataSource extends DataSource<Room> {
           .slice()
           .filter((room: Room) => {
             const searchStr = (
-              room.id +
-              room.pName +
-              room.rType +
-              room.rNo
+              room.roomTypeBS +
+              room.roomNumber
             ).toLowerCase();
             return searchStr.indexOf(this.filter.toLowerCase()) !== -1;
           });
@@ -225,20 +258,20 @@ export class ExampleDataSource extends DataSource<Room> {
         case 'id':
           [propertyA, propertyB] = [a.id, b.id];
           break;
-        case 'pName':
-          [propertyA, propertyB] = [a.pName, b.pName];
+        case 'floor':
+          [propertyA, propertyB] = [a.floor, b.floor];
           break;
-        case 'rType':
-          [propertyA, propertyB] = [a.rType, b.rType];
+        case 'capacity':
+          [propertyA, propertyB] = [a.capacity, b.capacity];
           break;
-        case 'admitDate':
-          [propertyA, propertyB] = [a.admitDate, b.admitDate];
+        case 'phone':
+          [propertyA, propertyB] = [a.phone, b.phone];
           break;
-        case 'dischargeDate':
-          [propertyA, propertyB] = [a.dischargeDate, b.dischargeDate];
+        case 'description':
+          [propertyA, propertyB] = [a.description, b.description];
           break;
-        case 'rNo':
-          [propertyA, propertyB] = [a.rNo, b.rNo];
+        case 'roomNumber':
+          [propertyA, propertyB] = [a.roomNumber, b.roomNumber];
           break;
       }
       const valueA = isNaN(+propertyA) ? propertyA : +propertyA;

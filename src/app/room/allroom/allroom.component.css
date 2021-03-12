@@ -1,0 +1,16 @@
+.mat-column-floor {
+    flex: none;
+    width: 55px;
+}
+.mat-column-description {
+    flex: none;
+    width: 350px;
+}
+.mat-column-capacity {
+    flex: none;
+    width: 70px;
+}
+.mat-column-available {
+    flex: none;
+    width: 70px;
+}
