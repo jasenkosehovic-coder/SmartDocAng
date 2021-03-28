@@ -66,9 +66,9 @@
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Id</mat-header-cell>
                                     <mat-cell *matCellDef="let row">{{row.id}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="roomType">
+                                <ng-container matColumnDef="type">
                                     <mat-header-cell mat-header-cell *matHeaderCellDef>Room Type</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.roomTypeBS}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.type.typeBs}}</mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="roomNumber">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Room Number</mat-header-cell>

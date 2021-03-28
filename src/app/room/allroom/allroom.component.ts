@@ -20,7 +20,7 @@ import { AuthService } from 'src/app/core/auth.service';
 })
 export class AllroomComponent implements OnInit {
   displayedColumns = [
-    'roomType',
+    'type',
     'roomNumber',
     'phone',
     'floor',
@@ -228,7 +228,7 @@ export class ExampleDataSource extends DataSource<Room> {
           .slice()
           .filter((room: Room) => {
             const searchStr = (
-              room.roomTypeBS +
+              room.type.typeBS +
               room.roomNumber
             ).toLowerCase();
             return searchStr.indexOf(this.filter.toLowerCase()) !== -1;
