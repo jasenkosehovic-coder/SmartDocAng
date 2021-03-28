@@ -78,7 +78,7 @@
                                 </ng-container>
                                 <ng-container matColumnDef="titleId">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Title</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.titleBS}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.title.nameBs}}</mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="phone">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Mobile</mat-header-cell>
@@ -90,7 +90,7 @@
                                 </ng-container>
                                 <ng-container matColumnDef="departmentId">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Department</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.departmentBS}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.department.nameBs}}</mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="specialization">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Specialization</mat-header-cell>

@@ -1,4 +1,6 @@
 import { formatDate } from '@angular/common';
+import { Department } from '../departments/department.model';
+import { Title } from '../staff/title.model';
 export class Doctors {
   id: number;
   image: Blob;
@@ -8,8 +10,7 @@ export class Doctors {
   specialization: string;
   phone: string;
   departmentId: string;
-  departmentBS: string;
-  departmentEN: string;
+  department: Department;
   degree: string;
   address: string;
   active: boolean;
@@ -24,8 +25,7 @@ export class Doctors {
   modifierId: number;
   companyId: number;
   titleId: number;
-  titleBS: string;
-  titleEN: string;
+  title: Title;
 
   constructor(doctors) {
     {
@@ -37,8 +37,7 @@ export class Doctors {
       this.specialization = doctors.specialization || '';
       this.phone = doctors.phone || '';
       this.departmentId = doctors.departmentId || null;
-      this.departmentBS = doctors.departmentBS || '';
-      this.departmentEN = doctors.departmentEN || '';
+      this.department = doctors.department || null;
       this.degree =  doctors.degree || '';
       this.address =  doctors.address || '';
       this.active = doctors.active || true;
@@ -53,8 +52,7 @@ export class Doctors {
       this.modifierId = doctors.modifierId || null;
       this.companyId = doctors.companyId || null;
       this.titleId = doctors.titleId || null;
-      this.titleBS = doctors.titleBS || '';
-      this.titleEN = doctors.titleEN || '';
+      this.title = doctors.title || null;
     }
   }
 

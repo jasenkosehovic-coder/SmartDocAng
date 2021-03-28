@@ -239,9 +239,9 @@ export class ExampleDataSource extends DataSource<Doctors> {
               doctors.name +
               doctors.email +
               doctors.phone +
-              doctors.departmentBS + 
+              doctors.department.nameBs + 
               doctors.specialization + 
-              doctors.titleBS
+              doctors.title.nameBs
             ).toLowerCase();
             return searchStr.indexOf(this.filter.toLowerCase()) !== -1;
           });
@@ -276,11 +276,11 @@ export class ExampleDataSource extends DataSource<Doctors> {
         case 'email':
           [propertyA, propertyB] = [a.email, b.email];
           break;
-        case 'titleBS':
-          [propertyA, propertyB] = [a.titleBS, b.titleBS];
+        case 'title':
+          [propertyA, propertyB] = [a.title.nameBs, b.title.nameBs];
           break;
-        case 'departmentBS':
-          [propertyA, propertyB] = [a.departmentBS, b.departmentBS];
+        case 'department':
+          [propertyA, propertyB] = [a.department.nameBs, b.department.nameBs];
           break;
         case 'phone':
           [propertyA, propertyB] = [a.phone, b.phone];

@@ -1,7 +1,7 @@
 export class Department {
     code: string;
-    nameBS: string;
-    nameEN: string;
+    nameBs: string;
+    nameEn: string;
     description: string;
     phone: string;
     email: string;

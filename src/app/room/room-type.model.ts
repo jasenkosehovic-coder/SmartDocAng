@@ -1,5 +1,5 @@
 export class RoomType {
     code: string;
-    typeBS: string;
-    typeEN: string;
+    typeBs: string;
+    typeEn: string;
 }

@@ -1,5 +1,5 @@
 export class Title {
     code: string;
-    nameBS: string;
-    nameEN: string;
+    nameBs: string;
+    nameEn: string;
 }

@@ -1,4 +1,6 @@
 import { formatDate } from '@angular/common';
+import { Department } from '../departments/department.model';
+import { Title } from './title.model';
 
 export class Staff {
 
@@ -10,8 +12,7 @@ export class Staff {
   specialization: string;
   phone: string;
   departmentId: string;
-  departmentBS: string;
-  departmentEN: string;
+  department: Department;
   degree: string;
   address: string;
   active: boolean;
@@ -28,8 +29,7 @@ export class Staff {
   modifierId: number;
   companyId: number;
   titleId: number;
-  titleBS: string;
-  titleEN: string;
+  title: Title;
 
   constructor(staff) {
     {
@@ -41,8 +41,7 @@ export class Staff {
       this.specialization = staff.specialization || '';
       this.phone = staff.phone || '';
       this.departmentId = staff.departmentId || null;
-      this.departmentBS = staff.departmentBS || '';
-      this.departmentEN = staff.departmentEN || '';
+      this.department = staff.department || null
       this.degree =  staff.degree || '';
       this.address =  staff.address || '';
       this.active = staff.active || true;
@@ -59,8 +58,7 @@ export class Staff {
       this.modifierId = staff.modifierId || null;
       this.companyId = staff.companyId || null;
       this.titleId = staff.titleId || null;
-      this.titleBS = staff.titleBS || '';
-      this.titleEN = staff.titleEN || '';
+      this.title = staff.title || null;
     }
   }
 }

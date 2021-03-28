@@ -34,7 +34,7 @@ export class FormDialogComponent {
     // Set the defaults
     this.action = data.action;
     if (this.action === 'edit') {
-      this.dialogTitle = data.room.type.typeBS + ': ' + data.room.roomNumber;
+      this.dialogTitle = data.room.type.typeBs + ': ' + data.room.roomNumber;
       this.room = data.room;
     } else {
       this.dialogTitle = 'New Room';

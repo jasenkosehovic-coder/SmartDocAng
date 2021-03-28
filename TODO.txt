@@ -8,8 +8,34 @@ Enum	ng g enum my-new-enum
 Module	ng g module my-module
 class model ng generate class hero --type=model
 
-//bugovi
-LOGIN:
--prevesti sve na BOS
+//TODO:
+Bugs:
 -iz druge se prijvljuje
+-iz druge refresh table update
 -sesija 30m od zadnje aktivnosti
+Implements:
+-prevesti sve na BOS
+-pregled room allowoment
+-pregled appointments
+-pregled profila
+-kalendar aktivnosti po korisniku
+-kontakt lista svih u sistemu
+-FAQs lista pitanja sa uputama
+-notifications pregled
+-dashboard pregled ustanove
+-kalendar danasnjih appointments kalendar
+-dodavanje pacijenta na appointments
+-doctor pregled zarade tebelarno
+-patient Profile pregled dolazaka tabelarno
+-pregled zauzetosti svih soba kalendarski
+-dodati placanje
+-dodati cjenovnik
+-dashboard pregled Departments
+-tabelarno pregled zauzetosti sobe 2 of 4
+-pregled zauzetosti sobe kalendarski
+-lista dokumenata sablona
+-list of appointments za LCD
+-lista izvjestaja ustanove i korisnika
+-lista roba u ustanovi
+-kriiranje narudžbe iz liste roba ustanove
+-karton nalaza i slika po pacijentu

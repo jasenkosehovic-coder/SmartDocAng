@@ -270,11 +270,11 @@ export class ExampleDataSource extends DataSource<Staff> {
         case 'email':
           [propertyA, propertyB] = [a.email, b.email];
           break;
-        case 'titleBS':
-          [propertyA, propertyB] = [a.titleBS, b.titleBS];
+        case 'title':
+          [propertyA, propertyB] = [a.title.nameBs, b.title.nameBs];
           break;
-        case 'departmentBS':
-          [propertyA, propertyB] = [a.departmentBS, b.departmentBS];
+        case 'department':
+          [propertyA, propertyB] = [a.department.nameBs, b.department.nameBs];
           break;
         case 'specialization':
           [propertyA, propertyB] = [a.specialization, b.specialization];
