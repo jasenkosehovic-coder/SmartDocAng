@@ -1,30 +1,28 @@
 import { formatDate } from '@angular/common';
+import { Patient } from '../patient/patient.model';
+import { Room } from '../room/room.model';
 export class RoomAllotment {
     id: number;
-    img: string;
-    pName: string;
-    rNo: string;
-    rType: string;
-    sex: string;
+    companyId: number;
+    patient: Patient;
+    room: Room;
     admitDate: string;
     dischargeDate: string;
-    constructor(room) {
+    creatorId: number;
+    modifierId: number;
+
+    constructor(roomAllotment) {
       {
-        this.id = room.id || this.getRandomID();
-        this.img = room.avatar || 'assets/images/user/user1.jpg';
-        this.pName = room.pName || '';
-        this.rNo = room.rNo || '';
-        this.rType = room.rType || '';
-        this.sex = room.sex || '';
-        this.admitDate = formatDate(new Date(), 'yyyy-MM-dd', 'en') || '';
-        this.dischargeDate = formatDate(new Date(), 'yyyy-MM-dd', 'en') || '';
+        this.id = roomAllotment.id || null;
+        this.companyId = roomAllotment.companyId || null;
+        this.patient = roomAllotment.patient || null;
+        this.room = roomAllotment.room || null;
+        this.admitDate = formatDate(null, 'dd-MM-yyyy', 'en') || null;
+        this.dischargeDate = formatDate(null, 'dd-MM-yyyy', 'en') || null;
+        this.creatorId = roomAllotment.creatorId || null;
+        this.modifierId = roomAllotment.modifierId || null;
       }
     }
-    public getRandomID(): string {
-      const S4 = () => {
-        return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
-      };
-      return S4() + S4();
-    }
+
   }
   

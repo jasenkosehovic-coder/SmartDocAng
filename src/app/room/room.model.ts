@@ -3,8 +3,7 @@ import { RoomType } from './room-type.model';
 export class Room {
   id: number;
   companyId: number;
-  roomType: string;
-  type: RoomType
+  type: RoomType;
   roomNumber: string;
   floor: number;
   capacity: number;
@@ -18,7 +17,6 @@ export class Room {
     {
       this.id = room.id || null;
       this.companyId = room.companyId || null;
-      this.roomType = room.roomType || '';
       this.type = room.type || null;
       this.roomNumber = room.roomNumber || '';
       this.floor = room.floor || null;

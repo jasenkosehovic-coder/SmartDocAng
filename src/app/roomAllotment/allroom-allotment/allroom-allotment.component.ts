@@ -12,6 +12,7 @@ import { BehaviorSubject, fromEvent, merge, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { RoomAllotment } from '../room-allotment.model';
+import { AuthService } from 'src/app/core/auth.service';
 
 @Component({
   selector: 'app-allroom-allotment',
@@ -20,7 +21,6 @@ import { RoomAllotment } from '../room-allotment.model';
 })
 export class AllroomAllotmentComponent implements OnInit {
   displayedColumns = [
-    'img',
     'rNo',
     'pName',
     'rType',
@@ -39,19 +39,23 @@ export class AllroomAllotmentComponent implements OnInit {
     public dialog: MatDialog,
     public roomService: RoomAllotmentService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {}
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
-  fullEdit(row){
-    this.router.navigate(['/room/edit-allotment']);
+  viewProfile(row){
+    this.router.navigate(['/room/view-Room', row.room.id]);
   }
   ngOnInit() {
     this.loadData();
   }
   refresh() {
     this.loadData();
+  }
+  isAdmin() {
+    return this.authService.daLiJeAdmin();
   }
   addNew() {
     const dialogRef = this.dialog.open(FormDialogComponent, {
@@ -186,7 +190,7 @@ export class ExampleDataSource extends DataSource<RoomAllotment> {
       this._filterChange,
       this._paginator.page
     ];
-    this._exampleDatabase.getAllRooms();
+    this._exampleDatabase.getAllRoomAllotment();
     return merge(...displayDataChanges).pipe(
       map(() => {
         // Filter data
@@ -194,10 +198,9 @@ export class ExampleDataSource extends DataSource<RoomAllotment> {
           .slice()
           .filter((room: RoomAllotment) => {
             const searchStr = (
-              room.id +
-              room.pName +
-              room.rType +
-              room.rNo
+              room.patient.name +
+              room.room.roomNumber + 
+              room.room.type.typeBs
             ).toLowerCase();
             return searchStr.indexOf(this.filter.toLowerCase()) !== -1;
           });
@@ -227,10 +230,10 @@ export class ExampleDataSource extends DataSource<RoomAllotment> {
           [propertyA, propertyB] = [a.id, b.id];
           break;
         case 'pName':
-          [propertyA, propertyB] = [a.pName, b.pName];
+          [propertyA, propertyB] = [a.patient.name, b.patient.name];
           break;
         case 'rType':
-          [propertyA, propertyB] = [a.rType, b.rType];
+          [propertyA, propertyB] = [a.room.type.typeBs, b.room.type.typeBs];
           break;
         case 'admitDate':
           [propertyA, propertyB] = [a.admitDate, b.admitDate];
@@ -239,7 +242,7 @@ export class ExampleDataSource extends DataSource<RoomAllotment> {
           [propertyA, propertyB] = [a.dischargeDate, b.dischargeDate];
           break;
         case 'rNo':
-          [propertyA, propertyB] = [a.rNo, b.rNo];
+          [propertyA, propertyB] = [a.room.roomNumber, b.room.roomNumber];
           break;
       }
       const valueA = isNaN(+propertyA) ? propertyA : +propertyA;

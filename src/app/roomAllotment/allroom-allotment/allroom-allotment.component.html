@@ -5,14 +5,14 @@
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <ul class="breadcrumb breadcrumb-style ">
                         <li class="breadcrumb-item">
-                            <h4 class="page-title">View Rooms</h4>
+                            <h4 class="page-title">View Room Allotment</h4>
                         </li>
                         <li class="breadcrumb-item bcrumb-1">
                             <a routerLink="/dashboard/main">
                                 <i class="fas fa-home"></i> Home</a>
                         </li>
                         <li class="breadcrumb-item bcrumb-2">
-                            <a routerLink="/room/all-rooms" onClick="return false;">Rooms</a>
+                            <a routerLink="/roomAllotment/all-roomAllotment" onClick="return false;">Room Allotment</a>
                         </li>
                         <li class="breadcrumb-item active">View</li>
                     </ul>
@@ -30,7 +30,7 @@
                                         <ul class="header-buttons-left ml-0">
                                             <li class="dropdown">
                                                 <h2>
-                                                    <strong>Rooms</strong></h2>
+                                                    <strong>Room Allotment</strong></h2>
                                             </li>
                                             <li class="dropdown m-l-20">
                                                 <label for="search-input"><i
@@ -66,35 +66,30 @@
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Id</mat-header-cell>
                                     <mat-cell *matCellDef="let row">{{row.id}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="img">
-                                    <mat-header-cell mat-header-cell *matHeaderCellDef> Image </mat-header-cell>
-                                    <mat-cell mat-cell *matCellDef="let row" class="table-img"> <img [src]="row.img" />
-                                    </mat-cell>
-                                </ng-container>
                                 <ng-container matColumnDef="rNo">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Room No</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.rNo}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.room.roomNumber}}</mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="pName">
-                                    <mat-header-cell *matHeaderCellDef mat-sort-header>patient Name</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.pName}}</mat-cell>
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Patient Name</mat-header-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.patient.name}}</mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="rType">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Room Type</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.rType}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.room.type.typeBs}}</mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="sex">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Sex</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.sex}}</mat-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.patient.gender}}</mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="admitDate">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Admit Date</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.admitDate | date: 'MM/dd/yyyy'}}
+                                    <mat-cell *matCellDef="let row"> {{row.admitDate | date: 'dd-MM-yyyy'}}
                                     </mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="dischargeDate">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Discharge Date</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.dischargeDate | date: 'MM/dd/yyyy'}}
+                                    <mat-cell *matCellDef="let row"> {{row.dischargeDate | date: 'dd-MM-yyyy'}}
                                     </mat-cell>
                                 </ng-container>
                                 <!-- actions -->
@@ -110,7 +105,7 @@
                                             <mat-icon aria-label="Delete" class="col-white">delete</mat-icon>
                                         </button>
                                         <button mat-icon-button color="accent" class="btn-tbl-view"
-                                            (click)="$event.stopPropagation()" (click)="fullEdit(row)">
+                                            (click)="$event.stopPropagation()" (click)="viewProfile(row)">
                                             <mat-icon aria-label="Edit" class="col-white">pageview</mat-icon>
                                         </button>
                                     </mat-cell>

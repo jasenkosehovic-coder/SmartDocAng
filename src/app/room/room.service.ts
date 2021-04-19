@@ -46,6 +46,6 @@ export class RoomService {
   }
 
   getAllRoomTypes():Observable<any>{
-    return this.httpClient.get(this.API_URL + '/api/RoomTypes')
+    return this.httpClient.get(this.API_URL + '/api/RoomTypes');
   }
 }

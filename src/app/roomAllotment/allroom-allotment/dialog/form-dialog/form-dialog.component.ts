@@ -8,6 +8,9 @@ import {
   FormGroup,
   FormBuilder
 } from '@angular/forms';
+import { RoomType } from 'src/app/room/room-type.model';
+import { Room } from 'src/app/room/room.model';
+import { Patient } from 'src/app/patient/patient.model';
 @Component({
   selector: 'app-form-dialog',
   templateUrl: './form-dialog.component.html',
@@ -18,6 +21,10 @@ export class FormDialogComponent {
   dialogTitle: string;
   roomForm: FormGroup;
   room: RoomAllotment;
+  roomTypes: RoomType[];
+  patients: Patient[];
+  rooms: Room[];
+
   constructor(
     public dialogRef: MatDialogRef<FormDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -27,7 +34,7 @@ export class FormDialogComponent {
     // Set the defaults
     this.action = data.action;
     if (this.action === 'edit') {
-      this.dialogTitle = data.room.pName;
+      this.dialogTitle = data.room.patient.name;
       this.room = data.room;
     } else {
       this.dialogTitle = 'New Room';
@@ -48,23 +55,40 @@ export class FormDialogComponent {
   }
   createContactForm(): FormGroup {
     return this.fb.group({
-      id: [this.room.id],
-      img: [this.room.img],
-      pName: [this.room.pName],
-      rType: [this.room.rType],
+      pName: [this.room.patient.name],
+      rType: [this.room.room.type.typeBs],
       admitDate: [this.room.admitDate],
       dischargeDate: [this.room.dischargeDate],
-      rNo: [this.room.rNo],
-      sex: [this.room.sex]
+      rNo: [this.room.room.roomNumber],
+      sex: [this.room.patient.gender]
+    });
+  }
+  ngOnInit(): void {
+
+    this.roomService.getAllRoomTypes().subscribe((res:RoomType[])=>{
+      this.roomTypes = res;
+    });
+    this.roomService.getAllRooms().subscribe((res:Room[])=>{
+      this.rooms = res;
+    });
+    this.roomService.getAllPatients().subscribe((res:Patient[])=>{
+      this.patients = res;
     });
   }
   submit() {
     // emppty stuff
   }
   onNoClick(): void {
-    this.dialogRef.close();
+    this.dialogRef.close(false);
+  }
+  public confirm(): void {
+    this.room.id ? this.confirmUpdate() : this.confirmAdd();
   }
   public confirmAdd(): void {
-    this.roomService.addRoom(this.roomForm.getRawValue());
+    this.roomService.addRoomAllotment(this.roomForm.getRawValue());
   }
+  public confirmUpdate(): void {
+
+  }
+
 }

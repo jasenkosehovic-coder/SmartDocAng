@@ -10,7 +10,6 @@ import {
 import { Room } from '../../../room.model';
 import { RoomType } from 'src/app/room/room-type.model';
 import { AlertService } from 'src/app/shared/services/alert.service';
-import { Subscription } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 @Component({
   selector: 'app-form-dialog',
@@ -28,14 +27,14 @@ export class FormDialogComponent {
     public dialogRef: MatDialogRef<FormDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     public roomService: RoomService,
-    private fb: FormBuilder,
-    private alert: AlertService
+    private fb: FormBuilder
   ) {
     // Set the defaults
     this.action = data.action;
     if (this.action === 'edit') {
       this.dialogTitle = data.room.type.typeBs + ': ' + data.room.roomNumber;
       this.room = data.room;
+      console.log(this.room);
     } else {
       this.dialogTitle = 'New Room';
       this.room = new Room({});
@@ -68,7 +67,7 @@ export class FormDialogComponent {
       description: [this.room.description],
       phone: [this.room.phone],
       roomNumber: [this.room.roomNumber],
-      roomType: [this.room.roomType],
+      roomType: [this.room.type.code],
       floor: [this.room.floor],
       capacity: [this.room.capacity]
     });
