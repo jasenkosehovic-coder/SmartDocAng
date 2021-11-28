@@ -26,11 +26,12 @@
                         <div class="table-responsive">
                             <div class="materialTableHeader">
                                 <div class="row">
-                                    <div class="col-8">
+                                    <div class="col-6">
                                         <ul class="header-buttons-left ml-0">
                                             <li class="dropdown">
                                                 <h2>
-                                                    <strong>Room Allotment</strong></h2>
+                                                    <strong>Room Allotment</strong>
+                                                </h2>
                                             </li>
                                             <li class="dropdown m-l-20">
                                                 <label for="search-input"><i
@@ -40,19 +41,51 @@
                                             </li>
                                         </ul>
                                     </div>
-                                    <div class="col-4">
+                                    <div class="col-6">
                                         <ul class="header-buttons">
+                                            <li class="divider">
+                                                <h2>
+                                                    <strong class="row mr-1">Date from:</strong>
+                                                </h2>
+                                            </li>
                                             <li>
-                                                <div class="icon-button-demo">
-                                                    <button mat-mini-fab color="primary" (click)="addNew()">
-                                                        <mat-icon class="col-white">add</mat-icon>
+                                                <div class="row ml-1">
+                                                    <div class="divider">
+                                                        <!-- start date -->
+                                                        <mat-form-field *ngIf="true" class="dtp-form">
+                                                            <input matInput [matDatepicker]="picker1"
+                                                                placeholder="Choose a date" [(ngModel)]="startDate">
+                                                            <mat-datepicker-toggle matSuffix [for]="picker1">
+                                                            </mat-datepicker-toggle>
+                                                            <mat-datepicker #picker1></mat-datepicker>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div class="divider">
+                                                        <strong class="row ml-2 mr-2 mt-3">to:</strong>
+                                                    </div>
+                                                    <div class="divider">
+                                                        <mat-form-field *ngIf="true" class="dtp-form">
+                                                            <input matInput [matDatepicker]="picker2"
+                                                                placeholder="Choose a date" [(ngModel)]="endDate">
+                                                            <mat-datepicker-toggle matSuffix [for]="picker2">
+                                                            </mat-datepicker-toggle>
+                                                            <mat-datepicker #picker2></mat-datepicker>
+                                                        </mat-form-field>
+                                                    </div>
+
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="icon-button-demo ml-5">
+                                                    <button mat-mini-fab color="primary" (click)="refresh()">
+                                                        <mat-icon class="col-white">refresh</mat-icon>
                                                     </button>
                                                 </div>
                                             </li>
                                             <li>
                                                 <div class="icon-button-demo">
-                                                    <button mat-mini-fab color="primary" (click)="refresh()">
-                                                        <mat-icon class="col-white">refresh</mat-icon>
+                                                    <button mat-mini-fab color="primary" (click)="addNew()">
+                                                        <mat-icon class="col-white">add</mat-icon>
                                                     </button>
                                                 </div>
                                             </li>
@@ -70,13 +103,13 @@
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Room No</mat-header-cell>
                                     <mat-cell *matCellDef="let row"> {{row.room.roomNumber}}</mat-cell>
                                 </ng-container>
-                                <ng-container matColumnDef="pName">
-                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Patient Name</mat-header-cell>
-                                    <mat-cell *matCellDef="let row"> {{row.patient.name}}</mat-cell>
-                                </ng-container>
                                 <ng-container matColumnDef="rType">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Room Type</mat-header-cell>
                                     <mat-cell *matCellDef="let row"> {{row.room.type.typeBs}}</mat-cell>
+                                </ng-container>
+                                <ng-container matColumnDef="pName">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header>Patient Name</mat-header-cell>
+                                    <mat-cell *matCellDef="let row"> {{row.patient.name}}</mat-cell>
                                 </ng-container>
                                 <ng-container matColumnDef="sex">
                                     <mat-header-cell *matHeaderCellDef mat-sort-header>Sex</mat-header-cell>

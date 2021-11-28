@@ -13,6 +13,7 @@ import { map } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { RoomAllotment } from '../room-allotment.model';
 import { AuthService } from 'src/app/core/auth.service';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-allroom-allotment',
@@ -34,6 +35,9 @@ export class AllroomAllotmentComponent implements OnInit {
   index: number;
   id: number;
   room: RoomAllotment | null;
+  startDate = new Date();
+  endDate = new Date();
+
   constructor(
     public httpClient: HttpClient,
     public dialog: MatDialog,
@@ -41,7 +45,9 @@ export class AllroomAllotmentComponent implements OnInit {
     private snackBar: MatSnackBar,
     private router: Router,
     private authService: AuthService
-  ) {}
+  ) {
+    this.endDate.setDate(this.endDate.getDate() + 7);
+  }
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   @ViewChild('filter', { static: true }) filter: ElementRef;
@@ -53,6 +59,7 @@ export class AllroomAllotmentComponent implements OnInit {
   }
   refresh() {
     this.loadData();
+    console.log('from: ' + this.startDate.toString() + ' to: ' + this.endDate.toString());
   }
   isAdmin() {
     return this.authService.daLiJeAdmin();
@@ -117,7 +124,7 @@ export class AllroomAllotmentComponent implements OnInit {
       data: row
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
+      if (result == true) {
         const foundIndex = this.exampleDatabase.dataChange.value.findIndex(
           x => x.id === this.id
         );
@@ -127,6 +134,15 @@ export class AllroomAllotmentComponent implements OnInit {
         this.showNotification(
           'snackbar-danger',
           'Delete Record Successfully...!!!',
+          'bottom',
+          'center'
+        );
+      } else if (result == false) {
+
+      } else {
+        this.showNotification(
+          'snackbar-danger',
+          result,
           'bottom',
           'center'
         );

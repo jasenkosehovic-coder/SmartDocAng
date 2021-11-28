@@ -55,12 +55,10 @@ export class FormDialogComponent {
   }
   createContactForm(): FormGroup {
     return this.fb.group({
-      pName: [this.room.patient.name],
-      rType: [this.room.room.type.typeBs],
-      admitDate: [this.room.admitDate],
-      dischargeDate: [this.room.dischargeDate],
       rNo: [this.room.room.roomNumber],
-      sex: [this.room.patient.gender]
+      pName: [this.room.patient.name],
+      admitDate: [this.room.admitDate],
+      dischargeDate: [this.room.dischargeDate]
     });
   }
   ngOnInit(): void {

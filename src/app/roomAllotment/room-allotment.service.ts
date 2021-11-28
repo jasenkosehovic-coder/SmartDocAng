@@ -20,7 +20,8 @@ export class RoomAllotmentService {
   }
   /** CRUD METHODS */
   getAllRoomAllotment(): void {
-    this.httpClient.get<RoomAllotment[]>(this.API_URL + '/api/RoomAllotments/' + localStorage.getItem('companyId')).subscribe(
+    this.httpClient.get<RoomAllotment[]>(this.API_URL + '/api/RoomAllotments/' + 
+    localStorage.getItem('companyId')).subscribe(
       data => {
         this.dataChange.next(data);
       },
