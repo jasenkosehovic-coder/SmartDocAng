@@ -10,8 +10,8 @@ class model ng generate class hero --type=model
 
 //TODO:
 Bugs:
+-room allowoment pacijent i room listbox 
 -iz druge se prijvljuje
--iz druge refresh table update
 -sesija 30m od zadnje aktivnosti
 Implements:
 -prevesti sve na BOS
@@ -27,15 +27,15 @@ Implements:
 -dodavanje pacijenta na appointments
 -doctor pregled zarade tebelarno
 -patient Profile pregled dolazaka tabelarno
--pregled zauzetosti svih soba kalendarski
 -dodati placanje
 -dodati cjenovnik
 -dashboard pregled Departments
 -tabelarno pregled zauzetosti sobe 2 of 4
 -pregled zauzetosti sobe kalendarski
+-pregled zauzetosti svih soba kalendarski
 -lista dokumenata sablona
 -list of appointments za LCD
 -lista izvjestaja ustanove i korisnika
 -lista roba u ustanovi
--kriiranje narudžbe iz liste roba ustanove
+-kreiranje narudžbe iz liste roba ustanove
 -karton nalaza i slika po pacijentu

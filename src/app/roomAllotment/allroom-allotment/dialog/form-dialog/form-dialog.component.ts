@@ -55,8 +55,8 @@ export class FormDialogComponent {
   }
   createContactForm(): FormGroup {
     return this.fb.group({
-      rNo: [this.room.room.roomNumber],
-      pName: [this.room.patient.name],
+      rNo: [this.room.room],
+      pName: [this.room.patient],
       admitDate: [this.room.admitDate],
       dischargeDate: [this.room.dischargeDate]
     });

@@ -143,7 +143,7 @@ export class DialogsComponent {
         'Question 2',
         'Question 3'
       ])
-      .then(result => {
+      .then(String, result => {
         if (result.value) {
           const answers = JSON.stringify(result.value);
           Swal.fire({
