@@ -67,7 +67,7 @@ export class FormDialogComponent {
       description: [this.room.description],
       phone: [this.room.phone],
       roomNumber: [this.room.roomNumber],
-      roomType: [this.room.type],
+      roomType: [this.room.type.code],
       floor: [this.room.floor],
       capacity: [this.room.capacity]
     });

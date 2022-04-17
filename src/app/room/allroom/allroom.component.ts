@@ -229,7 +229,9 @@ export class ExampleDataSource extends DataSource<Room> {
           .filter((room: Room) => {
             const searchStr = (
               room.type.typeBs +
-              room.roomNumber
+              room.roomNumber +
+              room.phone +
+              room.description
             ).toLowerCase();
             return searchStr.indexOf(this.filter.toLowerCase()) !== -1;
           });
