@@ -1,27 +1,88 @@
-# Angularlight
+# SmartDoc
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 7.3.4.
+Clinic / hospital management web frontend built with Angular 9 and Angular Material, based on the Cliniva admin template. It consumes a separate REST API (not part of this repository).
+
+## Features
+
+Backend-connected modules:
+
+- Doctors, Staff, Patients
+- Departments
+- Rooms and Room Allotments
+- Authentication (JWT) with admin / doctor roles, data scoped per company
+
+Modules still running on mock data (`src/assets/data/*.json`): Appointments, Payments and others. The `ui`, `forms`, `tables`, `charts`, `widget`, `media`, `timeline`, `icons`, `apps` and `extra-pages` modules are template demo pages.
+
+The planned feature and bug list is in [TODO.txt](TODO.txt).
+
+## Prerequisites
+
+- Node.js 12 or 14 (Angular CLI 9 and node-sass 4 do not build on newer Node versions)
+- npm
+- Running SmartDoc backend API
+
+## Setup
+
+```bash
+npm install
+```
+
+Set the backend URL in `src/environments/environment.ts` (development) and `src/environments/environment.prod.ts` (production):
+
+```ts
+export const environment = {
+  production: false,
+  API_URL: "https://localhost:5001"
+};
+```
 
 ## Development server
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+```bash
+npm start
+```
 
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Open `http://localhost:4200/`. The app uses hash routing (e.g. `http://localhost:4200/#/dashboard/main`); unauthenticated users are redirected to `#/authentication/signin`.
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+```bash
+npm run build          # development build
+ng build --prod        # production build
+```
 
-## Running unit tests
+Output goes to `dist/light`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Tests and linting
 
-## Running end-to-end tests
+```bash
+npm test                                              # all unit tests (Karma + Jasmine)
+ng test --include src/app/room/**/*.spec.ts           # tests for one folder
+npm run lint                                          # tslint
+ng e2e                                                # end-to-end tests (Protractor)
+```
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+## Vendor bundles
 
-## Further help
+Global third-party scripts and styles (jQuery, Bootstrap, Moment, Morris, Chart.js, ...) are pre-bundled into `src/assets/js/app.min.js`, `src/assets/js/chart.min.js` and `src/assets/css/app.min.css`. Rebuild them after changing those dependencies:
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+```bash
+npx gulp
+```
+
+## Project structure
+
+```
+src/app/
+  core/            auth service, JWT interceptor, route guards
+  layout/          header, sidebar (menu in sidebar-items.ts), page loader
+  authentication/  sign in, sign up, forgot password, 404/500 pages
+  shared/          shared services (language, alerts, script loader)
+  <feature>/       lazy-loaded feature modules (doctors, patient, room, ...)
+```
+
+Each feature module follows the same layout: `<feature>.model.ts`, `<feature>.service.ts`, a list component with a Material table, and add/edit and delete dialogs.
+
+## Branches
+
+Development happens on `develop`; `main` is the release branch.
